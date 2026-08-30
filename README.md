@@ -21,7 +21,7 @@ O principal problema identificado é que a maioria dos conteúdos digitais utili
 
 * Maria Clara Maciel
 * Gabriela
-* Nome completo do aluno 3
+* Gabriel
 * Nome completo do aluno 4
 * Nome completo do aluno 5
 
@@ -47,9 +47,10 @@ O aplicativo LIBE poderá possuir as seguintes funcionalidades:
 
 O aplicativo é destinado principalmente à comunidade surda, pessoas que utilizam Libras, familiares, ouvintes interessados em aprender Libras, intérpretes e profissionais que desejam promover maior acessibilidade e inclusão.
 
-## Tecnologias
-
-!!!O sistema será desenvolvido para dispositivos móveis **Android e iOS**!!!!!!
+## Tecnologias Utilizadas
+* React / React Native -> front-end
+* Supabase ou Firebase -> back-end
+* Apis de video (Daily.co:,Agora.io:)
 
 ## Instruções de utilização
 
