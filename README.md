@@ -1,14 +1,21 @@
-# TÍTULO DO PROJETO
+# LIBE – Libras e Bem-Estar
 
-`CURSO`
+`CURSO: Análise e Desenvolvimento de Sistemas`
 
-`DISCIPLINA`
+`DISCIPLINA: Trabalho Interdiciplinar: Aplicações Inovadoras`
 
-`SEMESTRE`
+`SEMESTRE: 2026/2`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+O projeto **LIBE – Libras e Bem-Estar** propõe a criação de um aplicativo móvel voltado para a inclusão, acessibilidade e interação da comunidade surda. O sistema busca oferecer uma plataforma onde usuários possam acessar conteúdos em vídeo com legendas e tradução em Libras.
 
-ODS Alinhados:
+O principal problema identificado é que a maioria dos conteúdos digitais utiliza apenas legendas em português, o que não atende plenamente todas as pessoas surdas, principalmente aquelas que utilizam a **Libras como primeira língua** e podem ter dificuldades com o português escrito. A LIBE pretende contribuir para a redução dessa barreira, oferecendo conteúdos mais acessíveis e promovendo a inclusão digital e social.
+
+
+## ODS Alinhados
+
+* **ODS 3 – Saúde e Bem-Estar:** promover o acesso a serviços e informações relacionadas à saúde, incluindo o acompanhamento de intérpretes em atendimentos remotos.
+* **ODS 4 – Educação de Qualidade:** oferecer conteúdos, cursos e oportunidades de aprendizagem acessíveis à comunidade surda.
+* **ODS 10 – Redução das Desigualdades:** promover inclusão, acessibilidade e maior participação social das pessoas surdas.
 
 ## Integrantes
 
@@ -20,39 +27,59 @@ ODS Alinhados:
 
 ## Orientador
 
-* Nome completo do professor 1
+* Juliana Padilha
+
+## Funcionalidades Principais
+
+O aplicativo LIBE poderá possuir as seguintes funcionalidades:
+
+* Cadastro e login de usuários;
+* Feed com vídeos sobre diversos assuntos;
+* Vídeos com legendas e tradução em Libras;
+* Curtidas, reações e comentários;
+* Perfil dos usuários;
+* Compartilhamento de conteúdos;
+* Contato com intérpretes de Libras;
+* Agendamento de atendimentos online;
+* Acompanhamento remoto de intérpretes em consultas e atendimentos;
+
+## Público-Alvo
+
+O aplicativo é destinado principalmente à comunidade surda, pessoas que utilizam Libras, familiares, ouvintes interessados em aprender Libras, intérpretes e profissionais que desejam promover maior acessibilidade e inclusão.
+
+## Tecnologias
+
+!!!O sistema será desenvolvido para dispositivos móveis **Android e iOS**!!!!!!
 
 ## Instruções de utilização
 
-Assim que a primeira versão do sistema estiver disponível, deverá complementar com as instruções de utilização. Descreva como instalar eventuais dependências e como executar a aplicação.
+
 
 # Documentação
 
 <ol>
-<li><a href="docs/1-Contexto.md"> Documentação de Contexto</a></li>
-<li><a href="docs/2-Planejamento-Projeto.md"> Planejamento do Projeto</a></li>
-<li><a href="docs/3-Especificação.md"> Especificação do Projeto</a></li>
-<li><a href="docs/4-Projeto-Solucao.md"> Projeto da solução</a></li>
-<li><a href="docs/5-Interface-Sistema.md"> Interface do Sistema</a></li>
-<li><a href="docs/6-Conclusão.md"> Conclusão</a></li>
-<li><a href="docs/7-Referências.md"> Referências</a></li>
+<li><a href="docs/1-Contexto.md">Documentação de Contexto</a></li>
+<li><a href="docs/2-Planejamento-Projeto.md">Planejamento do Projeto</a></li>
+<li><a href="docs/3-Especificação.md">Especificação do Projeto</a></li>
+<li><a href="docs/4-Projeto-Solucao.md">Projeto da Solução</a></li>
+<li><a href="docs/5-Interface-Sistema.md">Interface do Sistema</a></li>
+<li><a href="docs/6-Conclusão.md">Conclusão</a></li>
+<li><a href="docs/7-Referências.md">Referências</a></li>
 </ol>
 
 # Código
 
-<li><a href="src/README.md"> Código Fonte</a></li>
+<li><a href="src/README.md">Código Fonte</a></li>
 
 # Apresentação
 
-<li><a href="presentation/README.md"> Apresentação da solução</a></li>
-
+<li><a href="presentation/README.md">Apresentação da Solução</a></li>
 
 ## Histórico de versões
 
-* 0.1.1
-    * CHANGE: Atualização das documentações. Código permaneceu inalterado.
-* 0.1.0
-    * Implementação da funcionalidade X pertencente ao processo P.
-* 0.0.1
-    * Trabalhando na modelagem do processo de negócio.
+* **0.1.0**
 
+  * Criação da documentação inicial do projeto LIBE – Libras e Bem-Estar.
+  * Definição do problema social e das funcionalidades iniciais.
+  * Definição dos ODS alinhados ao projeto.
+  * Início do planejamento e desenvolvimento da aplicação.
