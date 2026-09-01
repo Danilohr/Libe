@@ -13,36 +13,33 @@ Apresente a divisão de papéis entre os membros do grupo em cada sprint. Como a
 
 * 📋**Sprint 1 (Foco: Hello World + Visão do Produto)**
   
-  * **Tech Lead & Arquiteto de Software:** Aluno X
-  * **Arquiteto de Dados & DBA:** Aluno Y
-  * **Desenvolvedor Full-stack & Especialista Técnico:** Aluno Z
-  * **Facilitador Ágil (Scrum Master):** Aluno T
-  * **Gerente de Qualidade (QA & Testes):** Aluno R
+  * **Tech Lead & Arquiteto de Software:** Gabriel
+  * **Arquiteto de Dados & DBA:** Danilo
+  * **Desenvolvedor Full-stack & Especialista Técnico:** Gabriela 
+  * **Facilitador Ágil (Scrum Master):** Maria
+  * **Gerente de Qualidade (QA & Testes):** João
 
 > *Caso ocorram realinhamentos estratégicos nas próximas Sprints, a distribuição de liderança poderá ser revisada e atualizada neste documento.*
 
 * 🔀**Sprint 2 (Foco: MVP)**
-   * **Tech Lead & Arquiteto de Software:** Aluno X
-   * **Arquiteto de Dados & DBA:** Aluno Y
-   * **Desenvolvedor Full-stack & Especialista Técnico:** Aluno Z
-   * **Facilitador Ágil (Scrum Master):** Aluno T
-   * **Gerente de Qualidade (QA & Testes):** Aluno R
-
+  * **Tech Lead & Arquiteto de Software:** Gabriel
+  * **Arquiteto de Dados & DBA:** Danilo
+  * **Desenvolvedor Full-stack & Especialista Técnico:** Gabriela 
+  * **Facilitador Ágil (Scrum Master):** Maria
+  * **Gerente de Qualidade (QA & Testes):** João
 * 🗄️**Sprint 3 (Foco: Regras de Negócio)**
-  * **Tech Lead & Arquiteto de Software:** Aluno X
-  * **Arquiteto de Dados & DBA:** Aluno Y
-  * **Desenvolvedor Full-stack & Especialista Técnico:** Aluno Z
-  * **Facilitador Ágil (Scrum Master):** Aluno T
-  * **Gerente de Qualidade (QA & Testes):** Aluno R
-   
+ * **Tech Lead & Arquiteto de Software:** Gabriel
+  * **Arquiteto de Dados & DBA:** Danilo
+  * **Desenvolvedor Full-stack & Especialista Técnico:** Gabriela 
+  * **Facilitador Ágil (Scrum Master):** Maria
+  * **Gerente de Qualidade (QA & Testes):** João
 
 * 🏆**Sprint 4 (Foco: Conclusão da Ferramenta e Apresentação Final)**
-  * **Tech Lead & Arquiteto de Software:** Aluno X
-  * **Arquiteto de Dados & DBA:** Aluno Y
-  * **Desenvolvedor Full-stack & Especialista Técnico:** Aluno Z
-  * **Facilitador Ágil (Scrum Master):** Aluno T
-  * **Gerente de Qualidade (QA & Testes):** Aluno R
-
+ * **Tech Lead & Arquiteto de Software:** Gabriel
+  * **Arquiteto de Dados & DBA:** Danilo
+  * **Desenvolvedor Full-stack & Especialista Técnico:** Gabriela 
+  * **Facilitador Ágil (Scrum Master):** Maria
+  * **Gerente de Qualidade (QA & Testes):** João
 ---
 
 ## 2.2. Quadros de Tarefas (Kanban no GitHub Projects)
@@ -56,5 +53,4 @@ O acompanhamento detalhado das Histórias de Usuário, subtarefas e responsávei
 > * **Sprint 4:** [Acesse o Quadro da Sprint 4 aqui](https://github.com/orgs/seu-grupo/projects/4)
 
 ---
-
 
