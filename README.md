@@ -6,10 +6,11 @@
 
 `SEMESTRE: 2026/2`
 
-O projeto **LIBE – Libras e Bem-Estar** propõe a criação de um aplicativo móvel voltado para a inclusão, acessibilidade e interação da comunidade surda. O sistema busca oferecer uma plataforma onde usuários possam acessar conteúdos em vídeo com legendas e tradução em Libras.
+O projeto **LIBE – Libras e Bem-Estar** propõe a criação de um aplicativo móvel voltado para a inclusão, acessibilidade e interação da comunidade surda. O sistema busca oferecer uma plataforma onde usuários possam acessar conteúdos em vídeo com legendas e tradução em Libras. 
 
 O principal problema identificado é que a maioria dos conteúdos digitais utiliza apenas legendas em português, o que não atende plenamente todas as pessoas surdas, principalmente aquelas que utilizam a **Libras como primeira língua** e podem ter dificuldades com o português escrito. A LIBE pretende contribuir para a redução dessa barreira, oferecendo conteúdos mais acessíveis e promovendo a inclusão digital e social.
 
+O projeto busca, também, atendimentos online de pscicólogos e fonoaudiólogos para pessoas surdas e não surdas, através de consultas pagas e atendimentos sociais.
 
 ## ODS Alinhados
 
@@ -19,7 +20,7 @@ O principal problema identificado é que a maioria dos conteúdos digitais utili
 
 ## Integrantes
 
-* Maria Clara Maciel
+* Maria
 * Gabriela
 * Gabriel
 * Nome completo do aluno 4
