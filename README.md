@@ -23,8 +23,8 @@ O projeto busca, também, atendimentos online de pscicólogos e fonoaudiólogos 
 * Maria
 * Gabriela
 * Gabriel
-* Nome completo do aluno 4
-* Nome completo do aluno 5
+* Danilo
+* João
 
 ## Orientador
 
