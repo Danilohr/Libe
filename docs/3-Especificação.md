@@ -29,8 +29,8 @@ Os **Requisitos Funcionais (RF)** descrevem o que o sistema deve fazer.
 
 | ID    | Descrição do Requisito | Prioridade |
 |-------|------------------------|------------|
-| RF-01 | O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço. | 🔴 ALTA |
-| RF-02| O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço. | 🔴 ALTA |
+| RF-01 | !!!O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço | 🔴 ALTA |
+| RF-02| !!!O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço. | 🔴 ALTA |
 | RF-03 | O sistema deve listar os profissionais e intérpretes cadastrados, exibindo nome, tipo, especialidade e disponibilidade. | 🔴 ALTA |
 | RF-04 | O sistema deve permitir filtrar a lista por tipo (profissional ou intérprete). | 🔴 ALTA |
 | RF-05 | O sistema deve exibir os detalhes de um profissional ou intérprete selecionado (nome, foto, tipo, especialidade, biografia e disponibilidade). | 🟡 MÉDIA |
