@@ -30,9 +30,10 @@ Os **Requisitos Funcionais (RF)** descrevem o que o sistema deve fazer.
 | ID    | Descrição do Requisito | Prioridade |
 |-------|------------------------|------------|
 | RF-01 | O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço. | 🔴 ALTA |
-| RF-02 | O sistema deve permitir que os usuários adicionem produtos ao carrinho de compras. | 🟡 MÉDIA |
-| RF-03 | (Descreva aqui o requisito funcional 3 do seu sistema) | (Alta/Média/Baixa) |
-| RF-04 | (Descreva aqui o requisito funcional 4 do seu sistema) | (Alta/Média/Baixa) |
+| RF-02| O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço. | 🔴 ALTA |
+| RF-03 | O sistema deve listar os profissionais e intérpretes cadastrados, exibindo nome, tipo, especialidade e disponibilidade. | 🔴 ALTA |
+| RF-04 | O sistema deve permitir filtrar a lista por tipo (profissional ou intérprete). | 🔴 ALTA |
+| RF-05 | O sistema deve exibir os detalhes de um profissional ou intérprete selecionado (nome, foto, tipo, especialidade, biografia e disponibilidade). | 🟡 MÉDIA |
 | RF-05 | (Descreva aqui o requisito funcional 5 do seu sistema) | (Alta/Média/Baixa) |
 | RF-06 | (Descreva aqui o requisito funcional 6 do seu sistema) | (Alta/Média/Baixa) |
 | RF-07 | (Descreva aqui o requisito funcional 7 do seu sistema) | (Alta/Média/Baixa) |
@@ -77,11 +78,11 @@ Para que _______________________________________
 
 ---
 
-### História 2 (relacionada ao RF-02)
+### História 4 (relacionada ao RF-04)
 
-Como __________________________________________  
-Eu quero _______________________________________  
-Para que _______________________________________
+Como pessoa surda  
+Eu quero filtrar a lista por tipo (profissional ou intérprete)  
+Para que eu encontre rapidamente quem preciso.
 
 ---
 
