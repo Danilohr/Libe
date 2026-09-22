@@ -16,85 +16,73 @@ O objetivo é organizar claramente as funcionalidades, qualidades e limites da s
 
 # 3.1 Requisitos Funcionais
 
-Os **Requisitos Funcionais (RF)** descrevem o que o sistema deve fazer.
-
-📌 Cada requisito deve:
-- Representar uma funcionalidade única
-- Ser claro e objetivo
-- Orientar diretamente o desenvolvimento
-
 ---
 
 ## Tabela de Requisitos Funcionais
 
 | ID    | Descrição do Requisito | Prioridade |
 |-------|------------------------|------------|
-| RF-01 | !!!O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço | 🔴 ALTA |
-| RF-02| !!!O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço. | 🔴 ALTA |
+| RF-01 | O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço | 🔴 ALTA |
+| RF-02| O sistema deve permitir a autenticação dos usuários cadastrados. | 🔴 ALTA |
 | RF-03 | O sistema deve listar os profissionais e intérpretes cadastrados, exibindo nome, tipo, especialidade e disponibilidade. | 🔴 ALTA |
 | RF-04 | O sistema deve permitir filtrar a lista por tipo (profissional ou intérprete). | 🔴 ALTA |
-| RF-05 | O sistema deve exibir os detalhes de um profissional ou intérprete selecionado (nome, foto, tipo, especialidade, biografia e disponibilidade). | 🟡 MÉDIA |
-| RF-05 | (Descreva aqui o requisito funcional 5 do seu sistema) | (Alta/Média/Baixa) |
-| RF-06 | (Descreva aqui o requisito funcional 6 do seu sistema) | (Alta/Média/Baixa) |
-| RF-07 | (Descreva aqui o requisito funcional 7 do seu sistema) | (Alta/Média/Baixa) |
-| RF-08 | (Descreva aqui o requisito funcional 8 do seu sistema) | (Alta/Média/Baixa) |
-| RF-09 | (Descreva aqui o requisito funcional 9 do seu sistema) | (Alta/Média/Baixa) |
-| RF-10 | (Descreva aqui o requisito funcional 10 do seu sistema) | (Alta/Média/Baixa) |
+| RF-05 | O sistema deve permitir o acesso à tela de chamada. |  🟡 MÉDIA  |
+| RF-06 | O sistema deve armazenar no banco de dados as informações fornecidas no cadastro do usuário. | 🔴 ALTA |
+| RF-07 |O sistema deve validar o preenchimento dos campos obrigatórios antes de concluir o cadastro. | 🔴 ALTA |
+| RF-08 | O sistema deve permitir que o usuário encerre uma chamada pela própria tela de chamada. | 🟡 MÉDIA  |
+
 
 ---
-
 # 3.2 Histórias de Usuário
-
-Cada história deve seguir o padrão ensinado na disciplina:
-
-> **Como** [persona],  
-> **eu quero** [funcionalidade],  
-> **para que** [benefício].
-
-⚠️ **ATENÇÃO:**  
-Cada História de Usuário deve estar associada a um Requisito Funcional específico (RF-XX).
-
----
-
-## Exemplos
-
-**História 1 (relacionada ao RF-01):**  
-Como usuário, quero registrar minhas tarefas para não esquecer de fazê-las.
-
-**História 2 (relacionada ao RF-02):**  
-Como administrador, quero alterar permissões para controlar o acesso ao sistema.
-
----
-
-## Histórias do Projeto
-
----
 
 ### História 1 (relacionada ao RF-01)
 
-Como __________________________________________  
-Eu quero _______________________________________  
-Para que _______________________________________
+Como usuário, quero criar uma conta informando meus dados para que eu possa me cadastrar no sistema.
+
+---
+
+### História 2 (relacionada ao RF-02)
+
+Como usuário cadastrado, quero realizar minha autenticação para que eu possa acessar o sistema.
+
+---
+
+### História 3 (relacionada ao RF-03)
+
+Como usuário, quero visualizar os profissionais e intérpretes cadastrados para que eu possa consultar as opções disponíveis.
 
 ---
 
 ### História 4 (relacionada ao RF-04)
 
-Como pessoa surda  
-Eu quero filtrar a lista por tipo (profissional ou intérprete)  
-Para que eu encontre rapidamente quem preciso.
+Como usuário, quero filtrar a lista por profissional ou intérprete para que eu possa encontrar mais facilmente o atendimento desejado.
 
 ---
 
-### História 3 (relacionada ao RF-__)
+### História 5 (relacionada ao RF-05)
 
-Como __________________________________________  
-Eu quero _______________________________________  
-Para que _______________________________________
+Como usuário, quero acessar a tela de chamada para que eu possa utilizar o recurso de comunicação.
 
 ---
 
-> 💡 Dica: Agrupe as histórias por módulo (Cadastro, Relatórios, Pagamentos, etc.) para melhor organização.
+### História 6 (relacionada ao RF-06)
+
+Como usuário, quero que meus dados de cadastro sejam armazenados no banco de dados para que meu cadastro fique registrado no sistema.
+
+---
+
+### História 7 (relacionada ao RF-07)
+
+Como usuário, quero ser informado quando algum campo obrigatório não estiver preenchido para que eu possa corrigir os dados antes de concluir o cadastro.
+
+---
+
+### História 8 (relacionada ao RF-08)
+
+Como usuário, quero encerrar uma chamada pela própria tela para que eu possa finalizar a comunicação quando necessário.
+
+---
+
 
 ---
 
@@ -114,16 +102,14 @@ Eles garantem a qualidade da solução.
 
 ## Tabela de Requisitos Não Funcionais
 
-| ID     | Descrição do Requisito | Prioridade |
-|--------|------------------------|------------|
-| RNF-01 | O sistema deve carregar as páginas em até 3 segundos. | 🟡 MÉDIA |
-| RNF-02 | O sistema deve proteger as informações dos clientes por meio de criptografia. | 🔴 ALTA |
-| RNF-03 | (Descreva aqui o requisito não funcional 3 do seu sistema) | (Alta/Média/Baixa) |
-| RNF-04 | (Descreva aqui o requisito não funcional 4 do seu sistema) | (Alta/Média/Baixa) |
-| RNF-05 | (Descreva aqui o requisito não funcional 5 do seu sistema) | (Alta/Média/Baixa) |
-| RNF-06 | (Descreva aqui o requisito não funcional 6 do seu sistema) | (Alta/Média/Baixa) |
-
----
+| ID | Descrição do Requisito | Prioridade |
+|---|---|---|
+| RNF-01 | O sistema deve apresentar bom desempenho durante sua utilização. | 🟡 MÉDIA |
+| RNF-02 | O sistema deve garantir a segurança dos dados dos usuários. | 🔴 ALTA |
+| RNF-03 | O sistema deve possuir uma interface simples e de fácil utilização. | 🔴 ALTA |
+| RNF-04 | O sistema deve ser compatível com os principais navegadores web. | 🟡 MÉDIA |
+| RNF-05 | O sistema deve permitir futuras atualizações e expansão de funcionalidades. | 🟡 MÉDIA |
+| RNF-06 | O sistema deve manter os dados armazenados de forma segura e íntegra. | 🔴 ALTA |
 
 # 3.4 Restrições do Projeto
 
