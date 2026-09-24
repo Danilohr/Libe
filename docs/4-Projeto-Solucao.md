@@ -157,7 +157,7 @@ CREATE TABLE usuarios (
     email VARCHAR(150) UNIQUE NOT NULL,
     criado_em TIMESTAMP DEFAULT NOW()
 );
-
+```
 ---
 
 ### Para Banco NoSQL
