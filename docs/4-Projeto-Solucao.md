@@ -52,11 +52,11 @@ Descreva as tecnologias, linguagens, frameworks, bibliotecas e serviços escolhi
 
 | Dimensão | Tecnologia Escolhida |
 |----------|----------------------|
-| Banco de Dados (SGBD) | Ex: SQL Server, PostgreSQL ou MongoDB |
-| Back-end (API) | Ex: C# (.NET Core) |
-| Front-end / Mobile | Ex: HTML + CSS + JavaScript, React ou Flutter |
-| Hospedagem / Deploy | Ex: Azure, AWS, Render ou Railway |
-| Gestão e Versionamento | GitHub e GitHub Projects (Kanban) |
+| Banco de Dados (SGBD) | PostgreSQL (via Supabase) |
+| Back-end (API) | Supabase Auth e API REST (Serviços em nuvem geridos) |
+| Front-end / Mobile | React, Vite, TypeScript, HTML5 e CSS3 (Web App) |
+| Hospedagem / Deploy | GitHub Pages / Vercel / Supabase Hosting |
+| Gestão e Versionamento | GitHub, Git e GitHub Projects (Kanban) |
 
  ⚠️ **Observação:**
  - GitHub Pages não executa back-end.
