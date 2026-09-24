@@ -93,7 +93,26 @@ Representação simplificada do Wireframe:
 
 ### 📎 Inserir AQUI Wireframes/ Mockups do Projeto de Software
 
-🚨 O grupo deverá inserir aqui a imagem
+**1. Tela de Cadastro (RF-01 / RF-07)**
+História associada: Como usuário, quero criar uma conta informando nome, e-mail, senha e endereço para poder acessar o sistema.
+
+Descrição: A interface contempla todos os campos exigidos pelo RF-01 e valida o preenchimento obrigatório no front-end antes de efetuar a persistência segura dos dados na base de dados através do Supabase.
+
+<img width="772" height="549" alt="teladecadastro" src="https://github.com/user-attachments/assets/560207de-7067-4e3b-89e5-c8416e893748" />
+
+**2. Tela de Login / Autenticação (RF-02)**
+História associada: Como usuário cadastrado, quero me autenticar no sistema utilizando minhas credenciais (e-mail e senha) para acessar o painel.
+
+Descrição: Interface de acesso que valida as credenciais do utilizador diretamente contra a API de autenticação do Supabase, redirecionando-o para o painel em caso de sucesso.
+
+<img width="772" height="544" alt="teladelogin" src="https://github.com/user-attachments/assets/2f71c3bf-2b98-4af9-af90-bdf008411b50" />
+
+**3. Tela de Recuperação / Redefinição de Senha**
+História associada: Como usuário, quero poder recuperar ou redefinir a minha senha caso a tenha esquecido, garantindo o acesso contínuo à minha conta.
+
+Descrição: Interface que envia instruções de recuperação para o e-mail registado e permite definir uma nova senha no sistema.
+
+<img width="765" height="547" alt="telarecuperarsenha" src="https://github.com/user-attachments/assets/c9e0dd98-f48b-4f26-8b30-b7be455aee71" />
 
 
 
