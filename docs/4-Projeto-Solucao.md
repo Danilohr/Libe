@@ -20,7 +20,8 @@ A arquitetura do sistema foi projetada seguindo o modelo de fatias verticais, ga
 
 **- Banco de Dados:** Banco de dados relacional em nuvem (PostgreSQL, gerido pelo Supabase), onde são persistidas as informações de cadastro e perfis dos usuários.
 
-<img width="2720" height="1720" alt="arquitetura_frontend_backend_supabase" src="https://github.com/user-attachments/assets/9f9db48e-2499-4863-bd1f-fc909d50355d" />
+<img width="2720" height="1720" alt="arquitetura" src="https://github.com/user-attachments/assets/d8352221-d6ae-4ea5-bf80-b25ca1554666" />
+
 
 
 ---
