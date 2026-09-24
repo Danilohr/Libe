@@ -1,6 +1,6 @@
 # 1. Introdução
 
-O projeto LIBE – Libras e Bem-Estar consiste no desenvolvimento de um aplicativo móvel voltado para a inclusão, acessibilidade e interação da comunidade surda. O sistema busca integrar em uma única plataforma o acesso a conteúdos multimídia traduzidos, redes de apoio e serviços essenciais de saúde e bem-estar, promovendo a autonomia e a equidade digital.
+O projeto LIBE – Libras e Bem-Estar consiste no desenvolvimento de um site voltado para a inclusão, acessibilidade e interação da comunidade surda. O sistema busca integrar em uma única plataforma o acesso a conteúdos multimídia traduzidos, redes de apoio e serviços essenciais de saúde e bem-estar, promovendo a autonomia e a equidade digital.
 
 ---
 
@@ -16,7 +16,7 @@ Onde e por quem essa solução será usada? A solução será utilizada em dispo
 
 ## 1.2 Objetivos  
 
-Objetivo Geral: Criar um aplicativo móvel de inclusão, acessibilidade e atendimento especializado para a comunidade surda, integrando conteúdos traduzidos em Libras e suporte remoto de profissionais de saúde.
+Objetivo Geral: Criar um site de inclusão, acessibilidade e atendimento especializado para a comunidade surda, integrando conteúdos traduzidos em Libras e suporte remoto de profissionais de saúde.
 
 Objetivos Específicos:
 
