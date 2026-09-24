@@ -28,11 +28,11 @@ Semelhante à imagem abaixo:
 
 A arquitetura do sistema foi projetada seguindo o modelo de fatias verticais, garantindo o desacoplamento e a comunicação clara entre as camadas da aplicação web. O fluxo estabelecido conecta diretamente a interface do utilizador aos serviços em nuvem:
 
-**-Front-end (Web App):** Desenvolvido em React utilizando o Vite como empacotador e TypeScript. É executado diretamente no navegador do usuário, contendo as telas de autenticação (Login, Cadastro, Recuperação de Senha) e o painel administrativo.
+**- Front-end (Web App):** Desenvolvido em React utilizando o Vite como empacotador e TypeScript. É executado diretamente no navegador do usuário, contendo as telas de autenticação (Login, Cadastro, Recuperação de Senha) e o painel administrativo.
 
-**-API / Back-end (Serviços Geridos):** Utiliza os serviços integrados do Supabase, que fornecem endpoints de API RESTful seguros e autenticação nativa sem necessidade de gerir um servidor web tradicional dedicado.
+**- API / Back-end (Serviços Geridos):** Utiliza os serviços integrados do Supabase, que fornecem endpoints de API RESTful seguros e autenticação nativa sem necessidade de gerir um servidor web tradicional dedicado.
 
-**-Banco de Dados:** Banco de dados relacional em nuvem (PostgreSQL, gerido pelo Supabase), onde são persistidas as informações de cadastro e perfis dos usuários.
+**- Banco de Dados:** Banco de dados relacional em nuvem (PostgreSQL, gerido pelo Supabase), onde são persistidas as informações de cadastro e perfis dos usuários.
 
 <img width="2720" height="1720" alt="arquitetura_frontend_backend_supabase" src="https://github.com/user-attachments/assets/9f9db48e-2499-4863-bd1f-fc909d50355d" />
 
