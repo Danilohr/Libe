@@ -25,7 +25,8 @@ Semelhante à imagem abaixo:
  **Fonte:** [Guia Completo de Desenvolvimento de Software - UDS](https://uds.com.br/blog/desenvolvimento-de-software-guia-completo/) <br><br>
  
  ### 📎 Inserir o Diagrama de Arquitetura do Projeto do Grupo
-🚨 O grupo deverá inserir aqui a imagem
+<img width="2720" height="1720" alt="arquitetura_frontend_backend_supabase" src="https://github.com/user-attachments/assets/9f9db48e-2499-4863-bd1f-fc909d50355d" />
+
 
 
 ---
