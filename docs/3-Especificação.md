@@ -22,7 +22,7 @@ O objetivo é organizar claramente as funcionalidades, qualidades e limites da s
 
 | ID    | Descrição do Requisito | Prioridade |
 |-------|------------------------|------------|
-| RF-01 | O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço | 🔴 ALTA |
+| RF-01 | O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha | 🔴 ALTA |
 | RF-02| O sistema deve permitir a autenticação dos usuários cadastrados. | 🔴 ALTA |
 | RF-03 | O sistema deve listar os profissionais e intérpretes cadastrados, exibindo nome, tipo, especialidade e disponibilidade. | 🔴 ALTA |
 | RF-04 | O sistema deve permitir filtrar a lista por tipo (profissional ou intérprete). | 🔴 ALTA |
