@@ -148,6 +148,14 @@ CREATE TABLE Usuario (
     Senha VARCHAR(200)
 );
 ```
+Para atender à persistência de dados da primeira fatia vertical (MVP) do sistema, foi estruturado o script SQL relacional para a gestão de utilizadores e perfis na base de dados PostgreSQL (salvo na pasta src/bd do repositório).
+
+CREATE TABLE usuarios (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    criado_em TIMESTAMP DEFAULT NOW()
+);
 
 ---
 
