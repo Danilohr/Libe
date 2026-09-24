@@ -10,20 +10,6 @@
 
 ## 4.1 Arquitetura da Solução (Sprint 1 e 2)
 
-Apresente um **diagrama macro** demonstrando como os componentes do sistema se comunicam.
-
-A arquitetura deve refletir o modelo de **fatias verticais**, evidenciando o fluxo:
-
-**Front-end → API (Back-end) → Banco de Dados**
-
-Semelhante à imagem abaixo:
-
-![Exemplo de Arquitetura](https://uds.com.br/blog/wp-content/uploads/2024/09/Imagem-1-Comparativo-ilustrativo-das-diferencas-entre-front-end-e-back-end.jpg)
-
-
-
- **Fonte:** [Guia Completo de Desenvolvimento de Software - UDS](https://uds.com.br/blog/desenvolvimento-de-software-guia-completo/) <br><br>
- 
  ### 📎 Inserir o Diagrama de Arquitetura do Projeto do Grupo
 
 A arquitetura do sistema foi projetada seguindo o modelo de fatias verticais, garantindo o desacoplamento e a comunicação clara entre as camadas da aplicação web. O fluxo estabelecido conecta diretamente a interface do utilizador aos serviços em nuvem:
@@ -36,13 +22,6 @@ A arquitetura do sistema foi projetada seguindo o modelo de fatias verticais, ga
 
 <img width="2720" height="1720" alt="arquitetura_frontend_backend_supabase" src="https://github.com/user-attachments/assets/9f9db48e-2499-4863-bd1f-fc909d50355d" />
 
-
-
----
-🔧**Ferramentas recomendadas:**
-- Draw.io
-- Lucidchart
-- Figma
 
 ---
 
