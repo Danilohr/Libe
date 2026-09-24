@@ -92,10 +92,28 @@ Descrição: Interface que envia instruções de recuperação para o e-mail reg
 
 <img width="765" height="547" alt="telarecuperarsenha" src="https://github.com/user-attachments/assets/c9e0dd98-f48b-4f26-8b30-b7be455aee71" />
 
+**4. Tela – Diretório de Profissionais e Intérpretes (RF-03 e RF-04)**
+História associada: Como usuário, quero visualizar os profissionais e intérpretes cadastrados para que eu possa consultar as opções disponíveis, e filtrar a lista por profissional ou intérprete para encontrar mais facilmente o atendimento desejado.
 
+Descrição: a tela exibe a lista de profissionais e intérpretes cadastrados, mostrando nome, tipo, especialidade e disponibilidade (RF-03). Um filtro no topo permite alternar entre "Todos", "Profissionais" e "Intérpretes" (RF-04).
+
+<img width="650" height="580" alt="Image" src="https://github.com/user-attachments/assets/aece6097-824d-43ce-b3dd-974417745c11" />
+
+**5. Tela – Filtro "Profissionais" (RF-04)**
+História associada: Como usuário, quero filtrar a lista por profissional ou intérprete para que eu possa encontrar mais facilmente o atendimento desejado.
+
+Descrição: ao selecionar a aba "Profissionais", a tela exibe apenas os cadastros do tipo profissional. São exibidos os cards de Ana Beatriz Souza (Fonoaudióloga, disponível agora), João Pedro Martins (Psicólogo, indisponível no momento) e Rafael Nogueira (Terapeuta Ocupacional, disponível agora).
+
+<img width="535" height="234" alt="Image" src="https://github.com/user-attachments/assets/39a6961c-8483-4357-9046-a4f9ff078307" />
+
+**6. Tela – Filtro "Intérpretes" (RF-04)**
+História associada: Como usuário, quero filtrar a lista por profissional ou intérprete para que eu possa encontrar mais facilmente o atendimento desejado.
+
+Descrição: ao selecionar a aba "Intérpretes", a listagem é atualizada para mostrar apenas os intérpretes de Libras cadastrados, exibindo também sua área de atuação. São exibidos os cards de Carlos Eduardo Lima (Intérprete de Libras — Educação, disponível agora), Fernanda Alves (Intérprete de Libras — Saúde, indisponível no momento) e Mariana Costa (Intérprete de Libras — Eventos, disponível agora).
+
+<img width="519" height="224" alt="Image" src="https://github.com/user-attachments/assets/d8f37f4a-302c-4906-b023-a97e5ae47cbd" />
 
 ---
-
 ## 4.4 Modelagem de Dados (Sprint 2 e 3)
 
 O sistema exige persistência de dados.
