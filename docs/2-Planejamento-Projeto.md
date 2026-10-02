@@ -75,7 +75,7 @@ O acompanhamento detalhado das Histórias de Usuário, subtarefas e responsávei
 | Sprint | Link do Quadro |
 |--------|----------------|
 | **Sprint 1** | [Acesse o Quadro da Sprint 1 aqui](https://github.com/orgs/ICEI-PUC-Minas-PSG-ADS-TI/projects/102) |
-| **Sprint 2** | [Acesse o Quadro da Sprint 2 aqui](https://github.com/orgs/seu-grupo/projects/2) |
+| **Sprint 2** | [Acesse o Quadro da Sprint 2 aqui](https://github.com/orgs/ICEI-PUC-Minas-PSG-ADS-TI/projects/107) |
 | **Sprint 3** | [Acesse o Quadro da Sprint 3 aqui](https://github.com/orgs/seu-grupo/projects/3) |
 | **Sprint 4** | [Acesse o Quadro da Sprint 4 aqui](https://github.com/orgs/seu-grupo/projects/4) |
 ---
