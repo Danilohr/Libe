@@ -55,7 +55,24 @@ O aplicativo é destinado principalmente à comunidade surda, pessoas que utiliz
 
 ## Instruções de utilização
 
+### Variáveis de ambiente (Supabase)
 
+As credenciais do Supabase **não** ficam no código. Use um arquivo `.env` na raiz do projeto (já ignorado pelo Git).
+
+1. Copie o modelo:
+   ```bash
+   cp .env.example .env
+   ```
+2. Preencha com os valores do painel do Supabase (**Project Settings → API**):
+   ```env
+   VITE_SUPABASE_URL=https://seu-projeto.supabase.co
+   VITE_SUPABASE_ANON_KEY=sua_anon_key_aqui
+   ```
+3. Reinicie o servidor Vite após alterar o `.env`.
+
+O client em `src/services/supabase.js` lê essas variáveis via `import.meta.env`. Sem elas, a aplicação lança erro ao iniciar.
+
+> Não commite o `.env`. O arquivo `.env.example` (só com placeholders) pode ser versionado.
 
 # Documentação
 
