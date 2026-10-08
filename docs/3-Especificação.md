@@ -1,0 +1,174 @@
+
+# 3. Especificações do Projeto
+
+📌 **Pré-requisito:** Planejamento do Projeto (Cronograma e Sprints definidos).
+
+Nesta seção serão detalhados:
+
+- ✅ Requisitos Funcionais  
+- ✅ Histórias de Usuário  
+- ✅ Requisitos Não Funcionais  
+- ✅ Restrições do Projeto  
+
+O objetivo é organizar claramente as funcionalidades, qualidades e limites da solução.
+
+---
+
+# 3.1 Requisitos Funcionais
+
+---
+
+## Tabela de Requisitos Funcionais
+
+| ID    | Descrição do Requisito | Prioridade |
+|-------|------------------------|------------|
+| RF-01 | O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha | 🔴 ALTA |
+| RF-02| O sistema deve permitir a autenticação dos usuários cadastrados. | 🔴 ALTA |
+| RF-03 | O sistema deve listar os profissionais e intérpretes cadastrados, exibindo nome, tipo, especialidade e disponibilidade. | 🔴 ALTA |
+| RF-04 | O sistema deve permitir filtrar a lista por tipo (profissional ou intérprete). | 🔴 ALTA |
+| RF-05 | O sistema deve permitir o acesso à tela de chamada. |  🟡 MÉDIA  |
+| RF-06 | O sistema deve armazenar no banco de dados as informações fornecidas no cadastro do usuário. | 🔴 ALTA |
+| RF-07 |O sistema deve validar o preenchimento dos campos obrigatórios antes de concluir o cadastro. | 🔴 ALTA |
+| RF-08 | O sistema deve permitir que o usuário encerre uma chamada pela própria tela de chamada. | 🟡 MÉDIA  |
+
+
+---
+# 3.2 Histórias de Usuário
+
+### História 1 (relacionada ao RF-01)
+
+Como usuário, quero criar uma conta informando meus dados para que eu possa me cadastrar no sistema.
+
+---
+
+### História 2 (relacionada ao RF-02)
+
+Como usuário cadastrado, quero realizar minha autenticação para que eu possa acessar o sistema.
+
+---
+
+### História 3 (relacionada ao RF-03)
+
+Como usuário, quero visualizar os profissionais e intérpretes cadastrados para que eu possa consultar as opções disponíveis.
+
+---
+
+### História 4 (relacionada ao RF-04)
+
+Como usuário, quero filtrar a lista por profissional ou intérprete para que eu possa encontrar mais facilmente o atendimento desejado.
+
+---
+
+### História 5 (relacionada ao RF-05)
+
+Como usuário, quero acessar a tela de chamada para que eu possa utilizar o recurso de comunicação.
+
+---
+
+### História 6 (relacionada ao RF-06)
+
+Como usuário, quero que meus dados de cadastro sejam armazenados no banco de dados para que meu cadastro fique registrado no sistema.
+
+---
+
+### História 7 (relacionada ao RF-07)
+
+Como usuário, quero ser informado quando algum campo obrigatório não estiver preenchido para que eu possa corrigir os dados antes de concluir o cadastro.
+
+---
+
+### História 8 (relacionada ao RF-08)
+
+Como usuário, quero encerrar uma chamada pela própria tela para que eu possa finalizar a comunicação quando necessário.
+
+---
+
+
+---
+
+# 3.3 Requisitos Não Funcionais
+
+Os **Requisitos Não Funcionais (RNF)** definem características de qualidade do sistema, como:
+
+- ⚡ Desempenho  
+- 🔒 Segurança  
+- 🎨 Usabilidade  
+- 📈 Escalabilidade  
+- 🌐 Compatibilidade  
+
+Eles garantem a qualidade da solução.
+
+---
+
+## Tabela de Requisitos Não Funcionais
+
+| ID | Descrição do Requisito | Prioridade |
+|---|---|---|
+| RNF-01 | O sistema deve apresentar bom desempenho durante sua utilização. | 🟡 MÉDIA |
+| RNF-02 | O sistema deve garantir a segurança dos dados dos usuários. | 🔴 ALTA |
+| RNF-03 | O sistema deve possuir uma interface simples e de fácil utilização. | 🔴 ALTA |
+| RNF-04 | O sistema deve ser compatível com os principais navegadores web. | 🟡 MÉDIA |
+| RNF-05 | O sistema deve permitir futuras atualizações e expansão de funcionalidades. | 🟡 MÉDIA |
+| RNF-06 | O sistema deve manter os dados armazenados de forma segura e íntegra. | 🔴 ALTA |
+
+# 3.4 Restrições do Projeto
+
+📌 **Restrições** são limitações externas impostas ao projeto.
+
+Elas podem envolver:
+- 📅 Prazo
+- 🖥️ Tecnologia obrigatória ou proibida
+- 🌐 Ambiente de execução
+- 📜 Normas legais
+- 🏢 Políticas institucionais
+
+⚠️ Diferente dos RNFs, as restrições impõem **limites fixos** ao projeto.
+
+---
+
+## Tabela de Restrições
+
+| ID  | Restrição |
+|-----|-----------|
+| R-01 | O projeto deverá ser entregue até o final do semestre. |
+| R-02 | O sistema deve funcionar apenas dentro da rede interna da empresa. |
+| R-03 | O software deve ser compatível com Windows e Linux. |
+| R-04 | (Descreva aqui a restrição 4 do seu projeto) |
+| R-05 | (Descreva aqui a restrição 5 do seu projeto) |
+| R-06 | (Descreva aqui a restrição 6 do seu projeto) |
+| R-07 | (Descreva aqui a restrição 7 do seu projeto) |
+| R-08 | (Descreva aqui a restrição 8 do seu projeto) |
+
+---
+## 3.5 Regras de Negócio
+
+> Regras de Negócio definem as condições e políticas que o sistema deve seguir para garantir o correto funcionamento alinhado ao negócio.  
+>  
+> Elas indicam **quando** e **como** certas ações devem ocorrer, usando o padrão:  
+>  
+> **Se (condição) for verdadeira, então (ação) deve ser tomada.**  
+>  
+> Exemplo:  
+> - "Um usuário só poderá finalizar um cadastro se todos os dados forem inseridos e validados com sucesso."  
+>  
+> Também pode ser escrito assim (if/then):  
+> - "Se o usuário tem saldo acima de X, então a opção de empréstimo estará liberada."
+
+---
+
+ A tabela abaixo deve ser preenchida com as regras de negócio que **impactam seu projeto**. Os textos no quadro são apenas ilustrativos.
+
+|ID    | Regra de Negócio                                                       |
+|-------|-----------------------------------------------------------------------|
+|RN-01 | Usuário só pode cadastrar até 10 tarefas por dia.                      |
+|RN-02 | Apenas administradores podem alterar permissões de usuários.           |
+|RN-03 | Tarefas vencidas devem ser destacadas em vermelho no sistema.          |
+|RN-04 | *(Descreva aqui a restrição 4 do seu projeto)*                         |
+|RN-05 | *(Descreva aqui a restrição 5 do seu projeto)*                         |
+
+💡 **Dica:** Explique sempre o motivo ou impacto da regra no sistema.
+
+---
+> **Links Úteis**:
+> - [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
+> - [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
