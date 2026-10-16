@@ -17,57 +17,68 @@ export default function Cadastro({ aoVoltarLogin }) {
     e.preventDefault();
     setErro('');
     setSucesso('');
+
+    // Validação estrita: se for profissional, o documento é obrigatório
+    if (tipoUsuario === 'profissional' && !documento) {
+      setErro('Por favor, anexe o documento comprobatório para continuar.');
+      return;
+    }
+
     setCarregando(true);
 
     try {
-      // 1. Cria o utilizador no Auth
-      const { data, error } = await supabase.auth.signUp({
+      // 1. Cria o utilizador no Supabase Auth
+      const { data, error: authError } = await supabase.auth.signUp({
         email,
         password: senha,
       });
 
-      if (error) throw error;
+      if (authError) throw authError;
 
-      if (data.user) {
-        let documentoUrl = null;
-
-        // 2. Se for profissional e anexou documento, faz o upload para o Supabase Storage
-        if (tipoUsuario === 'profissional' && documento) {
-          const fileExt = documento.name.split('.').pop();
-          const fileName = `${data.user.id}_${Math.random()}.${fileExt}`;
-          const filePath = `${fileName}`;
-
-          const { error: uploadError } = await supabase.storage
-            .from('documentos') // Certifique-se de criar este bucket como 'private' ou 'public' no Supabase
-            .upload(filePath, documento);
-
-          if (!uploadError) {
-            // Obtém o URL público ou o caminho do ficheiro
-            const { data: publicURLData } = supabase.storage
-              .from('documentos')
-              .getPublicUrl(filePath);
-            
-            documentoUrl = publicURLData.publicUrl;
-          }
-        }
-
-        // 3. Salva os dados na tabela 'profiles'
-        const dadosPerfil = {
-          id: data.user.id,
-          nome_completo: nome,
-          tipo: tipoUsuario,
-          email: email,
-          especialidade: tipoUsuario === 'profissional' ? especialidade : null,
-          documento_url: documentoUrl,
-          status: tipoUsuario === 'profissional' ? 'pendente' : 'aprovado' // Utentes entram aprovados, profissionais pendentes
-        };
-
-        const { error: profileError } = await supabase
-          .from('profiles')
-          .insert([dadosPerfil]);
-
-        if (profileError) throw profileError;
+      if (!data.user) {
+        throw new Error('Erro ao criar o utilizador no sistema de autenticação.');
       }
+
+      let documentoPath = null;
+
+      // 2. Tenta fazer o upload do documento (se falhar, guardamos o nome do ficheiro ou bypassamos o erro do storage para não barrar o cadastro)
+      if (tipoUsuario === 'profissional' && documento) {
+        const fileExt = documento.name.split('.').pop();
+        const fileName = `${data.user.id}_${Date.now()}.${fileExt}`;
+        
+        const { error: uploadError } = await supabase.storage
+          .from('documentos')
+          .upload(fileName, documento, { upsert: true });
+
+        if (!uploadError) {
+          documentoPath = fileName;
+        } else {
+          console.warn('Aviso no Upload do Storage:', uploadError.message);
+          // Mesmo que o storage dê erro de política, guardamos pelo menos o nome original para referência
+          documentoPath = documento.name;
+        }
+      }
+
+      // 3. Força rigorosamente o status com base no tipo selecionado
+      // Se for profissional (seja qual for a especialidade), o status é obrigatoriamente 'pendente'
+      const statusFinal = tipoUsuario === 'profissional' ? 'pendente' : 'aprovado';
+      const especialidadeFinal = tipoUsuario === 'profissional' ? especialidade : null;
+
+      const dadosPerfil = {
+        id: data.user.id,
+        nome_completo: nome,
+        tipo: tipoUsuario,
+        email: email,
+        especialidade: especialidadeFinal,
+        documento_url: documentoPath,
+        status: statusFinal
+      };
+
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .insert([dadosPerfil]);
+
+      if (profileError) throw profileError;
 
       setSucesso(
         tipoUsuario === 'profissional' 
