@@ -179,8 +179,7 @@ Elas podem envolver:
 |RN-07 | Se um utilizador submeter um comentário numa publicação do feed, então o sistema associará o comentário ao post e exibirá a mensagem instantaneamente para todos os visualizadores sem recarregar a página. |
 |RN-08 | Se um profissional anexar um ficheiro de imagem durante a criação de uma publicação, então o sistema fará o upload para o bucket de armazenamento correspondente no Supabase Storage e gerará um link público. |
 |RN-09 | Se um administrador aprovar ou rejeitar o cadastro de um profissional, então o sistema atualizará o status do perfil e registará o respetivo motivo de moderação. |
-|RN-10 | Se um utilizador não autenticado tentar interagir com curtidas ou comentários, então o sistema bloqueará a ação e exigirá o início de sessão. |
-|RN-11 | Se um utilizador registar uma curtida (like) numa publicação onde já tenha curtido anteriormente, então o sistema removerá a curtida existente (alternância de estado).                         |
+|RN-10 | Se um utilizador não autenticado tentar interagir com curtidas ou comentários, então o sistema bloqueará a ação e exigirá o início de sessão. |                        |
 
 💡 **Dica:** Explique sempre o motivo ou impacto da regra no sistema.
 
