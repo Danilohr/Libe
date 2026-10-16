@@ -90,6 +90,40 @@ Como usuário, quero encerrar uma chamada pela própria tela para que eu possa f
 
 ---
 
+### História 9 (relacionada ao RF-09)
+
+Como profissional, quero registar, abrir, fechar ou apagar slots de horários de atendimento para que eu possa gerir a minha disponibilidade na agenda.
+
+---
+
+### História 10 (relacionada ao RF-10)
+
+Como profissional aprovado, quero criar publicações contendo texto e suporte a upload de imagens para que possa partilhar conteúdos relevantes no feed da comunidade.
+
+---
+
+### História 11 (relacionada ao RF-11)
+
+Como autor de uma publicação, quero poder apagar o meu post e o respetivo ficheiro de imagem associado para que consiga remover conteúdos publicados por engano ou desatualizados.
+
+---
+
+### História 12 (relacionada ao RF-12)
+
+Como utilizador autenticado, quero dar e remover curtidas (likes) nas publicações do feed para que possa demonstrar apoio e interagir com o conteúdo.
+
+---
+
+### História 13 (relacionada ao RF-13)
+
+Como utilizador, quero escrever e visualizar comentários em tempo real nas publicações para que possa debater e trocar ideias com os outros membros da comunidade.
+
+---
+
+### História 14 (relacionada ao RF-14)
+
+Como administrador do sistema, quero que o acesso à criação de posts e moderação seja restrito apenas a perfis devidamente aprovados para que a segurança e a qualidade do feed sejam mantidas.
+
 
 ---
 
