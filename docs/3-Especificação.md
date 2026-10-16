@@ -170,11 +170,17 @@ Elas podem envolver:
 
 |ID    | Regra de Negócio                                                       |
 |-------|-----------------------------------------------------------------------|
-|RN-01 | Usuário só pode cadastrar até 10 tarefas por dia.                      |
-|RN-02 | Apenas administradores podem alterar permissões de usuários.           |
-|RN-03 | Tarefas vencidas devem ser destacadas em vermelho no sistema.          |
-|RN-04 | *(Descreva aqui a restrição 4 do seu projeto)*                         |
-|RN-05 | *(Descreva aqui a restrição 5 do seu projeto)*                         |
+|RN-01 | Se um utilizador se registar com o perfil de profissional, então o seu status inicial será definido como "pendente" e o acesso às funcionalidades de publicação ficará bloqueado até aprovação do administrador.                     |
+|RN-02 | Se o perfil de um profissional for rejeitado pelo administrador, então o sistema permitirá que ele atualize os seus dados e documentos para solicitar uma nova análise.           |
+|RN-03 | Se um utilizador tiver o status de aprovado e for do tipo profissional ou administrador, então o sistema exibirá a opção para criar novas publicações com texto e imagem no feed.         |
+|RN-04 | Se um utilizador tentar apagar uma publicação, então o sistema validará se o ID do utilizador autenticado corresponde estritamente ao autor do post.                       |
+|RN-05 | Se um utilizador registar uma curtida (like) numa publicação onde já tenha curtido anteriormente, então o sistema removerá a curtida existente (alternância de estado).                         |
+|RN-06 | Se um profissional abrir novos horários na sua agenda, então o sistema disponibilizará os slots para visualização imediata pelos alunos e utilizadores comuns.   |
+|RN-07 | Se um utilizador submeter um comentário numa publicação do feed, então o sistema associará o comentário ao post e exibirá a mensagem instantaneamente para todos os visualizadores sem recarregar a página. |
+|RN-08 | Se um profissional anexar um ficheiro de imagem durante a criação de uma publicação, então o sistema fará o upload para o bucket de armazenamento correspondente no Supabase Storage e gerará um link público. |
+|RN-09 | Se um administrador aprovar ou rejeitar o cadastro de um profissional, então o sistema atualizará o status do perfil e registará o respetivo motivo de moderação. |
+|RN-10 | Se um utilizador não autenticado tentar interagir com curtidas ou comentários, então o sistema bloqueará a ação e exigirá o início de sessão. |
+|RN-11 | Se um utilizador registar uma curtida (like) numa publicação onde já tenha curtido anteriormente, então o sistema removerá a curtida existente (alternância de estado).                         |
 
 💡 **Dica:** Explique sempre o motivo ou impacto da regra no sistema.
 
