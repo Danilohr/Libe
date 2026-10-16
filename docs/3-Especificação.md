@@ -28,8 +28,15 @@ O objetivo é organizar claramente as funcionalidades, qualidades e limites da s
 | RF-04 | O sistema deve permitir filtrar a lista por tipo (profissional ou intérprete). | 🔴 ALTA |
 | RF-05 | O sistema deve permitir o acesso à tela de chamada. |  🟡 MÉDIA  |
 | RF-06 | O sistema deve armazenar no banco de dados as informações fornecidas no cadastro do usuário. | 🔴 ALTA |
-| RF-07 |O sistema deve validar o preenchimento dos campos obrigatórios antes de concluir o cadastro. | 🔴 ALTA |
-| RF-08 | O sistema deve permitir que o usuário encerre uma chamada pela própria tela de chamada. | 🟡 MÉDIA  |
+| RF-07 | O sistema deve validar o preenchimento dos campos obrigatórios antes de concluir o cadastro. | 🔴 ALTA |
+| RF-08 | O sistema deve permitir que os profissionais registem, abram, fechem ou apaguem slots de horários de atendimento na agenda. | 🔴 ALTA  |
+| RF-09 | O sistema deve permitir que o usuário encerre uma chamada pela própria tela de chamada. | 🟡 MÉDIA  |
+| RF-10 | O sistema deve permitir que profissionais aprovados criem publicações (posts) contendo texto e suporte a upload de imagens no feed da comunidade. | 🔴 ALTA  |
+| RF-11 | O sistema deve permitir que o autor apague as suas próprias publicações e os respetivos ficheiros de imagem associados no storage. | 🟡 MÉDIA  |
+| RF-12 | O sistema deve permitir que os utilizadores autenticados deem e removam curtidas (likes) nas publicações do feed. | 🟡 MÉDIA  |
+| RF-13 | O sistema deve permitir que os utilizadores escrevam e visualizem comentários em tempo real nas publicações do feed. | 🔴 ALTA  |
+| RF-14 | O sistema deve restringir o acesso à criação de posts e moderação de documentos estritamente a perfis com status aprovado (profissionais e administradores). | 🔴 ALTA  |
+
 
 
 ---
@@ -110,6 +117,9 @@ Eles garantem a qualidade da solução.
 | RNF-04 | O sistema deve ser compatível com os principais navegadores web. | 🟡 MÉDIA |
 | RNF-05 | O sistema deve permitir futuras atualizações e expansão de funcionalidades. | 🟡 MÉDIA |
 | RNF-06 | O sistema deve manter os dados armazenados de forma segura e íntegra. | 🔴 ALTA |
+| RNF-07 | O sistema deve implementar políticas de segurança a nível de linha (Row Level Security - RLS) na base de dados para controlar estritamente o acesso, leitura e escrita de dados por utilizador. | 🔴 ALTA |
+| RNF-08 | As interações de engajamento no feed (curtidas e comentários) devem utilizar atualização otimizada no estado local para garantir feedback visual instantâneo sem recarregamentos globais da página. | 🟡 MÉDIA |
+| RNF-09 | O sistema deve utilizar armazenamento em nuvem segregado por buckets com regras restritivas para o upload de imagens de publicações e documentos profissionais. | 🔴 ALTA |
 
 # 3.4 Restrições do Projeto
 
