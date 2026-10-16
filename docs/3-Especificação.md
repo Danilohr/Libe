@@ -143,11 +143,11 @@ Elas podem envolver:
 | R-01 | O projeto deverá ser entregue até o final do semestre. |
 | R-02 | O sistema deve funcionar apenas dentro da rede interna da empresa. |
 | R-03 | O software deve ser compatível com Windows e Linux. |
-| R-04 | (Descreva aqui a restrição 4 do seu projeto) |
-| R-05 | (Descreva aqui a restrição 5 do seu projeto) |
-| R-06 | (Descreva aqui a restrição 6 do seu projeto) |
-| R-07 | (Descreva aqui a restrição 7 do seu projeto) |
-| R-08 | (Descreva aqui a restrição 8 do seu projeto) |
+| R-04 | O sistema deve utilizar obrigatoriamente a plataforma Supabase para serviços de autenticação e gestão de base de dados relacional. |
+| R-05 | A criação de publicações no feed e a moderação de documentos são restritas exclusivamente a utilizadores com o perfil de profissional aprovado ou administrador. |
+| R-06 | O armazenamento de ficheiros multimédia (imagens de posts e documentos profissionais) deve utilizar obrigatoriamente os buckets configurados no Supabase Storage. |
+| R-07 | A base de dados deve implementar restrições de acesso estritas através de políticas de nível de linha (Row Level Security - RLS). |
+| R-08 | As interações de curtidas e comentários devem garantir uma experiência fluida através de atualizações otimizadas no estado local, sem recarregamentos globais da página.    |
 
 ---
 ## 3.5 Regras de Negócio
