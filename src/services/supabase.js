@@ -1,12 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = 'https://seu-projeto.supabase.co';
-const supabaseAnonKey = 'sua_anon_key_aqui';
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    persistSession: false,
-    autoRefreshToken: true,
-    detectSessionInUrl: false,
-  },
-});
+console.log("Supabase URL carregado:", supabaseUrl ? "OK" : "EM FALTA!");
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey)
