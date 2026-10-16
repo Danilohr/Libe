@@ -1,12 +1,20 @@
 import { useEffect, useState } from "react";
 import logo from "../assets/logo-libe.jpeg";
 import { supabase } from "../services/supabase";
-import Feed from "./Feed"; // <--- Importação do componente Feed isolado
+import Feed from "./Feed";
+import HomeProfissional from "./HomeProfissional"; // <--- Importando a Home do Profissional
 
 export default function AgendaProfissional({ aoSair }) {
-  const [abaAtiva, setAbaAtiva] = useState("agenda"); // 'agenda' ou 'feed'
+  // Inicia diretamente na home do profissional após o login
+  const [abaAtiva, setAbaAtiva] = useState(() => {
+    return localStorage.getItem("libe_prof_aba") || "home";
+  });
 
-  // Estados da Agenda
+  useEffect(() => {
+    localStorage.setItem("libe_prof_aba", abaAtiva);
+  }, [abaAtiva]);
+
+  // Estados da Agenda (mantidos do código original)
   const [dataSelecionada, setDataSelecionada] = useState("");
   const [horaInicio, setHoraInicio] = useState("09:00");
   const [horaFim, setHoraFim] = useState("10:00");
@@ -15,7 +23,6 @@ export default function AgendaProfissional({ aoSair }) {
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
 
-  // 1. Buscar agenda do profissional
   const buscarAgenda = async () => {
     setCarregandoAgenda(true);
     try {
@@ -42,7 +49,6 @@ export default function AgendaProfissional({ aoSair }) {
     buscarAgenda();
   }, []);
 
-  // Adicionar slot de atendimento
   const handleCriarSlot = async (e) => {
     e.preventDefault();
     setErro("");
@@ -181,6 +187,30 @@ export default function AgendaProfissional({ aoSair }) {
               gap: "8px",
             }}
           >
+            {/* Botão Home */}
+            <button
+              onClick={() => setAbaAtiva("home")}
+              style={{
+                width: "100%",
+                padding: "12px 16px",
+                backgroundColor:
+                  abaAtiva === "home" ? "#2563eb" : "transparent",
+                color: "#ffffff",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer",
+                fontWeight: "600",
+                fontSize: "13px",
+                textAlign: "left",
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+              }}
+            >
+              <span>🏠</span> Início (Home)
+            </button>
+
+            {/* Botão Agenda */}
             <button
               onClick={() => setAbaAtiva("agenda")}
               style={{
@@ -203,6 +233,7 @@ export default function AgendaProfissional({ aoSair }) {
               <span>📅</span> Meus Horários
             </button>
 
+            {/* Botão Feed */}
             <button
               onClick={() => setAbaAtiva("feed")}
               style={{
@@ -270,7 +301,10 @@ export default function AgendaProfissional({ aoSair }) {
           boxSizing: "border-box",
         }}
       >
-        {/* ABA 1: AGENDA E HORÁRIOS */}
+        {/* ABA 1: HOME DO PROFISSIONAL */}
+        {abaAtiva === "home" && <HomeProfissional />}
+
+        {/* ABA 2: GESTÃO DE AGENDA E HORÁRIOS */}
         {abaAtiva === "agenda" && (
           <div>
             <div style={{ marginBottom: "24px" }}>
@@ -548,8 +582,8 @@ export default function AgendaProfissional({ aoSair }) {
                             }}
                           >
                             📅 {slot.data.split("-").reverse().join("/")}{" "}
-                            &nbsp;|&nbsp; ⏰ {slot.horario_inicio.slice(0, 5)}{" "}
-                            às {slot.horario_fim.slice(0, 5)}
+                            &nbsp;|&nbsp; ⏰ {slot.horario_inicio.slice(0, 5)} às{" "}
+                            {slot.horario_fim.slice(0, 5)}
                           </div>
                           <span
                             style={{
@@ -643,7 +677,7 @@ export default function AgendaProfissional({ aoSair }) {
           </div>
         )}
 
-        {/* ABA 2: FEED DA COMUNIDADE */}
+        {/* ABA 3: FEED DA COMUNIDADE */}
         {abaAtiva === "feed" && <Feed />}
       </main>
     </div>

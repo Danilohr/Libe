@@ -26,10 +26,10 @@ export default function HomeProfissional({ user, stats, proximasConsultas }) {
 
       <div style={s.kpiGrid}>
         {[
-          { label: "Consultas hoje",    valor: st.consultasHoje,   cor: "#29abe2", icon: "📅" },
-          { label: "Consultas no mês",  valor: st.consultasMes,    cor: "#8b5cf6", icon: "📊" },
+          { label: "Consultas hoje",    valor: st.consultasHoje,    cor: "#29abe2", icon: "📅" },
+          { label: "Consultas no mês",  valor: st.consultasMes,     cor: "#8b5cf6", icon: "📊" },
           { label: "Avaliação média",   valor: `${st.avaliacaoMedia} ⭐`, cor: "#f59e0b", icon: "⭐" },
-          { label: "Clientes ativos",   valor: st.clientesAtivos,  cor: "#22c55e", icon: "👥" },
+          { label: "Clientes ativos",   valor: st.clientesAtivos,   cor: "#22c55e", icon: "👥" },
         ].map(k => (
           <div key={k.label} style={s.kpiCard}>
             <span style={s.kpiIcon}>{k.icon}</span>

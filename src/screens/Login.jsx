@@ -580,26 +580,6 @@ export default function Login({
           Criar conta
         </button>
       </div>
-
-      {/* Atalho de teste para o Feed do Utilizador / Aluno (Sempre visível) */}
-      <div style={{ textAlign: "center", marginTop: "16px" }}>
-        <button
-          type="button"
-          onClick={aoIrParaFeedAluno}
-          style={{
-            background: "none",
-            border: "none",
-            color: "#2563eb",
-            cursor: "pointer",
-            fontSize: "13px",
-            textDecoration: "underline",
-            padding: 0,
-            fontWeight: "500",
-          }}
-        >
-          🧪 Testar Feed (Visão do Aluno)
-        </button>
-      </div>
     </div>
   );
 }

@@ -5,11 +5,13 @@ const ASSUNTOS = ["Saúde", "Educação", "Jurídico", "Financeiro", "Atendiment
 
 export default function Chamada({ user }) {
   const [profissionais, setProfissionais] = useState([]);
-  const [profissional, setProfissional]   = useState("");
-  const [assunto, setAssunto]             = useState("");
-  const [status, setStatus]               = useState("idle");
-  const [meetLink, setMeetLink]           = useState("");
+  const [profissional, setProfissional] = useState("");
+  const [assunto, setAssunto] = useState("");
+  const [status, setStatus] = useState("idle"); // idle, aguardando, link_gerado
+  const [solicitacaoId, setSolicitacaoId] = useState(null);
+  const [meetLink, setMeetLink] = useState("");
 
+  // Busca profissionais aprovados
   useEffect(() => {
     supabase
       .from("profiles")
@@ -20,13 +22,76 @@ export default function Chamada({ user }) {
       .catch(console.error);
   }, []);
 
-  function handleEnviar() {
-    if (!profissional || !assunto) { alert("Selecione o profissional e o assunto."); return; }
+  // Escuta em Tempo Real (Realtime) se o profissional aceitou a solicitação
+  useEffect(() => {
+    if (!solicitacaoId) return;
+
+    const channel = supabase
+      .channel(`solicitacao_${solicitacaoId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "solicitacoes_chamada",
+          filter: `id=eq.${solicitacaoId}`,
+        },
+        (payload) => {
+          if (payload.new.status === "aceito") {
+            setMeetLink(payload.new.meet_link);
+            setStatus("link_gerado");
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [solicitacaoId]);
+
+  async function handleEnviar() {
+    if (!profissional || !assunto) {
+      alert("Selecione o profissional e o assunto.");
+      return;
+    }
+
     setStatus("aguardando");
-    setTimeout(() => { setMeetLink(`https://meet.jit.si/libe-${Date.now()}`); setStatus("link_gerado"); }, 3000);
+    try {
+      const { data: authData } = await supabase.auth.getUser();
+      if (!authData.user) throw new Error("Utilizador não autenticado.");
+
+      const linkUnico = `https://meet.jit.si/libe-${Date.now()}`;
+
+      // Insere a solicitação na base de dados para o profissional ver
+      const { data, error } = await supabase
+        .from("solicitacoes_chamada")
+        .insert({
+          aluno_id: authData.user.id,
+          aluno_nome: user?.name || "Aluno",
+          profissional_id: profissional,
+          assunto: assunto,
+          status: "pendente",
+          meet_link: linkUnico,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+      setSolicitacaoId(data.id);
+    } catch (err) {
+      alert("Erro ao enviar solicitação: " + err.message);
+      setStatus("idle");
+    }
   }
 
-  function resetar() { setProfissional(""); setAssunto(""); setMeetLink(""); setStatus("idle"); }
+  function resetar() {
+    setProfissional("");
+    setAssunto("");
+    setMeetLink("");
+    setSolicitacaoId(null);
+    setStatus("idle");
+  }
 
   return (
     <div style={s.wrapper}>
@@ -35,7 +100,7 @@ export default function Chamada({ user }) {
         <ol style={s.steps}>
           <li>Selecione o profissional.</li>
           <li>Selecione o assunto.</li>
-          <li>Clique em enviar e aguarde — o intérprete estará aceitando em breve.</li>
+          <li>Clique em enviar e aguarde o profissional aceitar a chamada.</li>
         </ol>
       </div>
 
@@ -46,14 +111,22 @@ export default function Chamada({ user }) {
               <label style={s.label}>PROFISSIONAL</label>
               <select style={s.select} value={profissional} onChange={(e) => setProfissional(e.target.value)}>
                 <option value="">Escolha um profissional...</option>
-                {profissionais.map((p) => <option key={p.id} value={p.id}>{p.nome_completo} — {p.especialidade ?? "Intérprete"}</option>)}
+                {profissionais.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.nome_completo} — {p.especialidade ?? "Intérprete"}
+                  </option>
+                ))}
               </select>
             </div>
             <div style={s.formGroup}>
               <label style={s.label}>ASSUNTO</label>
               <select style={s.select} value={assunto} onChange={(e) => setAssunto(e.target.value)}>
                 <option value="">Escolha um assunto...</option>
-                {ASSUNTOS.map((a) => <option key={a} value={a}>{a}</option>)}
+                {ASSUNTOS.map((a) => (
+                  <option key={a} value={a}>
+                    {a}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -64,7 +137,8 @@ export default function Chamada({ user }) {
       {status === "aguardando" && (
         <div style={s.aguardando}>
           <div style={s.spinner} />
-          <p style={s.aguardandoText}>Aguardando o profissional aceitar sua solicitação...</p>
+          <p style={s.aguardandoText}>Solicitação enviada! Aguardando o profissional aceitar...</p>
+          <button style={s.btnOutline} onClick={resetar}>Cancelar</button>
         </div>
       )}
 

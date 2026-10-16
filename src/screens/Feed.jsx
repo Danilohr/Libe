@@ -45,7 +45,6 @@ export default function Feed() {
         setPerfilUsuario(profile);
       }
 
-      // Buscar posts com o nome e especialidade do autor
       const { data: postsData, error: postsError } = await supabase
         .from("posts")
         .select(
@@ -59,7 +58,6 @@ export default function Feed() {
       if (postsError) throw postsError;
       setPosts(postsData || []);
 
-      // Buscar comentários com o nome de quem comentou
       const { data: comsData, error: comsError } = await supabase
         .from("comentarios")
         .select(
@@ -79,7 +77,6 @@ export default function Feed() {
         setComentarios(agrupados);
       }
 
-      // Buscar curtidas
       const { data: likesData, error: likesError } = await supabase
         .from("curtidas")
         .select("*");
@@ -267,37 +264,26 @@ export default function Feed() {
     perfilUsuario.status === "aprovado";
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        backgroundColor: "#f1f5f9",
-        fontFamily: '"Inter", sans-serif',
-        paddingBottom: "40px",
-      }}
-    >
-      <header
+    <div style={{ width: "100%", maxWidth: "680px", margin: "0 auto" }}>
+      {/* Cabeçalho Interno do Feed (Integrado sem ultrapassar bordas) */}
+      <div
         style={{
-          backgroundColor: "#ffffff",
-          padding: "16px 40px",
-          borderBottom: "1px solid #e2e8f0",
-          position: "sticky",
-          top: 0,
-          zIndex: 40,
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
+          marginBottom: "24px",
         }}
       >
-        <h1
+        <h2
           style={{
             margin: 0,
-            fontSize: "20px",
+            fontSize: "22px",
             fontWeight: "700",
             color: "#0f172a",
           }}
         >
           Feed da Comunidade
-        </h1>
+        </h2>
 
         {podePublicar && (
           <button
@@ -320,292 +306,286 @@ export default function Feed() {
             Nova Publicação
           </button>
         )}
-      </header>
+      </div>
 
-      <main
-        style={{ padding: "40px 20px", maxWidth: "680px", margin: "0 auto" }}
-      >
-        {carregando ? (
-          <p style={{ textAlign: "center", color: "#64748b", padding: "40px" }}>
-            A carregar publicações...
-          </p>
-        ) : posts.length === 0 ? (
-          <p
-            style={{
-              textAlign: "center",
-              color: "#64748b",
-              padding: "40px",
-              backgroundColor: "#ffffff",
-              borderRadius: "12px",
-              border: "1px solid #e2e8f0",
-            }}
-          >
-            Ainda não existem publicações no feed.
-          </p>
-        ) : (
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "24px" }}
-          >
-            {posts.map((post) => {
-              const autor = post.profiles || {};
-              const listaComentarios = comentarios[post.id] || [];
-              const ehAutor =
-                perfilUsuario && perfilUsuario.id === post.autor_id;
+      {carregando ? (
+        <p style={{ textAlign: "center", color: "#64748b", padding: "40px" }}>
+          A carregar publicações...
+        </p>
+      ) : posts.length === 0 ? (
+        <p
+          style={{
+            textAlign: "center",
+            color: "#64748b",
+            padding: "40px",
+            backgroundColor: "#ffffff",
+            borderRadius: "12px",
+            border: "1px solid #e2e8f0",
+          }}
+        >
+          Ainda não existem publicações no feed.
+        </p>
+      ) : (
+        <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+          {posts.map((post) => {
+            const autor = post.profiles || {};
+            const listaComentarios = comentarios[post.id] || [];
+            const ehAutor =
+              perfilUsuario && perfilUsuario.id === post.autor_id;
 
-              const infoCurtida = curtidasInfo[post.id] || {
-                total: 0,
-                curtiuEu: false,
-              };
-              const abertoComentarios = comentariosAbertos[post.id] || false;
+            const infoCurtida = curtidasInfo[post.id] || {
+              total: 0,
+              curtiuEu: false,
+            };
+            const abertoComentarios = comentariosAbertos[post.id] || false;
 
-              return (
-                <article
-                  key={post.id}
+            return (
+              <article
+                key={post.id}
+                style={{
+                  backgroundColor: "#ffffff",
+                  borderRadius: "16px",
+                  border: "1px solid #e2e8f0",
+                  overflow: "hidden",
+                  boxShadow: "0 4px 6px -1px rgba(0,0,0,0.05)",
+                }}
+              >
+                <div
                   style={{
-                    backgroundColor: "#ffffff",
-                    borderRadius: "16px",
-                    border: "1px solid #e2e8f0",
-                    overflow: "hidden",
-                    boxShadow: "0 4px 6px -1px rgba(0,0,0,0.05)",
+                    padding: "20px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
+                    borderBottom: "1px solid #f1f5f9",
                   }}
                 >
-                  <div
-                    style={{
-                      padding: "20px",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                      borderBottom: "1px solid #f1f5f9",
-                    }}
-                  >
-                    <UserCircle size={40} color="#94a3b8" />
-                    <div>
-                      <h4
-                        style={{
-                          margin: "0 0 2px 0",
-                          fontSize: "16px",
-                          fontWeight: "600",
-                          color: "#0f172a",
-                        }}
-                      >
-                        {autor.nome_completo || "Profissional"}
-                      </h4>
-                      <p
-                        style={{
-                          margin: 0,
-                          fontSize: "12px",
-                          color: "#64748b",
-                          textTransform: "capitalize",
-                        }}
-                      >
-                        {autor.especialidade ? `${autor.especialidade} • ` : ""}
-                        {new Date(post.created_at).toLocaleDateString("pt-PT", {
-                          day: "2-digit",
-                          month: "2-digit",
-                          year: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </p>
-                    </div>
-                    {ehAutor && (
-                      <button
-                        onClick={() => apagarPost(post.id, post.imagem_url)}
-                        style={{
-                          marginLeft: "auto",
-                          background: "none",
-                          border: "none",
-                          color: "#ef4444",
-                          cursor: "pointer",
-                        }}
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    )}
-                  </div>
-
-                  <div style={{ padding: "20px" }}>
-                    {post.conteudo && (
-                      <p
-                        style={{
-                          margin: "0 0 16px 0",
-                          fontSize: "15px",
-                          color: "#334155",
-                          lineHeight: "1.6",
-                          whiteSpace: "pre-wrap",
-                        }}
-                      >
-                        {post.conteudo}
-                      </p>
-                    )}
-
-                    {post.imagem_url && (
-                      <img
-                        src={post.imagem_url}
-                        alt="Imagem da publicação"
-                        style={{
-                          width: "100%",
-                          maxHeight: "500px",
-                          objectFit: "cover",
-                          borderRadius: "12px",
-                          border: "1px solid #e2e8f0",
-                        }}
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
-
-                  <div
-                    style={{
-                      padding: "12px 20px",
-                      borderTop: "1px solid #f1f5f9",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "20px",
-                      backgroundColor: "#fafafa",
-                    }}
-                  >
-                    <button
-                      onClick={() => handleToggleCurtida(post.id)}
+                  <UserCircle size={40} color="#94a3b8" />
+                  <div>
+                    <h4
                       style={{
-                        background: "none",
-                        border: "none",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        cursor: "pointer",
-                        fontSize: "14px",
+                        margin: "0 0 2px 0",
+                        fontSize: "16px",
                         fontWeight: "600",
-                        color: infoCurtida.curtiuEu ? "#e11d48" : "#64748b",
+                        color: "#0f172a",
                       }}
                     >
-                      <Heart
-                        size={20}
-                        fill={infoCurtida.curtiuEu ? "#e11d48" : "none"}
-                      />
-                      <span>{infoCurtida.total}</span>
-                    </button>
-
-                    <button
-                      onClick={() => toggleComentarios(post.id)}
+                      {autor.nome_completo || "Profissional"}
+                    </h4>
+                    <p
                       style={{
-                        background: "none",
-                        border: "none",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        cursor: "pointer",
-                        fontSize: "14px",
-                        fontWeight: "600",
+                        margin: 0,
+                        fontSize: "12px",
                         color: "#64748b",
+                        textTransform: "capitalize",
                       }}
                     >
-                      <MessageSquare size={20} />
-                      <span>{listaComentarios.length} Comentários</span>
-                    </button>
+                      {autor.especialidade ? `${autor.especialidade} • ` : ""}
+                      {new Date(post.created_at).toLocaleDateString("pt-PT", {
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </p>
                   </div>
-
-                  {abertoComentarios && (
-                    <div
+                  {ehAutor && (
+                    <button
+                      onClick={() => apagarPost(post.id, post.imagem_url)}
                       style={{
-                        backgroundColor: "#f8fafc",
-                        padding: "16px 20px",
-                        borderTop: "1px solid #e2e8f0",
+                        marginLeft: "auto",
+                        background: "none",
+                        border: "none",
+                        color: "#ef4444",
+                        cursor: "pointer",
                       }}
                     >
-                      {listaComentarios.length > 0 && (
-                        <div
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: "10px",
-                            marginBottom: "16px",
-                          }}
-                        >
-                          {listaComentarios.map((com) => (
-                            <div
-                              key={com.id}
+                      <Trash2 size={16} />
+                    </button>
+                  )}
+                </div>
+
+                <div style={{ padding: "20px" }}>
+                  {post.conteudo && (
+                    <p
+                      style={{
+                        margin: "0 0 16px 0",
+                        fontSize: "15px",
+                        color: "#334155",
+                        lineHeight: "1.6",
+                        whiteSpace: "pre-wrap",
+                      }}
+                    >
+                      {post.conteudo}
+                    </p>
+                  )}
+
+                  {post.imagem_url && (
+                    <img
+                      src={post.imagem_url}
+                      alt="Imagem da publicação"
+                      style={{
+                        width: "100%",
+                        maxHeight: "500px",
+                        objectFit: "cover",
+                        borderRadius: "12px",
+                        border: "1px solid #e2e8f0",
+                      }}
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+
+                <div
+                  style={{
+                    padding: "12px 20px",
+                    borderTop: "1px solid #f1f5f9",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "20px",
+                    backgroundColor: "#fafafa",
+                  }}
+                >
+                  <button
+                    onClick={() => handleToggleCurtida(post.id)}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                      cursor: "pointer",
+                      fontSize: "14px",
+                      fontWeight: "600",
+                      color: infoCurtida.curtiuEu ? "#e11d48" : "#64748b",
+                    }}
+                  >
+                    <Heart
+                      size={20}
+                      fill={infoCurtida.curtiuEu ? "#e11d48" : "none"}
+                    />
+                    <span>{infoCurtida.total}</span>
+                  </button>
+
+                  <button
+                    onClick={() => toggleComentarios(post.id)}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                      cursor: "pointer",
+                      fontSize: "14px",
+                      fontWeight: "600",
+                      color: "#64748b",
+                    }}
+                  >
+                    <MessageSquare size={20} />
+                    <span>{listaComentarios.length} Comentários</span>
+                  </button>
+                </div>
+
+                {abertoComentarios && (
+                  <div
+                    style={{
+                      backgroundColor: "#f8fafc",
+                      padding: "16px 20px",
+                      borderTop: "1px solid #e2e8f0",
+                    }}
+                  >
+                    {listaComentarios.length > 0 && (
+                      <div
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "10px",
+                          marginBottom: "16px",
+                        }}
+                      >
+                        {listaComentarios.map((com) => (
+                          <div
+                            key={com.id}
+                            style={{
+                              backgroundColor: "#ffffff",
+                              padding: "10px 12px",
+                              borderRadius: "8px",
+                              border: "1px solid #e2e8f0",
+                            }}
+                          >
+                            <p
                               style={{
-                                backgroundColor: "#ffffff",
-                                padding: "10px 12px",
-                                borderRadius: "8px",
-                                border: "1px solid #e2e8f0",
+                                margin: "0 0 4px 0",
+                                fontSize: "13px",
+                                fontWeight: "600",
+                                color: "#0f172a",
                               }}
                             >
-                              <p
-                                style={{
-                                  margin: "0 0 4px 0",
-                                  fontSize: "13px",
-                                  fontWeight: "600",
-                                  color: "#0f172a",
-                                }}
-                              >
-                                {com.profiles?.nome_completo || "Utilizador"}
-                              </p>
-                              <p
-                                style={{
-                                  margin: 0,
-                                  fontSize: "13px",
-                                  color: "#334155",
-                                }}
-                              >
-                                {com.comentario}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                      <div style={{ display: "flex", gap: "8px" }}>
-                        <input
-                          type="text"
-                          placeholder="Escreva um comentário..."
-                          value={textoComentario[post.id] || ""}
-                          onChange={(e) =>
-                            setTextoComentario({
-                              ...textoComentario,
-                              [post.id]: e.target.value,
-                            })
-                          }
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter")
-                              handleCriarComentario(post.id);
-                          }}
-                          style={{
-                            flex: 1,
-                            padding: "9px 12px",
-                            borderRadius: "8px",
-                            border: "1px solid #cbd5e1",
-                            fontSize: "14px",
-                            outline: "none",
-                            backgroundColor: "#ffffff",
-                          }}
-                        />
-                        <button
-                          onClick={() => handleCriarComentario(post.id)}
-                          style={{
-                            padding: "9px 16px",
-                            backgroundColor: "#1e3a8a",
-                            color: "#fff",
-                            border: "none",
-                            borderRadius: "8px",
-                            cursor: "pointer",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                          }}
-                        >
-                          <Send size={18} />
-                        </button>
+                              {com.profiles?.nome_completo || "Utilizador"}
+                            </p>
+                            <p
+                              style={{
+                                margin: 0,
+                                fontSize: "13px",
+                                color: "#334155",
+                              }}
+                            >
+                              {com.comentario}
+                            </p>
+                          </div>
+                        ))}
                       </div>
+                    )}
+
+                    <div style={{ display: "flex", gap: "8px" }}>
+                      <input
+                        type="text"
+                        placeholder="Escreva um comentário..."
+                        value={textoComentario[post.id] || ""}
+                        onChange={(e) =>
+                          setTextoComentario({
+                            ...textoComentario,
+                            [post.id]: e.target.value,
+                          })
+                        }
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter")
+                            handleCriarComentario(post.id);
+                        }}
+                        style={{
+                          flex: 1,
+                          padding: "9px 12px",
+                          borderRadius: "8px",
+                          border: "1px solid #cbd5e1",
+                          fontSize: "14px",
+                          outline: "none",
+                          backgroundColor: "#ffffff",
+                        }}
+                      />
+                      <button
+                        onClick={() => handleCriarComentario(post.id)}
+                        style={{
+                          padding: "9px 16px",
+                          backgroundColor: "#1e3a8a",
+                          color: "#fff",
+                          border: "none",
+                          borderRadius: "8px",
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Send size={18} />
+                      </button>
                     </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </main>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
 
       {modalAberto && (
         <div
