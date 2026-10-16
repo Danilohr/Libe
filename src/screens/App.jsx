@@ -4,13 +4,23 @@ import AdminPainel from "./AdminPainel";
 import AgendaProfissional from "./AgendaProfissional";
 import Cadastro from "./Cadastro";
 import EsqueciSenha from "./EsqueciSenha";
-import Feed from "./Feed"; // <--- Importante: Importar o Feed para a visão de teste
-import Home from "./Home atualizada";
+import Feed from "./Feed";
+import HomeAtualizada from "./Home atualizada";
 import Login from "./Login";
 import NovaSenha from "./NovaSenha";
 
 export default function App() {
-  const [telaAtual, setTelaAtual] = useState("login");
+  // Lê a última tela da sessão ou assume "login" por defeito
+  const [telaAtual, setTelaAtual] = useState(() => {
+    return localStorage.getItem("libe_tela_atual") || "login";
+  });
+
+  // Salva no localStorage sempre que mudar de tela
+  useEffect(() => {
+    if (telaAtual) {
+      localStorage.setItem("libe_tela_atual", telaAtual);
+    }
+  }, [telaAtual]);
 
   useEffect(() => {
     const queryParams = new URLSearchParams(window.location.search);
@@ -65,7 +75,7 @@ export default function App() {
       if (tipo === "administrador" || tipo === "admin") {
         setTelaAtual("admin");
       } else if (tipo === "profissional") {
-        setTelaAtual("agenda");
+        setTelaAtual("agenda"); // Vai para o painel do profissional (que agora tem Home, Agenda e Feed)
       } else {
         setTelaAtual("home");
       }
@@ -77,6 +87,7 @@ export default function App() {
 
   const lidarComLogout = async () => {
     await supabase.auth.signOut();
+    localStorage.removeItem("libe_tela_atual");
     setTelaAtual("login");
   };
 
@@ -157,9 +168,8 @@ export default function App() {
 
       {telaAtual === "agenda" && <AgendaProfissional aoSair={lidarComLogout} />}
 
-      {telaAtual === "home" && <Home aoSair={lidarComLogout} />}
+      {telaAtual === "home" && <HomeAtualizada aoSair={lidarComLogout} />}
 
-      {/* Rota de Teste para o Feed do Aluno */}
       {telaAtual === "feedAluno" && (
         <div>
           <div

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../services/supabase";
 
+
 export default function Profissionais() {
   const [lista, setLista] = useState([]);
   const [carregando, setCarregando] = useState(true);
