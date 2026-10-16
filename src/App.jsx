@@ -5,12 +5,14 @@ import Cadastro from './Cadastro';
 import EsqueciSenha from './EsqueciSenha';
 import NovaSenha from './NovaSenha';
 import AdminPainel from './AdminPainel';
+import AgendaProfissional from './AgendaProfissional';
+import Home from './screens/Home';
+import Feed from './Feed'; // <--- Importante: Importar o Feed para a visão de teste
 
 export default function App() {
-  const [telaAtual, setTelaAtual] = useState('login'); // 'login', 'cadastro', 'esqueci-senha', 'nova-senha', 'admin', 'home'
+  const [telaAtual, setTelaAtual] = useState('login');
 
   useEffect(() => {
-    // Verifica se o URL contém um código de recuperação ou se o Supabase detetou um evento de recovery
     const queryParams = new URLSearchParams(window.location.search);
     const hashParams = new URLSearchParams(window.location.hash.replace('#', '?'));
     
@@ -29,69 +31,115 @@ export default function App() {
     };
   }, []);
 
+  const lidarComSucessoLogin = async () => {
+    try {
+      const { data: authData } = await supabase.auth.getUser();
+      if (!authData.user) {
+        setTelaAtual('home');
+        return;
+      }
+
+      const { data: profile, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', authData.user.id)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!profile) {
+        setTelaAtual('home');
+        return;
+      }
+
+      const tipo = profile.tipo ? profile.tipo.toLowerCase().trim() : '';
+
+      if (tipo === 'administrador' || tipo === 'admin') {
+        setTelaAtual('admin');
+      } else if (tipo === 'profissional') {
+        setTelaAtual('agenda');
+      } else {
+        setTelaAtual('home');
+      }
+    } catch (err) {
+      console.error('Erro ao determinar o tipo de perfil:', err.message);
+      setTelaAtual('home');
+    }
+  };
+
+  const lidarComLogout = async () => {
+    await supabase.auth.signOut();
+    setTelaAtual('login');
+  };
+
   return (
-    <div style={{ 
-      minHeight: '100vh', 
-      backgroundColor: '#f8f9fa', 
-      display: 'flex', 
-      flexDirection: 'column', 
-      alignItems: 'center', 
-      justifyContent: 'center',
-      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-      padding: '20px' 
-    }}>
+    <div>
       {telaAtual === 'login' && (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
+        <div style={{ 
+          minHeight: '100vh', 
+          backgroundColor: '#f8f9fa', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          alignItems: 'center', 
+          justifyContent: 'center',
+          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+          padding: '20px',
+          boxSizing: 'border-box',
+          width: '100vw'
+        }}>
           <Login 
             aoIrParaCadastro={() => setTelaAtual('cadastro')} 
             aoIrParaEsqueciSenha={() => setTelaAtual('esqueci-senha')}
-            aoLogarSucesso={() => setTelaAtual('home')} 
+            aoLogarSucesso={lidarComSucessoLogin}
+            aoIrParaAdmin={() => setTelaAtual('admin')}
+            aoIrParaFeedAluno={() => setTelaAtual('feedAluno')}
           />
-          
-          {/* Botão temporário ou de atalho para aceder ao Painel Admin (facilita os testes) */}
-          <button 
-            onClick={() => setTelaAtual('admin')}
-            style={{ marginTop: '20px', background: 'none', border: 'none', color: '#6c757d', cursor: 'pointer', fontSize: '12px', textDecoration: 'underline' }}
-          >
-            Aceder ao Painel Admin (Modo de Teste)
-          </button>
         </div>
       )}
 
       {telaAtual === 'cadastro' && (
-        <Cadastro 
-          aoVoltarLogin={() => setTelaAtual('login')} 
-        />
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f8f9fa', padding: '20px' }}>
+          <Cadastro aoVoltarLogin={() => setTelaAtual('login')} />
+        </div>
       )}
 
       {telaAtual === 'esqueci-senha' && (
-        <EsqueciSenha 
-          aoVoltarLogin={() => setTelaAtual('login')} 
-        />
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f8f9fa', padding: '20px' }}>
+          <EsqueciSenha aoVoltarLogin={() => setTelaAtual('login')} />
+        </div>
       )}
 
       {telaAtual === 'nova-senha' && (
-        <NovaSenha 
-          aoConcluir={() => setTelaAtual('login')} 
-        />
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f8f9fa', padding: '20px' }}>
+          <NovaSenha aoConcluir={() => setTelaAtual('login')} />
+        </div>
       )}
 
       {telaAtual === 'admin' && (
-        <AdminPainel 
-          aoSair={() => setTelaAtual('login')} 
-        />
+        <AdminPainel aoSair={lidarComLogout} />
+      )}
+
+      {telaAtual === 'agenda' && (
+        <AgendaProfissional aoSair={lidarComLogout} />
       )}
 
       {telaAtual === 'home' && (
-        <div style={{ textAlign: 'center' }}>
-          <h2>🎉 Bem-vindo ao Libe!</h2>
-          <p>Login efetuado com sucesso.</p>
-          <button 
-            onClick={() => setTelaAtual('login')} 
-            style={{ padding: '10px 20px', backgroundColor: '#dc3545', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
-          >
-            Sair
-          </button>
+        <Home aoSair={lidarComLogout} />
+      )}
+
+      {/* Rota de Teste para o Feed do Aluno */}
+      {telaAtual === 'feedAluno' && (
+        <div>
+          <div style={{ backgroundColor: '#ffffff', padding: '12px 24px', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: '14px', fontWeight: '600', color: '#1e3a8a' }}>Libe - Visão de Teste (Utilizador / Aluno)</span>
+            <button 
+              onClick={() => setTelaAtual('login')}
+              style={{ padding: '6px 12px', backgroundColor: '#ef4444', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}
+            >
+              Voltar ao Login
+            </button>
+          </div>
+          <Feed />
         </div>
       )}
     </div>
