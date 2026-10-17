@@ -3,7 +3,8 @@ import { supabase } from "../services/supabase";
 import Feed from "./Feed";
 import Profissionais from "./Profissionais";
 import Perfil from "./Perfil";
-import Chamada from "./Chamada"; // <-- Importa o componente do IntérpreteJá
+import Chamada from "./Chamada";
+import MinhasConsultas from "./MinhasConsultas";
 
 const PLACEHOLDER = [
   { id: "v1", titulo: "Módulo 1 — Introdução ao Curso", youtube_url: null },
@@ -31,6 +32,9 @@ const UsersIcon = () => (
 );
 const VideoIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+);
+const ClipboardIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
 );
 const UserProfileIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -115,13 +119,20 @@ export default function Home({ aoSair, userType = "Aluno" }) {
             Meus Conteúdos
           </button>
 
-          {/* Botão adicionado para aparecer na barra lateral */}
           <button 
             style={visaoAtiva === "chamada" ? s.navButtonActive : s.navButton}
             onClick={() => setVisaoAtiva("chamada")}
           >
             <span style={s.icon}><VideoIcon /></span>
             IntérpreteJá
+          </button>
+
+          <button
+            style={visaoAtiva === "consultas" ? s.navButtonActive : s.navButton}
+            onClick={() => setVisaoAtiva("consultas")}
+          >
+            <span style={s.icon}><ClipboardIcon /></span>
+            Minhas Consultas
           </button>
 
           <button 
@@ -188,13 +199,21 @@ export default function Home({ aoSair, userType = "Aluno" }) {
           </div>
         )}
 
-        {/* Renderização da tela do IntérpreteJá */}
         {visaoAtiva === "chamada" && (
           <div>
             <header style={s.header}>
               <h1 style={s.sectionTitle}>INTÉRPRETEJÁ</h1>
             </header>
             <Chamada user={dadosUsuario} />
+          </div>
+        )}
+
+        {visaoAtiva === "consultas" && (
+          <div>
+            <header style={s.header}>
+              <h1 style={s.sectionTitle}>MINHAS CONSULTAS</h1>
+            </header>
+            <MinhasConsultas />
           </div>
         )}
 
