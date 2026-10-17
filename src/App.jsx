@@ -40,7 +40,7 @@ export default function App() {
     if (authUser) {
       const { data: profile } = await supabase
         .from("profiles")
-        .select("nome_completo, email, tipo")
+        .select("nome_completo, email, tipo, foto_url")
         .eq("id", authUser.id)
         .maybeSingle();
       setUser({
@@ -48,6 +48,7 @@ export default function App() {
         name: profile?.nome_completo ?? authUser.email,
         email: profile?.email ?? authUser.email,
         tipo: profile?.tipo ?? "utilizador",
+        foto_url: profile?.foto_url ?? null,
       });
     }
     setTela("app");
@@ -60,6 +61,14 @@ export default function App() {
     setTela("login");
   }
 
+  function aoSalvarPerfil(profileData) {
+    setUser((prev) => ({
+      ...prev,
+      name: profileData.name || prev.name,
+      foto_url: profileData.foto_url,
+    }));
+  }
+
   if (tela === "login")       return <AuthShell><Login aoIrParaCadastro={() => setTela("cadastro")} aoIrParaEsqueciSenha={() => setTela("esqueci-senha")} aoLogarSucesso={aoLogarSucesso} aoIrParaAdmin={() => setTela("admin")} /></AuthShell>;
   if (tela === "cadastro")    return <AuthShell><Cadastro aoVoltarLogin={() => setTela("login")} /></AuthShell>;
   if (tela === "esqueci-senha") return <AuthShell><EsqueciSenha aoVoltarLogin={() => setTela("login")} /></AuthShell>;
@@ -70,7 +79,7 @@ export default function App() {
     home:          <Home />,
     chamada:       <Chamada user={user} />,
     profissionais: <Profissionais />,
-    perfil:        <Perfil user={user} onLogout={aoSair} />,
+    perfil:        <Perfil user={user} onLogout={aoSair} onProfileSaved={aoSalvarPerfil} />,
   };
 
   return (
@@ -84,7 +93,15 @@ export default function App() {
 
         <div style={s.userInfo}>
           <div style={s.userAvatar}>
-            <svg width={20} height={20} fill="#29abe2" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            {user?.foto_url ? (
+              <img
+                src={user.foto_url}
+                alt="Avatar"
+                style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover" }}
+              />
+            ) : (
+              <svg width={20} height={20} fill="#29abe2" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            )}
           </div>
           <div>
             <p style={s.userName}>{user?.name ?? "Usuário"}</p>
