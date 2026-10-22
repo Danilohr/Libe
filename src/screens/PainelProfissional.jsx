@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "../services/supabase";
 
 export default function PainelProfissional({ user }) {
@@ -120,7 +120,7 @@ const s = {
   btnAceitar: { padding: "10px 20px", background: "#10b981", color: "#fff", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer" },
   linkBox: { background: "#fff", borderRadius: 12, padding: "24px 28px", boxShadow: "0 1px 6px rgba(0,0,0,0.07)", border: "1px solid #eee", display: "flex", flexDirection: "column", gap: 14 },
   linkTitle: { fontSize: 16, fontWeight: 700, color: "#1a1a2e", margin: 0 },
-  linkUrl: { fontSize: 13, color: "#29abe2", wordBreak: "break-all", margin: 0 },
-  btnPrimary: { padding: "12px 28px", background: "#29abe2", color: "#fff", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 14, cursor: "pointer" },
+  linkUrl: { fontSize: 13, color: "#2563EB", wordBreak: "break-all", margin: 0 },
+  btnPrimary: { padding: "12px 28px", background: "#2563EB", color: "#fff", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 14, cursor: "pointer" },
   btnOutline: { padding: "12px 28px", background: "transparent", border: "1.5px solid #29abe2", color: "#29abe2", borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: "pointer" },
 };

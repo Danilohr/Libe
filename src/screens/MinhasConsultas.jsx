@@ -120,8 +120,8 @@ const s = {
     fontFamily: "inherit",
   },
   chipAtivo: {
-    border: "1px solid #29abe2",
-    background: "#29abe2",
+    border: "1px solid #2563EB",
+    background: "#2563EB",
     color: "#fff",
     padding: "8px 14px",
     borderRadius: 20,
