@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../services/supabase";
+import { ordenarPorNome, rotulo } from "../utils/especialidades";
 
 const ASSUNTOS = ["Saúde", "Educação", "Jurídico", "Financeiro", "Atendimento ao Cliente", "Outro"];
 
 export default function Chamada({ user }) {
   const [profissionais, setProfissionais] = useState([]);
+  const [carregandoLista, setCarregandoLista] = useState(true);
+  const [erroLista, setErroLista] = useState(null);
   const [profissional, setProfissional] = useState("");
   const [assunto, setAssunto] = useState("");
   const [status, setStatus] = useState("idle"); // idle, aguardando, link_gerado
@@ -13,13 +16,27 @@ export default function Chamada({ user }) {
 
   // Busca profissionais aprovados
   useEffect(() => {
-    supabase
-      .from("profiles")
-      .select("id, nome_completo, especialidade")
-      .eq("tipo", "profissional")
-      .eq("status", "aprovado")
-      .then(({ data }) => setProfissionais(data ?? []))
-      .catch(console.error);
+    let ativo = true;
+    (async () => {
+      // O supabase-js não lança exceção: devolve { data, error }
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("id, nome_completo, especialidade")
+        .eq("tipo", "profissional")
+        .eq("status", "aprovado");
+
+      if (!ativo) return;
+      if (error) {
+        console.error(error);
+        setErroLista("Não foi possível carregar os profissionais. Recarregue a página.");
+      } else {
+        setProfissionais(ordenarPorNome(data ?? []));
+      }
+      setCarregandoLista(false);
+    })();
+    return () => {
+      ativo = false;
+    };
   }, []);
 
   // Escuta em Tempo Real (Realtime) se o profissional aceitou a solicitação
@@ -85,6 +102,20 @@ export default function Chamada({ user }) {
     }
   }
 
+  // Cancelar de verdade: marca a solicitação como cancelada no banco.
+  // Sem isso, o profissional ainda veria o pedido e poderia aceitá-lo.
+  async function cancelar() {
+    if (solicitacaoId) {
+      const { error } = await supabase
+        .from("solicitacoes_chamada")
+        .update({ status: "cancelado" })
+        .eq("id", solicitacaoId)
+        .eq("status", "pendente"); // não sobrescreve se já foi aceita
+      if (error) console.error(error);
+    }
+    resetar();
+  }
+
   function resetar() {
     setProfissional("");
     setAssunto("");
@@ -106,21 +137,39 @@ export default function Chamada({ user }) {
 
       {status === "idle" && (
         <div style={s.form}>
+          {erroLista && (
+            <p style={s.erro} role="alert">
+              {erroLista}
+            </p>
+          )}
           <div style={s.formRow}>
             <div style={s.formGroup}>
-              <label style={s.label}>PROFISSIONAL</label>
-              <select style={s.select} value={profissional} onChange={(e) => setProfissional(e.target.value)}>
-                <option value="">Escolha um profissional...</option>
+              <label htmlFor="sel-profissional" style={s.label}>PROFISSIONAL</label>
+              <select
+                id="sel-profissional"
+                style={s.select}
+                value={profissional}
+                onChange={(e) => setProfissional(e.target.value)}
+                disabled={carregandoLista}
+              >
+                <option value="">
+                  {carregandoLista ? "Carregando profissionais..." : "Escolha um profissional..."}
+                </option>
                 {profissionais.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.nome_completo} — {p.especialidade ?? "Intérprete"}
+                    {p.nome_completo} — {rotulo(p.especialidade)}
                   </option>
                 ))}
               </select>
             </div>
             <div style={s.formGroup}>
-              <label style={s.label}>ASSUNTO</label>
-              <select style={s.select} value={assunto} onChange={(e) => setAssunto(e.target.value)}>
+              <label htmlFor="sel-assunto" style={s.label}>ASSUNTO</label>
+              <select
+                id="sel-assunto"
+                style={s.select}
+                value={assunto}
+                onChange={(e) => setAssunto(e.target.value)}
+              >
                 <option value="">Escolha um assunto...</option>
                 {ASSUNTOS.map((a) => (
                   <option key={a} value={a}>
@@ -135,10 +184,10 @@ export default function Chamada({ user }) {
       )}
 
       {status === "aguardando" && (
-        <div style={s.aguardando}>
+        <div style={s.aguardando} role="status">
           <div style={s.spinner} />
           <p style={s.aguardandoText}>Solicitação enviada! Aguardando o profissional aceitar...</p>
-          <button style={s.btnOutline} onClick={resetar}>Cancelar</button>
+          <button style={s.btnOutline} onClick={cancelar}>Cancelar</button>
         </div>
       )}
 
@@ -166,6 +215,7 @@ const s = {
   formGroup: { display: "flex", flexDirection: "column", gap: 6 },
   label: { fontSize: 11, fontWeight: 700, color: "#555", letterSpacing: 0.5 },
   select: { padding: "11px 14px", borderRadius: 8, border: "1.5px solid #dde3ea", fontSize: 14, color: "#333", fontFamily: "'Inter', sans-serif", outline: "none", cursor: "pointer", background: "#fff" },
+  erro: { fontSize: 13, color: "#b91c1c", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8, padding: "10px 14px", margin: "0 0 16px" },
   btnPrimary: { padding: "12px 28px", background: "#2563EB", color: "#fff", border: "none", borderRadius: 8, fontWeight: 700, fontSize: 14, fontFamily: "'Inter', sans-serif", cursor: "pointer" },
   btnOutline: { padding: "12px 28px", background: "transparent", border: "1.5px solid #29abe2", color: "#2563EB", borderRadius: 8, fontWeight: 600, fontSize: 14, fontFamily: "'Inter', sans-serif", cursor: "pointer" },
   aguardando: { display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: "48px 0" },
