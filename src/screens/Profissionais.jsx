@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "../services/supabase";
 
 
@@ -50,7 +50,7 @@ const s = {
   info: { fontSize: 14, color: "#888", textAlign: "center", padding: "40px 0" },
   grid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 16 },
   card: { background: "#fff", borderRadius: 12, padding: "18px 20px", display: "flex", alignItems: "center", gap: 16, boxShadow: "0 1px 6px rgba(0,0,0,0.07)", border: "1px solid #eee" },
-  avatar: { width: 52, height: 52, borderRadius: "50%", background: "#29abe2", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  avatar: { width: 52, height: 52, borderRadius: "50%", background: "#2563EB", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
   nome: { fontSize: 15, fontWeight: 700, color: "#1a1a2e", margin: 0 },
   esp:  { fontSize: 13, color: "#666", margin: "3px 0 0" },
   badge: { fontSize: 11, fontWeight: 700, color: "#fff", background: "#22c55e", padding: "4px 10px", borderRadius: 20, flexShrink: 0 },

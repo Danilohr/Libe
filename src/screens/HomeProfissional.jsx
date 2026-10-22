@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const MOCK_STATS = { consultasHoje: 3, consultasMes: 18, avaliacaoMedia: 4.7, clientesAtivos: 12 };
 const MOCK_PROXIMAS = [
@@ -26,7 +26,7 @@ export default function HomeProfissional({ user, stats, proximasConsultas }) {
 
       <div style={s.kpiGrid}>
         {[
-          { label: "Consultas hoje",    valor: st.consultasHoje,    cor: "#29abe2", icon: "📅" },
+          { label: "Consultas hoje",    valor: st.consultasHoje,    cor: "#2563EB", icon: "📅" },
           { label: "Consultas no mês",  valor: st.consultasMes,     cor: "#8b5cf6", icon: "📊" },
           { label: "Avaliação média",   valor: `${st.avaliacaoMedia} ⭐`, cor: "#f59e0b", icon: "⭐" },
           { label: "Clientes ativos",   valor: st.clientesAtivos,   cor: "#22c55e", icon: "👥" },

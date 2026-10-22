@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import { supabase } from "../services/supabase";
 
 export default function Perfil({ user, onLogout, onAtualizarFoto }) {
@@ -130,7 +130,7 @@ function Row({ label, value }) {
 
 const s = {
   wrapper: { display: "flex", flexDirection: "column", gap: 20, maxWidth: 600 },
-  card: { background: "#29abe2", borderRadius: 12, padding: "28px 28px" },
+  card: { background: "#2563EB", borderRadius: 12, padding: "28px 28px" },
   avatarBlock: { display: "flex", alignItems: "center", gap: 20 },
   avatarContainer: { position: "relative", width: 80, height: 80, borderRadius: "50%", cursor: "pointer", overflow: "hidden", flexShrink: 0 },
   avatar: { width: "100%", height: "100%", background: "rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center" },
