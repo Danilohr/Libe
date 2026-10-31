@@ -1,4 +1,3 @@
-
 # 4. Projeto da Solução
 
 > ⚠️ **Aviso aos Squads (Software House)**
@@ -10,7 +9,7 @@
 
 ## 4.1 Arquitetura da Solução (Sprint 1 e 2)
 
- ### 📎 Inserir o Diagrama de Arquitetura do Projeto do Grupo
+### 📎 Inserir o Diagrama de Arquitetura do Projeto do Grupo
 
 A arquitetura do sistema foi projetada seguindo o modelo de fatias verticais, garantindo o desacoplamento e a comunicação clara entre as camadas da aplicação web. O fluxo estabelecido conecta diretamente a interface do utilizador aos serviços em nuvem:
 
@@ -22,28 +21,28 @@ A arquitetura do sistema foi projetada seguindo o modelo de fatias verticais, ga
 
 <img width="2720" height="1720" alt="arquitetura" src="https://github.com/user-attachments/assets/d8352221-d6ae-4ea5-bf80-b25ca1554666" />
 
-
 ---
 
 ## 4.2 Tecnologias Utilizadas (Sprint 1)
 
 Descreva as tecnologias, linguagens, frameworks, bibliotecas e serviços escolhidos pelo Squad.
 
-| Dimensão | Tecnologia Escolhida |
-|----------|----------------------|
-| Banco de Dados (SGBD) | PostgreSQL (via Supabase) |
-| Back-end (API) | Supabase Auth e API REST (Serviços em nuvem geridos) |
-| Front-end / Mobile | React, Vite, TypeScript, HTML5 e CSS3 (Web App) |
-| Hospedagem / Deploy | GitHub Pages / Vercel / Supabase Hosting |
-| Gestão e Versionamento | GitHub, Git e GitHub Projects (Kanban) |
+| Dimensão               | Tecnologia Escolhida                                 |
+| ---------------------- | ---------------------------------------------------- |
+| Banco de Dados (SGBD)  | PostgreSQL (via Supabase)                            |
+| Back-end (API)         | Supabase Auth e API REST (Serviços em nuvem geridos) |
+| Front-end / Mobile     | React, Vite, TypeScript, HTML5 e CSS3 (Web App)      |
+| Hospedagem / Deploy    | GitHub Pages / Vercel / Supabase Hosting             |
+| Gestão e Versionamento | GitHub, Git e GitHub Projects (Kanban)               |
 
- ⚠️ **Observação:**
- - GitHub Pages não executa back-end.
- - Utilize apenas tecnologias realmente implementadas.
+⚠️ **Observação:**
+
+- GitHub Pages não executa back-end.
+- Utilize apenas tecnologias realmente implementadas.
 
 ---
 
-##  4.3 Wireframes ou Mockups (A partir da Sprint 2)
+## 4.3 Wireframes ou Mockups (A partir da Sprint 2)
 
 Apresente os protótipos das telas (Wireframes/Mockups) apenas das funcionalidades que estão sendo implementadas na Sprint atual.
 
@@ -52,21 +51,22 @@ Cada Wireframe ou Mockups devem estar associados a pelo menos:
 - Um Requisito Funcional (RF-XX)
 - Uma História de Usuário
 
-
 ## 📌 Exemplo Ilustrativo – Tela de Cadastro (RF-01)
 
 **História associada:** Como usuário, quero criar uma conta para acessar o sistema.
 
 Representação simplificada do Wireframe:
 
-
 **Descrição:** A interface contempla todos os campos exigidos pelo RF-01 e permite persistência no banco após validação no backend.
 
 ---
+
 🔧 **Ferramentas sugeridas:**
-- Figma  
-- MarvelApp  
-- Balsamiq  
+
+- Figma
+- MarvelApp
+- Balsamiq
+
 ---
 
 ### 📎 Inserir AQUI Wireframes/ Mockups do Projeto de Software
@@ -114,6 +114,7 @@ Descrição: ao selecionar a aba "Intérpretes", a listagem é atualizada para m
 <img width="519" height="224" alt="Image" src="https://github.com/user-attachments/assets/d8f37f4a-302c-4906-b023-a97e5ae47cbd" />
 
 ---
+
 ## 4.4 Modelagem de Dados (Sprint 2 e 3)
 
 O sistema exige persistência de dados.
@@ -124,64 +125,14 @@ A documentação do banco seguirá a abordagem de **entrega contínua**, sendo e
 
 ### 4.4.1 Script Físico (Entrega na Sprint 2 - MVP)
 
-Para a primeira fatia vertical (MVP), o Squad deverá entregar o **script de criação das tabelas ou coleções utilizadas**.
+O script para o esquema do banco de dados relacional (PostgreSQL em Supabase) está presente [neste arquivo](../src/db/schema.sql).
+A tabela de Users já vem por padrão no Supabase, foi apenas.
 
-#### 🔹 Para Banco Relacional (SQL)
-
-Incluir:
-
-- Comandos `CREATE TABLE`
-- Definição de chave primária (PK)
-- Definição de chaves estrangeiras (FK)
-
-**Exemplo:**
-
-```sql
-CREATE TABLE Usuario (
-    Id INT PRIMARY KEY,
-    Nome VARCHAR(100),
-    Email VARCHAR(150) UNIQUE,
-    Senha VARCHAR(200)
-);
-```
-Para atender à persistência de dados da primeira fatia vertical (MVP) do sistema, foi estruturado o script SQL relacional para a gestão de utilizadores e perfis na base de dados PostgreSQL (salvo na pasta src/bd do repositório).
-
-```sql
-CREATE TABLE usuarios (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    nome VARCHAR(100) NOT NULL,
-    email VARCHAR(150) UNIQUE NOT NULL,
-    criado_em TIMESTAMP DEFAULT NOW()
-);
-```
----
-
-### Para Banco NoSQL
-
-Incluir a estrutura dos documentos JSON (Schema).
-
-**Exemplo:**
-
-```json
-{
-  "nome": "João Silva",
-  "email": "joao@email.com",
-  "senha": "hash_da_senha"
-}
-```
-
-### 📁 Obrigatório
-
-O arquivo .sql ou .js deve ser salvo na pasta: src/bd
-
- - É permitido colar um trecho do script no README apenas para visualização rápida.
- 
----
 ### 4.4.2 Representação do Modelo Físico de Dados (Entrega na Sprint 3 - Core)
-
 
 > **Fundamentação:** Os modelos de dados físicos fornecem detalhes minuciosos que auxiliam administradores e desenvolvedores na implementação da lógica de negócios em um banco de dados real.
 > Eles incluem elementos não especificados no modelo lógico, como:
+>
 > - Tipos de dados específicos da plataforma
 > - Restrições
 > - Índices
@@ -201,10 +152,13 @@ O arquivo .sql ou .js deve ser salvo na pasta: src/bd
 ---
 
 ### 📎 Representação do Modelo Físico de Dados
+
 🚨 O grupo deverá inserir aqui a imagem do diagrama físico de dados.
 
 ---
+
 🔧**Ferramentas Sugeridas**
+
 - MySQL Workbench (engenharia reversa automática)
 - DbDesigner
 - Lucidchart
