@@ -42,7 +42,7 @@ const UserProfileIcon = () => (
 
 export default function Home({ aoSair, userType = "Aluno" }) {
   const [aulas, setAulas] = useState(PLACEHOLDER);
-  const [dadosUsuario, setDadosUsuario] = useState({ name: "Carregando...", email: "...", tipo: "Aluno / Paciente", avatar_url: null });
+  const [dadosUsuario, setDadosUsuario] = useState({ id: null, name: "Carregando...", email: "...", tipo: "Aluno / Paciente", avatar_url: null });
   
   const [visaoAtiva, setVisaoAtiva] = useState(() => {
     return localStorage.getItem("libe_aluno_visao") || "conteudos";
@@ -66,10 +66,11 @@ export default function Home({ aoSair, userType = "Aluno" }) {
           const nomeReal = profile?.nome_completo || profile?.nome || profile?.full_name || profile?.name || authData.user.user_metadata?.nome_completo || "Maria Clara";
 
           setDadosUsuario({
+            id: authData.user.id,
             name: nomeReal,
             email: authData.user.email || "—",
-            tipo: "Aluno / Paciente",
-            avatar_url: profile?.avatar_url || null,
+            tipo: profile?.tipo || "Aluno / Paciente",
+            avatar_url: profile?.avatar_url || profile?.foto_url || null,
           });
         }
       } catch (err) {
@@ -240,6 +241,13 @@ export default function Home({ aoSair, userType = "Aluno" }) {
             <Perfil 
               user={dadosUsuario} 
               onLogout={aoSair} 
+              onProfileSaved={(novoPerfil) => {
+                setDadosUsuario(prev => ({
+                  ...prev,
+                  name: novoPerfil.name || prev.name,
+                  avatar_url: novoPerfil.foto_url || novoPerfil.avatar_url || prev.avatar_url
+                }));
+              }}
               onAtualizarFoto={(novaUrl) => setDadosUsuario(prev => ({ ...prev, avatar_url: novaUrl }))} 
             />
           </div>

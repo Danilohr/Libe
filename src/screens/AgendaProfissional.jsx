@@ -3,6 +3,7 @@ import logo from "../assets/logo-libe.jpeg";
 import { supabase } from "../services/supabase";
 import Feed from "./Feed";
 import HomeProfissional from "./HomeProfissional"; // <--- Importando a Home do Profissional
+import Perfil from "./Perfil";
 
 export default function AgendaProfissional({ aoSair }) {
   // Inicia diretamente na home do profissional após o login
@@ -10,9 +11,54 @@ export default function AgendaProfissional({ aoSair }) {
     return localStorage.getItem("libe_prof_aba") || "home";
   });
 
+  const [perfilProfissional, setPerfilProfissional] = useState({
+    id: null,
+    nome: "Carregando...",
+    email: "",
+    tipo: "profissional",
+    avatar_url: null,
+    especialidade: "",
+  });
+
   useEffect(() => {
     localStorage.setItem("libe_prof_aba", abaAtiva);
   }, [abaAtiva]);
+
+  // Carrega dinamicamente os dados do perfil do profissional da tabela profiles
+  useEffect(() => {
+    async function carregarPerfil() {
+      try {
+        const { data: authData } = await supabase.auth.getUser();
+        if (authData?.user) {
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", authData.user.id)
+            .maybeSingle();
+
+          const nomeReal =
+            profile?.nome_completo ||
+            profile?.nome ||
+            authData.user.user_metadata?.nome_completo ||
+            authData.user.user_metadata?.name ||
+            "Profissional";
+
+          setPerfilProfissional({
+            id: authData.user.id,
+            nome: nomeReal,
+            email: authData.user.email || profile?.email || "",
+            tipo: profile?.tipo || "profissional",
+            avatar_url: profile?.avatar_url || profile?.foto_url || null,
+            especialidade: profile?.especialidade || "",
+          });
+        }
+      } catch (err) {
+        console.error("Erro ao carregar perfil do profissional:", err);
+      }
+    }
+
+    carregarPerfil();
+  }, []);
 
   // Estados da Agenda (mantidos do código original)
   const [dataSelecionada, setDataSelecionada] = useState("");
@@ -144,37 +190,57 @@ export default function AgendaProfissional({ aoSair }) {
         <div>
           <div
             style={{
-              padding: "24px 20px",
+              padding: "20px 18px",
               borderBottom: "1px solid rgba(255,255,255,0.1)",
               display: "flex",
               alignItems: "center",
               gap: "12px",
             }}
           >
-            <img
-              src={logo}
-              alt="Logo Libe"
-              style={{
-                width: "38px",
-                height: "38px",
-                borderRadius: "50%",
-                objectFit: "cover",
-                border: "2px solid rgba(255,255,255,0.2)",
-              }}
-            />
-            <div>
+            {perfilProfissional.avatar_url ? (
+              <img
+                src={perfilProfissional.avatar_url}
+                alt={perfilProfissional.nome}
+                style={{
+                  width: "42px",
+                  height: "42px",
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  border: "2px solid rgba(255,255,255,0.25)",
+                  flexShrink: 0,
+                }}
+              />
+            ) : (
+              <img
+                src={logo}
+                alt="Logo Libe"
+                style={{
+                  width: "42px",
+                  height: "42px",
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  border: "2px solid rgba(255,255,255,0.2)",
+                  flexShrink: 0,
+                }}
+              />
+            )}
+            <div style={{ overflow: "hidden" }}>
               <h2
                 style={{
                   margin: 0,
-                  fontSize: "15px",
+                  fontSize: "14px",
                   fontWeight: "700",
                   color: "#ffffff",
+                  whiteSpace: "nowrap",
+                  textOverflow: "ellipsis",
+                  overflow: "hidden",
                 }}
+                title={perfilProfissional.nome}
               >
-                Libe Profissional
+                {perfilProfissional.nome}
               </h2>
               <p style={{ margin: 0, fontSize: "11px", color: "#93c5fd" }}>
-                Painel do Especialista
+                Profissional
               </p>
             </div>
           </div>
@@ -255,6 +321,29 @@ export default function AgendaProfissional({ aoSair }) {
             >
               <span>💬</span> Feed da Comunidade
             </button>
+
+            {/* Botão Perfil */}
+            <button
+              onClick={() => setAbaAtiva("perfil")}
+              style={{
+                width: "100%",
+                padding: "12px 16px",
+                backgroundColor:
+                  abaAtiva === "perfil" ? "#2563eb" : "transparent",
+                color: "#ffffff",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer",
+                fontWeight: "600",
+                fontSize: "13px",
+                textAlign: "left",
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+              }}
+            >
+              <span>👤</span> Perfil
+            </button>
           </nav>
         </div>
 
@@ -302,7 +391,7 @@ export default function AgendaProfissional({ aoSair }) {
         }}
       >
         {/* ABA 1: HOME DO PROFISSIONAL */}
-        {abaAtiva === "home" && <HomeProfissional />}
+        {abaAtiva === "home" && <HomeProfissional user={{ name: perfilProfissional.nome }} />}
 
         {/* ABA 2: GESTÃO DE AGENDA E HORÁRIOS */}
         {abaAtiva === "agenda" && (
@@ -679,6 +768,34 @@ export default function AgendaProfissional({ aoSair }) {
 
         {/* ABA 3: FEED DA COMUNIDADE */}
         {abaAtiva === "feed" && <Feed />}
+
+        {/* ABA 4: PERFIL DO PROFISSIONAL */}
+        {abaAtiva === "perfil" && (
+          <Perfil
+            user={{
+              id: perfilProfissional.id,
+              name: perfilProfissional.nome,
+              email: perfilProfissional.email,
+              tipo: "profissional",
+              avatar_url: perfilProfissional.avatar_url,
+              especialidade: perfilProfissional.especialidade,
+            }}
+            onLogout={aoSair}
+            onProfileSaved={(novoPerfil) => {
+              setPerfilProfissional((prev) => ({
+                ...prev,
+                nome: novoPerfil.name || prev.nome,
+                avatar_url: novoPerfil.foto_url || novoPerfil.avatar_url || prev.avatar_url,
+              }));
+            }}
+            onAtualizarFoto={(novaUrl) => {
+              setPerfilProfissional((prev) => ({
+                ...prev,
+                avatar_url: novaUrl,
+              }));
+            }}
+          />
+        )}
       </main>
     </div>
   );
