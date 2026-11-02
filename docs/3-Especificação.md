@@ -45,6 +45,9 @@ O objetivo é organizar claramente as funcionalidades, qualidades e limites da s
 | RF-22 | O sistema deve listar as próximas consultas do dia na tela inicial do profissional, exibindo horário, nome do paciente, tipo de atendimento e status (confirmada/pendente). | 🔴 ALTA |
 | RF-23 | O sistema deve exibir um relógio em tempo real na tela inicial do profissional, atualizado a cada 30 segundos. | 🟡 MÉDIA |
 | RF-24 | O sistema deve exibir uma mensagem informativa quando não houver consultas agendadas para o dia na tela do profissional. | 🟡 MÉDIA |
+| RF-25 | O sistema deve exibir, na seção Profissionais do aluno, a lista de profissionais aprovados, apresentando em cada card o avatar, o nome, o tipo de profissional e a disponibilidade, com opções de busca por nome, ordenação alfabética e filtro por categoria. | 🔴 ALTA |
+| RF-26 |O sistema deve permitir que o aluno, na tela IntérpreteJá, selecione o profissional e o assunto do atendimento em listas suspensas, validando o preenchimento de ambos antes do envio. | 🔴 ALTA |
+| RF-27 |O sistema deve permitir que o aluno envie uma solicitação de chamada ao profissional selecionado e informá-lo de que deve aguardar o aceite.| 🔴 ALTA |
 
 ---
 
@@ -193,6 +196,23 @@ Como profissional, quero visualizar o horário atual em tempo real na minha tela
 Como profissional, quero ser informado quando não houver consultas agendadas para o dia para que eu saiba que minha agenda está livre.
 
 ---
+### História 25 (relacionada ao RF-25)
+
+Como aluno, quero visualizar, buscar e filtrar os profissionais aprovados na plataforma para que eu encontre rapidamente quem está disponível para me atender.
+
+---
+
+### História 26 (relacionada ao RF-26)
+
+Como aluno, quero escolher o profissional e o assunto do atendimento para que o profissional saiba o motivo da minha solicitação antes de aceitá-la.
+
+---
+
+### História 27 (relacionada ao RF-27)
+
+Como aluno, quero enviar uma solicitação de chamada e ser informado de que devo aguardar o aceite para que eu tenha certeza de que o profissional recebeu meu pedido.
+
+---
 
 # 3.3 Requisitos Não Funcionais
 
@@ -223,6 +243,8 @@ Eles garantem a qualidade da solução.
 | RNF-09 | O sistema deve utilizar armazenamento em nuvem segregado por buckets com regras restritivas para o upload de imagens de publicações e documentos profissionais. | 🔴 ALTA |
 | RNF-10 | A interface das telas do aluno e do profissional deve seguir um padrão visual consistente, utilizando a mesma paleta de cores, tipografia e componentes de navegação. | 🔴 ALTA |
 | RNF-11 | O estado de navegação do aluno deve ser persistido no localStorage para garantir continuidade da experiência entre sessões. | 🟡 MÉDIA |
+| RNF-12 | A busca, a ordenação e os filtros da lista de profissionais devem ser aplicados no estado local da interface, com resposta imediata e sem recarregar a página. | 🔴 ALTA |
+| RNF-13 |O indicador de disponibilidade deve combinar cor e texto (e não apenas cor), garantindo a compreensão por todos os usuários. | 🔴 ALTA |
 
 # 3.4 Restrições do Projeto
 
