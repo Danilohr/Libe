@@ -33,8 +33,13 @@ Apresente as imagens reais das telas implementadas, associando-as à funcionalid
 * **Descrição:** Interface do painel do profissional permitindo a abertura, gestão e fecho de horários de atendimento para visualização pelos alunos.
 * *<br><img width="1593" height="742" alt="image" src="https://github.com/user-attachments/assets/1b95c6dd-44fa-4abe-a634-ab4de218b8d8" />
 <br>
+* **Funcionalidade:** Painel do Aluno e Painel do Profissional.
+* **Descrição:** Tela inicial do aluno com sidebar de navegação e grade de vídeos do Supabase. Tela inicial do profissional com KPIs de consultas, relógio em tempo real e lista de próximas consultas.
+* *<br><img width="1280" height="800" alt="Home do Aluno" src="https://github.com/ICEI-PUC-Minas-PSG-ADS-TI/psg-ads-2026-2-p5-tiai-psg-ads-2026-2-p5-tiai-Libe/blob/danilo/sprint-3/docs/images/home_aluno.png?raw=true" />
+<br>
+<br><img width="1280" height="800" alt="Home do Profissional" src="https://github.com/ICEI-PUC-Minas-PSG-ADS-TI/psg-ads-2026-2-p5-tiai-psg-ads-2026-2-p5-tiai-Libe/blob/danilo/sprint-3/docs/images/home_prof_v2.png?raw=true" />
+<br>
 > 💡 **Importante:** Uma mesma funcionalidade (fatia) pode render **várias telas** (ex: tela de listagem, formulário de cadastro e modal de sucesso). **Coloque prints de todas as etapas do fluxo.** <br><br>
-
 **🔴 Sprint 4: Entrega Final**
 * **Funcionalidade:** Feed da Comunidade, Publicações Multimédia e Interações Sociais em Tempo Real.
 * **Descrição:** Módulo de rede social integrado onde profissionais aprovados publicam conteúdos com texto e imagem, e os utilizadores interagem através de curtidas instantâneas e threads de comentários em tempo real.
