@@ -1,4 +1,3 @@
-
 # 3. Especificações do Projeto
 
 📌 **Pré-requisito:** Planejamento do Projeto (Cronograma e Sprints definidos).
@@ -23,23 +22,32 @@ O objetivo é organizar claramente as funcionalidades, qualidades e limites da s
 | ID    | Descrição do Requisito | Prioridade |
 |-------|------------------------|------------|
 | RF-01 | O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha | 🔴 ALTA |
-| RF-02| O sistema deve permitir a autenticação dos usuários cadastrados. | 🔴 ALTA |
+| RF-02 | O sistema deve permitir a autenticação dos usuários cadastrados. | 🔴 ALTA |
 | RF-03 | O sistema deve listar os profissionais e intérpretes cadastrados, exibindo nome, tipo, especialidade e disponibilidade. | 🔴 ALTA |
 | RF-04 | O sistema deve permitir filtrar a lista por tipo (profissional ou intérprete). | 🔴 ALTA |
-| RF-05 | O sistema deve permitir o acesso à tela de chamada. |  🟡 MÉDIA  |
+| RF-05 | O sistema deve permitir o acesso à tela de chamada. | 🟡 MÉDIA |
 | RF-06 | O sistema deve armazenar no banco de dados as informações fornecidas no cadastro do usuário. | 🔴 ALTA |
 | RF-07 | O sistema deve validar o preenchimento dos campos obrigatórios antes de concluir o cadastro. | 🔴 ALTA |
-| RF-08 | O sistema deve permitir que os profissionais registem, abram, fechem ou apaguem slots de horários de atendimento na agenda. | 🔴 ALTA  |
-| RF-09 | O sistema deve permitir que o usuário encerre uma chamada pela própria tela de chamada. | 🟡 MÉDIA  |
-| RF-10 | O sistema deve permitir que profissionais aprovados criem publicações (posts) contendo texto e suporte a upload de imagens no feed da comunidade. | 🔴 ALTA  |
-| RF-11 | O sistema deve permitir que o autor apague as suas próprias publicações e os respetivos ficheiros de imagem associados no storage. | 🟡 MÉDIA  |
-| RF-12 | O sistema deve permitir que os utilizadores autenticados deem e removam curtidas (likes) nas publicações do feed. | 🟡 MÉDIA  |
-| RF-13 | O sistema deve permitir que os utilizadores escrevam e visualizem comentários em tempo real nas publicações do feed. | 🔴 ALTA  |
-| RF-14 | O sistema deve restringir o acesso à criação de posts e moderação de documentos estritamente a perfis com status aprovado (profissionais e administradores). | 🔴 ALTA  |
-
-
+| RF-08 | O sistema deve permitir que os profissionais registem, abram, fechem ou apaguem slots de horários de atendimento na agenda. | 🔴 ALTA |
+| RF-09 | O sistema deve permitir que o usuário encerre uma chamada pela própria tela de chamada. | 🟡 MÉDIA |
+| RF-10 | O sistema deve permitir que profissionais aprovados criem publicações (posts) contendo texto e suporte a upload de imagens no feed da comunidade. | 🔴 ALTA |
+| RF-11 | O sistema deve permitir que o autor apague as suas próprias publicações e os respetivos ficheiros de imagem associados no storage. | 🟡 MÉDIA |
+| RF-12 | O sistema deve permitir que os utilizadores autenticados deem e removam curtidas (likes) nas publicações do feed. | 🟡 MÉDIA |
+| RF-13 | O sistema deve permitir que os utilizadores escrevam e visualizem comentários em tempo real nas publicações do feed. | 🔴 ALTA |
+| RF-14 | O sistema deve restringir o acesso à criação de posts e moderação de documentos estritamente a perfis com status aprovado (profissionais e administradores). | 🔴 ALTA |
+| RF-15 | O sistema deve exibir uma sidebar de navegação na tela inicial do aluno com acesso às seções: Meus Conteúdos, IntérpreteJá, Minhas Consultas, Feed, Profissionais e Meu Perfil. | 🔴 ALTA |
+| RF-16 | O sistema deve carregar e exibir os vídeos disponíveis para o aluno a partir da tabela `aulas_gravadas` do Supabase. | 🔴 ALTA |
+| RF-17 | O sistema deve exibir cards placeholder enquanto os vídeos ainda estão sendo carregados do Supabase. | 🟡 MÉDIA |
+| RF-18 | O sistema deve gerar automaticamente a thumbnail dos vídeos do YouTube a partir do ID do vídeo. | 🟡 MÉDIA |
+| RF-19 | O sistema deve exibir o avatar e o nome do aluno autenticado na sidebar, carregados da tabela `profiles` do Supabase. | 🔴 ALTA |
+| RF-20 | O sistema deve persistir a seção ativa da navegação do aluno no localStorage para manter o estado entre recarregamentos. | 🟡 MÉDIA |
+| RF-21 | O sistema deve exibir KPIs na tela inicial do profissional com as métricas: consultas hoje, consultas no mês, avaliação média e clientes ativos. | 🔴 ALTA |
+| RF-22 | O sistema deve listar as próximas consultas do dia na tela inicial do profissional, exibindo horário, nome do paciente, tipo de atendimento e status (confirmada/pendente). | 🔴 ALTA |
+| RF-23 | O sistema deve exibir um relógio em tempo real na tela inicial do profissional, atualizado a cada 30 segundos. | 🟡 MÉDIA |
+| RF-24 | O sistema deve exibir uma mensagem informativa quando não houver consultas agendadas para o dia na tela do profissional. | 🟡 MÉDIA |
 
 ---
+
 # 3.2 Histórias de Usuário
 
 ### História 1 (relacionada ao RF-01)
@@ -124,6 +132,65 @@ Como utilizador, quero escrever e visualizar comentários em tempo real nas publ
 
 Como administrador do sistema, quero que o acesso à criação de posts e moderação seja restrito apenas a perfis devidamente aprovados para que a segurança e a qualidade do feed sejam mantidas.
 
+---
+
+### História 15 (relacionada ao RF-15)
+
+Como aluno, quero acessar as seções do sistema pela sidebar de navegação para que eu possa transitar entre as funcionalidades de forma rápida e intuitiva.
+
+---
+
+### História 16 (relacionada ao RF-16)
+
+Como aluno, quero visualizar os vídeos disponíveis na minha tela inicial para que eu possa acessar os conteúdos gravados das aulas.
+
+---
+
+### História 17 (relacionada ao RF-17)
+
+Como aluno, quero ver cards de carregamento enquanto os vídeos são buscados para que a interface não pareça vazia ou quebrada durante o carregamento.
+
+---
+
+### História 18 (relacionada ao RF-18)
+
+Como aluno, quero visualizar a thumbnail do vídeo automaticamente para que eu possa identificar o conteúdo antes de assistir.
+
+---
+
+### História 19 (relacionada ao RF-19)
+
+Como aluno, quero ver meu avatar e nome na sidebar para que eu possa confirmar que estou autenticado com minha conta correta.
+
+---
+
+### História 20 (relacionada ao RF-20)
+
+Como aluno, quero que o sistema lembre qual seção eu estava acessando para que eu não perca minha posição ao recarregar a página.
+
+---
+
+### História 21 (relacionada ao RF-21)
+
+Como profissional, quero visualizar os KPIs da minha atividade na tela inicial para que eu tenha uma visão rápida do meu desempenho.
+
+---
+
+### História 22 (relacionada ao RF-22)
+
+Como profissional, quero ver a lista das minhas consultas do dia na tela inicial para que eu possa me organizar e me preparar para os atendimentos.
+
+---
+
+### História 23 (relacionada ao RF-23)
+
+Como profissional, quero visualizar o horário atual em tempo real na minha tela inicial para que eu possa acompanhar o tempo sem sair da plataforma.
+
+---
+
+### História 24 (relacionada ao RF-24)
+
+Como profissional, quero ser informado quando não houver consultas agendadas para o dia para que eu saiba que minha agenda está livre.
 
 ---
 
@@ -154,6 +221,8 @@ Eles garantem a qualidade da solução.
 | RNF-07 | O sistema deve implementar políticas de segurança a nível de linha (Row Level Security - RLS) na base de dados para controlar estritamente o acesso, leitura e escrita de dados por utilizador. | 🔴 ALTA |
 | RNF-08 | As interações de engajamento no feed (curtidas e comentários) devem utilizar atualização otimizada no estado local para garantir feedback visual instantâneo sem recarregamentos globais da página. | 🟡 MÉDIA |
 | RNF-09 | O sistema deve utilizar armazenamento em nuvem segregado por buckets com regras restritivas para o upload de imagens de publicações e documentos profissionais. | 🔴 ALTA |
+| RNF-10 | A interface das telas do aluno e do profissional deve seguir um padrão visual consistente, utilizando a mesma paleta de cores, tipografia e componentes de navegação. | 🔴 ALTA |
+| RNF-11 | O estado de navegação do aluno deve ser persistido no localStorage para garantir continuidade da experiência entre sessões. | 🟡 MÉDIA |
 
 # 3.4 Restrições do Projeto
 
@@ -181,9 +250,10 @@ Elas podem envolver:
 | R-05 | A criação de publicações no feed e a moderação de documentos são restritas exclusivamente a utilizadores com o perfil de profissional aprovado ou administrador. |
 | R-06 | O armazenamento de ficheiros multimédia (imagens de posts e documentos profissionais) deve utilizar obrigatoriamente os buckets configurados no Supabase Storage. |
 | R-07 | A base de dados deve implementar restrições de acesso estritas através de políticas de nível de linha (Row Level Security - RLS). |
-| R-08 | As interações de curtidas e comentários devem garantir uma experiência fluida através de atualizações otimizadas no estado local, sem recarregamentos globais da página.    |
+| R-08 | As interações de curtidas e comentários devem garantir uma experiência fluida através de atualizações otimizadas no estado local, sem recarregamentos globais da página. |
 
 ---
+
 ## 3.5 Regras de Negócio
 
 > Regras de Negócio definem as condições e políticas que o sistema deve seguir para garantir o correto funcionamento alinhado ao negócio.  
@@ -191,31 +261,25 @@ Elas podem envolver:
 > Elas indicam **quando** e **como** certas ações devem ocorrer, usando o padrão:  
 >  
 > **Se (condição) for verdadeira, então (ação) deve ser tomada.**  
->  
-> Exemplo:  
-> - "Um usuário só poderá finalizar um cadastro se todos os dados forem inseridos e validados com sucesso."  
->  
-> Também pode ser escrito assim (if/then):  
-> - "Se o usuário tem saldo acima de X, então a opção de empréstimo estará liberada."
 
 ---
 
- A tabela abaixo deve ser preenchida com as regras de negócio que **impactam seu projeto**. Os textos no quadro são apenas ilustrativos.
-
 |ID    | Regra de Negócio                                                       |
 |-------|-----------------------------------------------------------------------|
-|RN-01 | Se um utilizador se registar com o perfil de profissional, então o seu status inicial será definido como "pendente" e o acesso às funcionalidades de publicação ficará bloqueado até aprovação do administrador.                     |
-|RN-02 | Se o perfil de um profissional for rejeitado pelo administrador, então o sistema permitirá que ele atualize os seus dados e documentos para solicitar uma nova análise.           |
-|RN-03 | Se um utilizador tiver o status de aprovado e for do tipo profissional ou administrador, então o sistema exibirá a opção para criar novas publicações com texto e imagem no feed.         |
-|RN-04 | Se um utilizador tentar apagar uma publicação, então o sistema validará se o ID do utilizador autenticado corresponde estritamente ao autor do post.                       |
-|RN-05 | Se um utilizador registar uma curtida (like) numa publicação onde já tenha curtido anteriormente, então o sistema removerá a curtida existente (alternância de estado).                         |
-|RN-06 | Se um profissional abrir novos horários na sua agenda, então o sistema disponibilizará os slots para visualização imediata pelos alunos e utilizadores comuns.   |
+|RN-01 | Se um utilizador se registar com o perfil de profissional, então o seu status inicial será definido como "pendente" e o acesso às funcionalidades de publicação ficará bloqueado até aprovação do administrador. |
+|RN-02 | Se o perfil de um profissional for rejeitado pelo administrador, então o sistema permitirá que ele atualize os seus dados e documentos para solicitar uma nova análise. |
+|RN-03 | Se um utilizador tiver o status de aprovado e for do tipo profissional ou administrador, então o sistema exibirá a opção para criar novas publicações com texto e imagem no feed. |
+|RN-04 | Se um utilizador tentar apagar uma publicação, então o sistema validará se o ID do utilizador autenticado corresponde estritamente ao autor do post. |
+|RN-05 | Se um utilizador registar uma curtida (like) numa publicação onde já tenha curtido anteriormente, então o sistema removerá a curtida existente (alternância de estado). |
+|RN-06 | Se um profissional abrir novos horários na sua agenda, então o sistema disponibilizará os slots para visualização imediata pelos alunos e utilizadores comuns. |
 |RN-07 | Se um utilizador submeter um comentário numa publicação do feed, então o sistema associará o comentário ao post e exibirá a mensagem instantaneamente para todos os visualizadores sem recarregar a página. |
 |RN-08 | Se um profissional anexar um ficheiro de imagem durante a criação de uma publicação, então o sistema fará o upload para o bucket de armazenamento correspondente no Supabase Storage e gerará um link público. |
 |RN-09 | Se um administrador aprovar ou rejeitar o cadastro de um profissional, então o sistema atualizará o status do perfil e registará o respetivo motivo de moderação. |
-|RN-10 | Se um utilizador não autenticado tentar interagir com curtidas ou comentários, então o sistema bloqueará a ação e exigirá o início de sessão. |                        |
-
-💡 **Dica:** Explique sempre o motivo ou impacto da regra no sistema.
+|RN-10 | Se um utilizador não autenticado tentar interagir com curtidas ou comentários, então o sistema bloqueará a ação e exigirá o início de sessão. |
+|RN-11 | Se o aluno estiver autenticado, então o sistema carregará seu avatar e nome completo da tabela `profiles` do Supabase e os exibirá na sidebar da tela inicial. |
+|RN-12 | Se a tabela `aulas_gravadas` retornar vídeos do YouTube, então o sistema gerará automaticamente a thumbnail a partir do ID do vídeo sem necessidade de upload manual de imagem. |
+|RN-13 | Se o aluno navegar entre seções e recarregar a página, então o sistema restaurará a última seção ativa a partir do valor armazenado no localStorage. |
+|RN-14 | Se não houver consultas agendadas para o dia na agenda do profissional, então o sistema exibirá uma mensagem informativa no lugar da lista de consultas. |
 
 ---
 > **Links Úteis**:
