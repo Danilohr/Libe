@@ -8,6 +8,7 @@ import Feed from "./Feed";
 import HomeAtualizada from "./Home atualizada";
 import Login from "./Login";
 import NovaSenha from "./NovaSenha";
+import LibrasWidget from "../components/LibrasWidget";
 
 export default function App() {
   // Lê a última tela da sessão ou assume "login" por defeito
@@ -206,6 +207,9 @@ export default function App() {
           <Feed />
         </div>
       )}
+
+      {/* Widget global de Libras visível em todas as telas */}
+      <LibrasWidget />
     </div>
   );
 }
