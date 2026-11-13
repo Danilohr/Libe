@@ -1,295 +1,288 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "../services/supabase";
 import { rotulo } from "../utils/especialidades";
 
-const normalizar = (t = "") =>
-  t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-
-export default function Profissionais() {
-  const [lista, setLista] = useState([]);
+export default function AgendarConsulta({ user }) {
+  const [profissionais, setProfissionais] = useState([]);
   const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState(null);
+  const [filtroNome, setFiltroNome] = useState("");
+  const [filtroEspecialidade, setFiltroEspecialidade] = useState("");
 
-  const [busca, setBusca] = useState("");
-  const [especialidade, setEspecialidade] = useState("todas");
-  const [ordem, setOrdem] = useState("az");
+  const [profissionalSelecionado, setProfissionalSelecionado] = useState(null);
+  const [slotsDisponiveis, setSlotsDisponiveis] = useState([]);
+  const [carregandoSlots, setCarregandoSlots] = useState(false);
+  const [assunto, setAssunto] = useState("");
 
-  const carregar = useCallback(async () => {
-    setCarregando(true);
-    setErro(null);
-
-    const { data, error } = await supabase
-      .from("profiles")
-      .select("id, nome_completo, especialidade")
-      .eq("tipo", "profissional")
-      .eq("status", "aprovado");
-
-    if (error) {
-      console.error(error);
-      setErro("Não foi possível carregar os profissionais.");
-    } else {
-      setLista(data ?? []);
-    }
-    setCarregando(false);
-  }, []);
+  const hojeDataString = new Date().toISOString().split("T")[0]; // "YYYY-MM-DD"
+  const agoraHoraMinuto = new Date().toTimeString().slice(0, 5); // "HH:MM"
 
   useEffect(() => {
-    carregar();
-  }, [carregar]);
+    async function carregarProfissionais() {
+      try {
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("id, nome_completo, especialidade, avatar_url, foto_url")
+          .eq("tipo", "profissional")
+          .eq("status", "aprovado");
 
-  const especialidades = useMemo(() => {
-    const mapa = new Map();
-    lista.forEach((p) => {
-      const chave = (p.especialidade ?? "interprete").trim().toLowerCase();
-      mapa.set(chave, rotulo(p.especialidade));
-    });
-    return [...mapa.entries()].sort((a, b) => a[1].localeCompare(b[1], "pt-BR"));
-  }, [lista]);
+        if (error) throw error;
+        setProfissionais(data || []);
+      } catch (err) {
+        console.error("Erro ao carregar profissionais:", err);
+      } finally {
+        setCarregando(false);
+      }
+    }
+    carregarProfissionais();
+  }, []);
 
-  const filtrada = useMemo(() => {
-    const termo = normalizar(busca);
-    const resultado = lista.filter((p) => {
-      const chave = (p.especialidade ?? "interprete").trim().toLowerCase();
-      const bateEsp = especialidade === "todas" || chave === especialidade;
-      const bateNome = !termo || normalizar(p.nome_completo).includes(termo);
-      return bateEsp && bateNome;
-    });
-    resultado.sort((a, b) =>
-      ordem === "az"
-        ? a.nome_completo.localeCompare(b.nome_completo, "pt-BR")
-        : b.nome_completo.localeCompare(a.nome_completo, "pt-BR")
-    );
-    return resultado;
-  }, [lista, busca, especialidade, ordem]);
+  const selecionarProfissional = async (prof) => {
+    setProfissionalSelecionado(prof);
+    setCarregandoSlots(true);
 
-  const filtrando = busca.trim() !== "" || especialidade !== "todas";
+    try {
+      // 1. Busca slots a partir de hoje
+      const { data: slotsData, error: errSlots } = await supabase
+        .from("agendas")
+        .select("*")
+        .eq("profissional_id", prof.id)
+        .gte("data", hojeDataString)
+        .order("data", { ascending: true })
+        .order("horario_inicio", { ascending: true });
 
-  function limpar() {
-    setBusca("");
-    setEspecialidade("todas");
-  }
+      if (errSlots) throw errSlots;
+
+      // 2. Busca agendamentos (incluindo cancelados pelo profissional para bloqueio)
+      const { data: agendamentosData, error: errAgend } = await supabase
+        .from("agendamentos")
+        .select("agendado_para, status, cancelado_por")
+        .eq("profissional_id", prof.id);
+
+      if (errAgend) throw errAgend;
+
+      const ocupadosOuCanceladosProfSet = new Set();
+      (agendamentosData || []).forEach((ag) => {
+        if (ag.agendado_para) {
+          // Se estiver agendado, pendente, ou cancelado pelo profissional, bloqueia o horário
+          if (["agendado", "pendente_confirmacao"].includes(ag.status) || ag.cancelado_por === "profissional") {
+            ocupadosOuCanceladosProfSet.add(ag.agendado_para.slice(0, 16));
+          }
+        }
+      });
+
+      // 3. Filtro rigoroso para o aluno
+      const apenasLivres = (slotsData || []).filter((slot) => {
+        // O status no banco DEVE ser estritamente 'disponivel' (exclui 'fechado' ou 'ocupado')
+        const statusBancoOk = slot.status && slot.status.toLowerCase().trim() === "disponivel";
+        
+        const chaveSlot = `${slot.data}T${slot.horario_inicio}`.slice(0, 16);
+        const bloqueado = ocupadosOuCanceladosProfSet.has(chaveSlot);
+
+        // Bloqueia se for hoje e o horário já passou
+        if (slot.data === hojeDataString) {
+          const horaSlotInicio = slot.horario_inicio ? slot.horario_inicio.slice(0, 5) : "";
+          if (horaSlotInicio <= agoraHoraMinuto) {
+            return false;
+          }
+        }
+
+        return statusBancoOk && !bloqueado;
+      });
+
+      setSlotsDisponiveis(apenasLivres);
+    } catch (err) {
+      console.error("Erro ao carregar horários:", err.message);
+    } finally {
+      setCarregandoSlots(false);
+    }
+  };
+
+  const handleAgendar = async (slot) => {
+    if (!assunto.trim()) {
+      alert("Por favor, informe o assunto ou motivo da consulta antes de agendar.");
+      return;
+    }
+
+    if (!window.confirm(`Confirmar agendamento para o dia ${slot.data.split("-").reverse().join("/")} das ${slot.horario_inicio.slice(0, 5)} às ${slot.horario_fim.slice(0, 5)}?`)) {
+      return;
+    }
+
+    try {
+      const linkUnico = `https://meet.jit.si/libe-consulta-${Date.now()}`;
+      const timestampAgendamento = `${slot.data}T${slot.horario_inicio}`;
+
+      const { error: erroAgendamento } = await supabase
+        .from("agendamentos")
+        .insert({
+          aluno_id: user?.id,
+          profissional_id: profissionalSelecionado.id,
+          assunto: assunto,
+          status: "agendado",
+          room_url: linkUnico,
+          agendado_para: timestampAgendamento,
+        });
+
+      if (erroAgendamento) throw erroAgendamento;
+
+      await supabase
+        .from("agendas")
+        .update({ status: "ocupado" })
+        .eq("id", slot.id);
+
+      alert("Consulta agendada com sucesso!");
+      setSlotsDisponiveis((prev) => prev.filter((s) => s.id !== slot.id));
+      setAssunto("");
+      setProfissionalSelecionado(null);
+    } catch (err) {
+      alert("Erro ao realizar agendamento: " + err.message);
+    }
+  };
+
+  const profissionaisFiltrados = profissionais.filter((p) => {
+    const nomeMatch = p.nome_completo?.toLowerCase().includes(filtroNome.toLowerCase());
+    const espMatch = filtroEspecialidade ? p.especialidade === filtroEspecialidade : true;
+    return nomeMatch && espMatch;
+  });
 
   return (
-    <div>
-      <p style={s.sub}>Intérpretes e especialistas aprovados na plataforma</p>
+    <div style={s.wrapper}>
+      {!profissionalSelecionado ? (
+        <div>
+          <div style={{ marginBottom: "20px" }}>
+            <h2 style={s.title}>Agendar Consulta com Especialista</h2>
+            <p style={s.sub}>Escolha um profissional abaixo para ver os horários disponíveis e agendar atendimento.</p>
+          </div>
 
-      {!carregando && !erro && lista.length > 0 && (
-        <div style={s.controles}>
-          <div style={s.linha}>
-            <label htmlFor="busca-profissional" style={s.srOnly}>
-              Buscar profissional pelo nome
-            </label>
+          <div style={s.filterBar}>
             <input
-              id="busca-profissional"
-              type="search"
-              value={busca}
-              onChange={(e) => setBusca(e.target.value)}
-              placeholder="Buscar pelo nome"
-              style={s.busca}
+              type="text"
+              placeholder="Pesquisar por nome..."
+              value={filtroNome}
+              onChange={(e) => setFiltroNome(e.target.value)}
+              style={s.input}
             />
-
-            <label htmlFor="ordem-profissional" style={s.srOnly}>
-              Ordem da lista
-            </label>
             <select
-              id="ordem-profissional"
-              value={ordem}
-              onChange={(e) => setOrdem(e.target.value)}
+              value={filtroEspecialidade}
+              onChange={(e) => setFiltroEspecialidade(e.target.value)}
               style={s.select}
             >
-              <option value="az">A - Z</option>
-              <option value="za">Z - A</option>
+              <option value="">Todas as Especialidades</option>
+              <option value="saude">Fonoaudiólogo(a)</option>
+              <option value="educacao">Professor(a) intérprete</option>
+              <option value="juridico">Psicólogo(a)</option>
             </select>
           </div>
 
-          {especialidades.length > 1 && (
-            <div style={s.chips} role="group" aria-label="Filtrar por especialidade">
-              <button
-                type="button"
-                onClick={() => setEspecialidade("todas")}
-                aria-pressed={especialidade === "todas"}
-                style={especialidade === "todas" ? s.chipAtivo : s.chip}
-              >
-                Todos
-              </button>
-              {especialidades.map(([chave, nome]) => (
-                <button
-                  key={chave}
-                  type="button"
-                  onClick={() => setEspecialidade(chave)}
-                  aria-pressed={especialidade === chave}
-                  style={especialidade === chave ? s.chipAtivo : s.chip}
-                >
-                  {nome}
-                </button>
+          {carregando ? (
+            <p style={s.centerText}>A carregar profissionais...</p>
+          ) : profissionaisFiltrados.length === 0 ? (
+            <p style={s.centerText}>Nenhum profissional encontrado com esses filtros.</p>
+          ) : (
+            <div style={s.grid}>
+              {profissionaisFiltrados.map((p) => (
+                <div key={p.id} style={s.cardProfissional} onClick={() => selecionarProfissional(p)}>
+                  <img
+                    src={p.avatar_url || p.foto_url || "https://via.placeholder.com/80"}
+                    alt={p.nome_completo}
+                    style={s.avatar}
+                  />
+                  <div style={{ flex: 1 }}>
+                    <h3 style={s.profNome}>{p.nome_completo}</h3>
+                    <span style={s.badgeEsp}>{rotulo(p.especialidade) || p.especialidade || "Geral"}</span>
+                  </div>
+                  <button style={s.btnVerHorarios}>Ver Horários</button>
+                </div>
               ))}
             </div>
           )}
-
-          <p style={s.contagem} role="status" aria-live="polite">
-            {filtrando
-              ? `${filtrada.length} de ${lista.length} profissionais`
-              : `${lista.length} profissionais`}
-          </p>
         </div>
-      )}
-
-      {carregando && (
-        <p style={s.info} role="status">
-          Carregando...
-        </p>
-      )}
-
-      {!carregando && erro && (
-        <div style={s.erroBox} role="alert">
-          <p style={s.erroTxt}>{erro}</p>
-          <button type="button" onClick={carregar} style={s.btnSec}>
-            Tentar novamente
+      ) : (
+        <div>
+          <button onClick={() => setProfissionalSelecionado(null)} style={s.btnVoltar}>
+            Voltar para lista de profissionais
           </button>
-        </div>
-      )}
 
-      {!carregando && !erro && lista.length === 0 && (
-        <p style={s.info}>Nenhum profissional disponível no momento.</p>
-      )}
-
-      {!carregando && !erro && lista.length > 0 && filtrada.length === 0 && (
-        <div style={s.info}>
-          <p style={{ margin: 0 }}>Nenhum profissional encontrado com esses filtros.</p>
-          <button type="button" onClick={limpar} style={{ ...s.btnSec, marginTop: 12 }}>
-            Limpar filtros
-          </button>
-        </div>
-      )}
-
-      <div style={s.grid}>
-        {filtrada.map((p) => (
-          <div key={p.id} style={s.card}>
-            <div style={s.avatar} aria-hidden="true">
-              <svg width={28} height={28} fill="#fff" viewBox="0 0 24 24">
-                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
-              </svg>
+          <div style={s.headerProfSelecionado}>
+            <img
+              src={profissionalSelecionado.avatar_url || profissionalSelecionado.foto_url || "https://via.placeholder.com/80"}
+              alt={profissionalSelecionado.nome_completo}
+              style={s.avatarGrande}
+            />
+            <div>
+              <h2 style={{ margin: "0 0 4px 0", color: "#0f172a" }}>{profissionalSelecionado.nome_completo}</h2>
+              <p style={{ margin: 0, color: "#64748b", fontSize: "14px" }}>
+                {rotulo(profissionalSelecionado.especialidade) || profissionalSelecionado.especialidade}
+              </p>
             </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={s.nome}>{p.nome_completo}</p>
-              <p style={s.esp}>{rotulo(p.especialidade)}</p>
-            </div>
-            <span style={s.badge}>Disponível</span>
           </div>
-        ))}
-      </div>
+
+          <div style={s.formBox}>
+            <label style={s.label}>Qual o assunto da consulta?</label>
+            <input
+              type="text"
+              placeholder="Ex: Dúvida sobre termos médicos, aula de reforço, etc."
+              value={assunto}
+              onChange={(e) => setAssunto(e.target.value)}
+              style={s.inputFull}
+            />
+          </div>
+
+          <h3 style={{ fontSize: "16px", color: "#1e3a8a", marginBottom: "16px" }}>Horários Disponíveis</h3>
+
+          {carregandoSlots ? (
+            <p style={s.centerText}>A carregar horários livres...</p>
+          ) : slotsDisponiveis.length === 0 ? (
+            <div style={s.avisoVazio}>
+              <p style={{ margin: 0, fontWeight: "600", color: "#b45309" }}>Este profissional não tem horários disponíveis no momento.</p>
+              <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#78350f" }}>Tente selecionar outro profissional.</p>
+            </div>
+          ) : (
+            <div style={s.gridSlots}>
+              {slotsDisponiveis.map((slot) => (
+                <div key={slot.id} style={s.slotCard}>
+                  <div style={{ marginBottom: "10px" }}>
+                    <span style={{ fontSize: "14px", fontWeight: "700", color: "#0f172a" }}>
+                      📅 {slot.data ? slot.data.split("-").reverse().join("/") : ""}
+                    </span>
+                    <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#475569" }}>
+                      ⏰ {slot.horario_inicio ? slot.horario_inicio.slice(0, 5) : ""} às {slot.horario_fim ? slot.horario_fim.slice(0, 5) : ""}
+                    </p>
+                  </div>
+                  <button onClick={() => handleAgendar(slot)} style={s.btnAgendar}>
+                    Agendar Horário
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
 
 const s = {
-  sub: { fontSize: 14, color: "#666", marginBottom: 20 },
-  info: { fontSize: 14, color: "#888", textAlign: "center", padding: "40px 0" },
-  controles: { marginBottom: 20, display: "flex", flexDirection: "column", gap: 12 },
-  linha: { display: "flex", flexWrap: "wrap", gap: 10 },
-  busca: {
-    flex: "1 1 240px",
-    maxWidth: 420,
-    boxSizing: "border-box",
-    fontSize: 14,
-    padding: "10px 14px",
-    border: "1px solid #d4d4d8",
-    borderRadius: 10,
-    background: "#fff",
-    color: "#1a1a2e",
-  },
-  select: {
-    fontSize: 14,
-    padding: "10px 12px",
-    border: "1px solid #d4d4d8",
-    borderRadius: 10,
-    background: "#fff",
-    color: "#1a1a2e",
-    cursor: "pointer",
-  },
-  chips: { display: "flex", flexWrap: "wrap", gap: 8 },
-  chip: {
-    fontSize: 13,
-    fontWeight: 600,
-    color: "#2563EB",
-    background: "#fff",
-    border: "1px solid #2563EB",
-    borderRadius: 20,
-    padding: "6px 14px",
-    cursor: "pointer",
-  },
-  chipAtivo: {
-    fontSize: 13,
-    fontWeight: 600,
-    color: "#fff",
-    background: "#2563EB",
-    border: "1px solid #2563EB",
-    borderRadius: 20,
-    padding: "6px 14px",
-    cursor: "pointer",
-  },
-  contagem: { fontSize: 12, color: "#888", margin: 0 },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-    gap: 16,
-  },
-  card: {
-    background: "#fff",
-    borderRadius: 12,
-    padding: "18px 20px",
-    display: "flex",
-    alignItems: "center",
-    gap: 16,
-    boxShadow: "0 1px 6px rgba(0,0,0,0.07)",
-    border: "1px solid #eee",
-  },
-  avatar: {
-    width: 52,
-    height: 52,
-    borderRadius: "50%",
-    background: "#2563EB",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-  },
-  nome: { fontSize: 15, fontWeight: 700, color: "#1a1a2e", margin: 0 },
-  esp: { fontSize: 13, color: "#666", margin: "3px 0 0" },
-  badge: {
-    fontSize: 11,
-    fontWeight: 700,
-    color: "#fff",
-    background: "#22c55e",
-    padding: "4px 10px",
-    borderRadius: 20,
-    flexShrink: 0,
-  },
-  btnSec: {
-    fontSize: 13,
-    fontWeight: 600,
-    color: "#2563EB",
-    background: "#fff",
-    border: "1px solid #2563EB",
-    borderRadius: 8,
-    padding: "7px 14px",
-    cursor: "pointer",
-  },
-  erroBox: {
-    background: "#fef2f2",
-    border: "1px solid #fecaca",
-    borderRadius: 12,
-    padding: "18px 20px",
-    marginBottom: 16,
-    textAlign: "center",
-  },
-  erroTxt: { fontSize: 14, color: "#b91c1c", margin: "0 0 12px" },
-  srOnly: {
-    position: "absolute",
-    width: 1,
-    height: 1,
-    overflow: "hidden",
-    clip: "rect(0 0 0 0)",
-    whiteSpace: "nowrap",
-  },
+  wrapper: { maxWidth: "900px", margin: "0 auto" },
+  title: { fontSize: "22px", fontWeight: "700", color: "#0f172a", margin: "0 0 4px 0" },
+  sub: { fontSize: "14px", color: "#64748b", margin: 0 },
+  filterBar: { display: "flex", gap: "12px", marginBottom: "24px", flexWrap: "wrap" },
+  input: { flex: 1, minWidth: "220px", padding: "10px 14px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "14px", outline: "none", backgroundColor: "#fff" },
+  inputFull: { width: "100%", padding: "10px 14px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "14px", outline: "none", backgroundColor: "#fff", boxSizing: "border-box", marginTop: "6px" },
+  select: { padding: "10px 14px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "14px", outline: "none", backgroundColor: "#fff", cursor: "pointer" },
+  grid: { display: "flex", flexDirection: "column", gap: "12px" },
+  cardProfissional: { display: "flex", alignItems: "center", gap: "16px", backgroundColor: "#fff", padding: "16px 20px", borderRadius: "12px", border: "1px solid #e2e8f0", cursor: "pointer", transition: "all 0.2s" },
+  avatar: { width: "50px", height: "50px", borderRadius: "50%", objectFit: "cover" },
+  profNome: { fontSize: "16px", fontWeight: "700", color: "#0f172a", margin: "0 0 4px 0" },
+  badgeEsp: { backgroundColor: "#e0f2fe", color: "#0369a1", padding: "2px 8px", borderRadius: "10px", fontSize: "12px", fontWeight: "600" },
+  btnVerHorarios: { padding: "8px 16px", backgroundColor: "#f1f5f9", color: "#2563eb", border: "none", borderRadius: "6px", fontWeight: "600", fontSize: "13px", cursor: "pointer" },
+  btnVoltar: { display: "inline-flex", alignItems: "center", gap: "8px", padding: "8px 16px", backgroundColor: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", color: "#334155", fontWeight: "600", cursor: "pointer", marginBottom: "20px", fontSize: "13px", boxShadow: "0 1px 2px rgba(0,0,0,0.05)" },
+  headerProfSelecionado: { display: "flex", alignItems: "center", gap: "16px", backgroundColor: "#fff", padding: "20px", borderRadius: "12px", border: "1px solid #e2e8f0", marginBottom: "20px" },
+  avatarGrande: { width: "64px", height: "64px", borderRadius: "50%", objectFit: "cover" },
+  formBox: { backgroundColor: "#fff", padding: "20px", borderRadius: "12px", border: "1px solid #e2e8f0", marginBottom: "24px" },
+  label: { display: "block", fontSize: "13px", fontWeight: "600", color: "#334155" },
+  gridSlots: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "16px" },
+  slotCard: { backgroundColor: "#fff", padding: "16px", borderRadius: "10px", border: "1px solid #e2e8f0", display: "flex", flexDirection: "column", justifyContent: "space-between" },
+  btnAgendar: { width: "100%", padding: "8px", backgroundColor: "#2563eb", color: "#fff", border: "none", borderRadius: "6px", fontWeight: "600", fontSize: "13px", cursor: "pointer" },
+  avisoVazio: { backgroundColor: "#fef3c7", border: "1px solid #fde68a", padding: "16px", borderRadius: "8px", textAlign: "center" },
+  centerText: { textAlign: "center", color: "#64748b", padding: "32px" }
 };

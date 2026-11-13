@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "../assets/logo-libe.jpeg";
+import logo from "../assets/logolibe.png";
 import { supabase } from "../services/supabase";
 
 export default function NovaSenha({ aoConcluir }) {
