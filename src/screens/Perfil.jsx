@@ -202,6 +202,7 @@ export default function Perfil({ user, onLogout, onProfileSaved, onAtualizarFoto
         foto_url: fotoUrl || null,
         avatar_url: fotoUrl || null,
         especialidade: formData.especialidade || null,
+        bio: formData.bio?.trim() || null,
       };
 
       const { data: updatedData, error: updateError } = await supabase
@@ -212,7 +213,6 @@ export default function Perfil({ user, onLogout, onProfileSaved, onAtualizarFoto
 
       if (updateError) throw updateError;
 
-      // Se a linha ainda não existia em profiles (caso raro), insere o registro inicial
       if (!updatedData || updatedData.length === 0) {
         const { error: insertError } = await supabase
           .from("profiles")

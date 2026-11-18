@@ -7,7 +7,6 @@ import Perfil from "./Perfil";
 
 const ITENS_POR_PAGINA = 5;
 
-// Ícones modernos em SVG
 const CalendarIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
 );
@@ -59,9 +58,8 @@ export default function AgendaProfissional({ aoSair }) {
   const [justificativa, setJustificativa] = useState("");
   const [salvandoCancelamento, setSalvandoCancelamento] = useState(false);
 
-  // Estados de Filtro para Consultas Agendadas
-  const [filtroStatus, setFiltroStatus] = useState("todos"); // "todos", "agendado", "realizado", "cancelado"
-  const [filtroDataBusca, setFiltroDataBusca] = useState(""); // Formato YYYY-MM-DD
+  const [filtroStatus, setFiltroStatus] = useState("todos");
+  const [filtroDataBusca, setFiltroDataBusca] = useState("");
 
   useEffect(() => {
     localStorage.setItem("libe_prof_aba", abaAtiva);
@@ -188,6 +186,9 @@ export default function AgendaProfissional({ aoSair }) {
   const [dataSelecionada, setDataSelecionada] = useState("");
   const [horaInicio, setHoraInicio] = useState("09:00");
   const [horaFim, setHoraFim] = useState("10:00");
+  const [tipoAtendimento, setTipoAtendimento] = useState("social");
+  const [valorConsulta, setValorConsulta] = useState("50.00");
+
   const [slots, setSlots] = useState([]);
   const [agendamentos, setAgendamentos] = useState([]);
   const [carregandoAgenda, setCarregandoAgenda] = useState(false);
@@ -223,9 +224,10 @@ export default function AgendaProfissional({ aoSair }) {
 
       if (errSlots) throw errSlots;
 
+      // Busca agendamentos com dados básicos seguros do aluno (nome e email)
       const { data: dataAgend, error: errAgend } = await supabase
         .from("agendamentos")
-        .select("id, profissional_id, assunto, status, room_url, agendado_para, justificativa_cancelamento, cancelado_por, aluno:profiles!aluno_id(nome_completo, email)")
+        .select("id, profissional_id, assunto, status, room_url, agendado_para, justificativa_cancelamento, tipo, valor, cancelado_por, aluno:profiles!aluno_id(nome_completo, email, telefone)")
         .eq("profissional_id", authData.user.id)
         .order("agendado_para", { ascending: true });
 
@@ -297,6 +299,8 @@ export default function AgendaProfissional({ aoSair }) {
           horario_inicio: horaInicio,
           horario_fim: horaFim,
           status: "disponivel",
+          tipo: tipoAtendimento,
+          valor: tipoAtendimento === "pago" ? parseFloat(valorConsulta) : 0,
         },
       ]);
 
@@ -304,6 +308,8 @@ export default function AgendaProfissional({ aoSair }) {
 
       setSucesso("Horário de atendimento aberto com sucesso!");
       setDataSelecionada("");
+      setTipoAtendimento("social");
+      setValorConsulta("50.00");
       buscarAgendaEAgendamentos();
     } catch (err) {
       setErro("Erro ao criar horário: " + err.message);
@@ -371,7 +377,7 @@ export default function AgendaProfissional({ aoSair }) {
         }
       }
 
-      alert("Consulta cancelada com sucesso. O horário foi fechado permanentemente na sua agenda.");
+      alert("Consulta cancelada com sucesso.");
       setConsultaParaCancelar(null);
       setJustificativa("");
       buscarAgendaEAgendamentos();
@@ -428,18 +434,15 @@ export default function AgendaProfissional({ aoSair }) {
     return "agendado";
   }
 
-  // Lista de agendamentos filtrados por status e data
   const agendamentosFiltrados = useMemo(() => {
     return agendamentos.filter((ag) => {
       const statusReal = obterStatusReal(ag);
       const ativo = statusReal === "agendado" || statusReal === "pendente_confirmacao";
 
-      // Filtro por tipo de status
       if (filtroStatus === "agendado" && !ativo) return false;
       if (filtroStatus === "realizado" && statusReal !== "realizado") return false;
       if (filtroStatus === "cancelado" && statusReal !== "cancelado") return false;
 
-      // Filtro por data específica
       if (filtroDataBusca) {
         if (!ag.agendado_para || !ag.agendado_para.startsWith(filtroDataBusca)) {
           return false;
@@ -464,11 +467,11 @@ export default function AgendaProfissional({ aoSair }) {
         <div style={s.modalOverlay}>
           <div style={s.modalBox}>
             <div style={s.pulseDot} />
-            <h3 style={{ margin: "0 0 8px 0", fontSize: "18px", color: "#1e3a8a" }}>🚨 Nova Chamada Imediata!</h3>
-            <p style={{ margin: "0 0 16px 0", fontSize: "14px", color: "#334155" }}>
+            <h3 style={{ margin: "0 0 8px 0", fontSize: "16px", color: "#0f172a" }}>Nova Chamada Imediata</h3>
+            <p style={{ margin: "0 0 16px 0", fontSize: "13px", color: "#475569" }}>
               O aluno <strong>{chamadaRecebida.aluno_nome}</strong> solicita atendimento imediato sobre: <strong>{chamadaRecebida.assunto}</strong>.
             </p>
-            <div style={{ display: "flex", gap: "12px" }}>
+            <div style={{ display: "flex", gap: "10px" }}>
               <button onClick={() => responderChamada("aceito")} style={s.btnAceitar}>Aceitar e Entrar</button>
               <button onClick={() => responderChamada("recusado")} style={s.btnRecusar}>Recusar</button>
             </div>
@@ -479,19 +482,19 @@ export default function AgendaProfissional({ aoSair }) {
       {consultaParaCancelar && (
         <div style={s.modalOverlay}>
           <div style={s.modalBox}>
-            <h3 style={{ margin: "0 0 8px 0", color: "#0f172a", fontSize: "17px", fontWeight: "700" }}>Cancelar Consulta</h3>
-            <p style={{ margin: "0 0 16px 0", fontSize: "13px", color: "#64748b", lineHeight: "1.4" }}>
+            <h3 style={{ margin: "0 0 8px 0", color: "#0f172a", fontSize: "16px", fontWeight: "700" }}>Cancelar Consulta</h3>
+            <p style={{ margin: "0 0 14px 0", fontSize: "13px", color: "#64748b", lineHeight: "1.4" }}>
               Informe o motivo do cancelamento para o aluno <strong style={{ color: "#0f172a" }}>{consultaParaCancelar.aluno?.nome_completo}</strong>:
             </p>
 
-            <form onSubmit={confirmarCancelamentoProfissional} style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            <form onSubmit={confirmarCancelamentoProfissional} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <div>
                 <textarea
-                  placeholder="Escreva a justificativa (ex: Imprevisto médico, remarcação necessária...)"
+                  placeholder="Escreva a justificativa..."
                   value={justificativa}
                   onChange={(e) => setJustificativa(e.target.value)}
                   style={s.textarea}
-                  rows={4}
+                  rows={3}
                   required
                 />
               </div>
@@ -512,7 +515,7 @@ export default function AgendaProfissional({ aoSair }) {
                   disabled={salvandoCancelamento}
                   style={s.btnConfirmarCancelamento}
                 >
-                  {salvandoCancelamento ? "A cancelar..." : "Confirmar Cancelamento"}
+                  {salvandoCancelamento ? "Cancelando..." : "Confirmar Cancelamento"}
                 </button>
               </div>
             </form>
@@ -588,7 +591,7 @@ export default function AgendaProfissional({ aoSair }) {
                   <img src={perfilProfissional.avatar_url} alt="Perfil" style={s.topAvatarImg} />
                 ) : (
                   <div style={s.topAvatarFallback}>
-                    <svg width="20" height="20" fill="#64748b" viewBox="0 0 24 24">
+                    <svg width="18" height="18" fill="#64748b" viewBox="0 0 24 24">
                       <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
                     </svg>
                   </div>
@@ -637,16 +640,17 @@ export default function AgendaProfissional({ aoSair }) {
           {abaAtiva === "agenda" && (
             <div style={s.wrapperContent}>
               <div style={{ marginBottom: "24px" }}>
-                <h2 style={s.tituloPrincipal}>Gestão de Agenda e Plantão IntérpreteJá</h2>
-                <p style={s.sub}>Abra horários até 3 meses à frente e configure a sua disponibilidade imediata.</p>
+                <h2 style={s.tituloPrincipal}>Gestão de Agenda e Plantão</h2>
+                <p style={s.sub}>Organize seus horários de atendimento e configure sua disponibilidade para o plantão.</p>
               </div>
 
-              <div style={s.plantaoCard}>
+              {/* CARD DE PLANTÃO CLEAN */}
+              <div style={s.cardClean}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px" }}>
                   <div>
-                    <h3 style={{ margin: "0 0 4px 0", fontSize: "15px", fontWeight: "700", color: "#0f172a" }}>⚡ Disponibilidade para IntérpreteJá</h3>
-                    <p style={{ margin: 0, fontSize: "13px", color: "#64748b" }}>
-                      Ative para aparecer disponível para chamadas imediatas dos alunos.
+                    <h3 style={{ margin: "0 0 2px 0", fontSize: "14px", fontWeight: "700", color: "#0f172a" }}>Plantão IntérpreteJá</h3>
+                    <p style={{ margin: 0, fontSize: "12px", color: "#64748b" }}>
+                      Disponibilidade para chamadas imediatas de alunos.
                     </p>
                   </div>
                   <label style={s.switchLabel}>
@@ -656,17 +660,17 @@ export default function AgendaProfissional({ aoSair }) {
                       onChange={(e) => {
                         salvarConfigPlantao(e.target.checked, perfilProfissional.horario_inicio_plantao, perfilProfissional.horario_fim_plantao);
                       }}
-                      style={{ width: "16px", height: "16px", cursor: "pointer" }}
+                      style={{ width: "15px", height: "15px", cursor: "pointer", accentColor: "#2563eb" }}
                     />
                     <span style={{ fontWeight: "600", fontSize: "13px", color: perfilProfissional.aceita_chamada_imediata ? "#16a34a" : "#64748b" }}>
-                      {perfilProfissional.aceita_chamada_imediata ? "🟢 Plantão Ativo" : "⚪ Plantão Desligado"}
+                      {perfilProfissional.aceita_chamada_imediata ? "Ativo" : "Desligado"}
                     </span>
                   </label>
                 </div>
 
-                <div style={{ marginTop: "16px", paddingTop: "16px", borderTop: "1px solid #e2e8f0", display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <span style={{ fontSize: "13px", fontWeight: "600", color: "#334155" }}>Início:</span>
+                <div style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px solid #f1f5f9", display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: "600", color: "#475569" }}>Início:</span>
                     <input
                       type="time"
                       value={perfilProfissional.horario_inicio_plantao}
@@ -674,8 +678,8 @@ export default function AgendaProfissional({ aoSair }) {
                       style={s.inputTime}
                     />
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <span style={{ fontSize: "13px", fontWeight: "600", color: "#334155" }}>Fim:</span>
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: "600", color: "#475569" }}>Fim:</span>
                     <input
                       type="time"
                       value={perfilProfissional.horario_fim_plantao}
@@ -685,9 +689,9 @@ export default function AgendaProfissional({ aoSair }) {
                   </div>
                   <button
                     onClick={() => salvarConfigPlantao(perfilProfissional.aceita_chamada_imediata, perfilProfissional.horario_inicio_plantao, perfilProfissional.horario_fim_plantao)}
-                    style={s.btnSalvarPlantao}
+                    style={s.btnSecundario}
                   >
-                    Guardar Plantão
+                    Salvar Horários
                   </button>
                 </div>
               </div>
@@ -695,12 +699,15 @@ export default function AgendaProfissional({ aoSair }) {
               {erro && <div style={s.erroBox}>{erro}</div>}
               {sucesso && <div style={s.sucessoBox}>{sucesso}</div>}
 
-              <div style={{ display: "grid", gridTemplateColumns: "350px 1fr", gap: "24px", alignItems: "start" }}>
-                <div style={s.cardBox}>
-                  <h3 style={s.boxTitle}>Adicionar Disponibilidade</h3>
-                  <form onSubmit={handleCriarSlot} style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "12px" }}>
+              {/* GRID PRINCIPAL */}
+              <div style={{ display: "grid", gridTemplateColumns: "320px 1fr", gap: "20px", alignItems: "start" }}>
+                
+                {/* FORMULÁRIO DE ADICIONAR */}
+                <div style={s.cardClean}>
+                  <h3 style={s.boxTitle}>Novo Horário</h3>
+                  <form onSubmit={handleCriarSlot} style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "12px" }}>
                     <div>
-                      <label style={s.label}>Data do Atendimento</label>
+                      <label style={s.label}>Data</label>
                       <input
                         type="date"
                         min={hojeString}
@@ -711,7 +718,7 @@ export default function AgendaProfissional({ aoSair }) {
                         style={s.input}
                       />
                     </div>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                       <div>
                         <label style={s.label}>Início</label>
                         <input type="time" value={horaInicio} onChange={(e) => setHoraInicio(e.target.value)} required style={s.input} />
@@ -721,16 +728,46 @@ export default function AgendaProfissional({ aoSair }) {
                         <input type="time" value={horaFim} onChange={(e) => setHoraFim(e.target.value)} required style={s.input} />
                       </div>
                     </div>
-                    <button type="submit" style={s.btnPrimary}>Abrir Horário</button>
+
+                    <div>
+                      <label style={s.label}>Tipo de Atendimento</label>
+                      <select 
+                        value={tipoAtendimento} 
+                        onChange={(e) => setTipoAtendimento(e.target.value)} 
+                        style={s.input}
+                      >
+                        <option value="social">Social (Gratuito)</option>
+                        <option value="pago">Particular (Pago)</option>
+                      </select>
+                    </div>
+
+                    {tipoAtendimento === "pago" && (
+                      <div>
+                        <label style={s.label}>Valor (R$)</label>
+                        <input 
+                          type="number" 
+                          step="0.01" 
+                          min="1" 
+                          value={valorConsulta} 
+                          onChange={(e) => setValorConsulta(e.target.value)} 
+                          placeholder="80.00"
+                          required 
+                          style={s.input} 
+                        />
+                      </div>
+                    )}
+
+                    <button type="submit" style={s.btnPrimary}>Adicionar à Agenda</button>
                   </form>
                 </div>
 
-                <div style={s.cardBox}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", flexWrap: "wrap", gap: "12px" }}>
-                    <h3 style={{ ...s.boxTitle, margin: 0 }}>Horários Registados</h3>
+                {/* LISTA DE HORÁRIOS REGISTRADOS */}
+                <div style={s.cardClean}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px", flexWrap: "wrap", gap: "10px" }}>
+                    <h3 style={{ ...s.boxTitle, margin: 0 }}>Horários Cadastrados</h3>
                     
-                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                      <label style={{ fontSize: "12px", fontWeight: "600", color: "#64748b" }}>Mês:</label>
+                    <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                      <span style={{ fontSize: "12px", color: "#64748b", fontWeight: "500" }}>Mês:</span>
                       <input
                         type="month"
                         value={mesFiltro}
@@ -741,37 +778,46 @@ export default function AgendaProfissional({ aoSair }) {
                   </div>
 
                   {carregandoAgenda ? (
-                    <p style={s.textMuted}>A carregar agenda...</p>
+                    <p style={s.textMuted}>Carregando agenda...</p>
                   ) : slotsFiltradosPorMes.length === 0 ? (
-                    <p style={s.textMuted}>Nenhum horário cadastrado para o mês selecionado.</p>
+                    <p style={s.textMuted}>Nenhum horário cadastrado para este mês.</p>
                   ) : (
                     <>
-                      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                         {slotsPaginados.map((slot) => {
                           const statusSlot = slot.status ? slot.status.toLowerCase() : "disponivel";
+                          const tipoSlot = slot.tipo || "social";
+                          const valorSlot = slot.valor || 0;
+
                           return (
-                            <div key={slot.id} style={s.slotItem}>
-                              <div>
-                                <div style={s.slotText}>
-                                  📅 {slot.data.split("-").reverse().join("/")} &nbsp;|&nbsp; ⏰ {slot.horario_inicio.slice(0, 5)} às {slot.horario_fim.slice(0, 5)}
-                                </div>
-                                <span style={{
-                                  ...s.badge,
-                                  backgroundColor: statusSlot === "disponivel" ? "#f0fdf4" : statusSlot === "ocupado" ? "#eff6ff" : "#fef3c7",
-                                  color: statusSlot === "disponivel" ? "#15803d" : statusSlot === "ocupado" ? "#1d4ed8" : "#b45309",
-                                  border: `1px solid ${statusSlot === "disponivel" ? "#bbf7d0" : statusSlot === "ocupado" ? "#bfdbfe" : "#fde68a"}`
-                                }}>
-                                  {statusSlot === "disponivel" ? "Disponível" : statusSlot === "ocupado" ? "Ocupado" : "Fechado"}
+                            <div key={slot.id} style={s.slotItemClean}>
+                              <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+                                <span style={{ fontSize: "13px", fontWeight: "600", color: "#0f172a" }}>
+                                  {slot.data.split("-").reverse().join("/")} &bull; {slot.horario_inicio.slice(0, 5)} às {slot.horario_fim.slice(0, 5)}
                                 </span>
+                                <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
+                                  <span style={{
+                                    fontSize: "11px",
+                                    fontWeight: "500",
+                                    color: statusSlot === "disponivel" ? "#047857" : statusSlot === "ocupado" ? "#1d4ed8" : "#b45309"
+                                  }}>
+                                    {statusSlot === "disponivel" ? "Disponível" : statusSlot === "ocupado" ? "Ocupado" : "Fechado"}
+                                  </span>
+                                  <span style={{ color: "#cbd5e1" }}>&middot;</span>
+                                  <span style={{ fontSize: "11px", color: "#64748b", fontWeight: "500" }}>
+                                    {tipoSlot === "pago" ? `Particular (R$ ${Number(valorSlot).toFixed(2)})` : "Social"}
+                                  </span>
+                                </div>
                               </div>
-                              <div style={{ display: "flex", gap: "8px" }}>
+
+                              <div style={{ display: "flex", gap: "6px" }}>
                                 {statusSlot === "disponivel" && (
-                                  <button onClick={() => alterarStatusSlot(slot.id, "fechado")} style={s.btnWarning}>Fechar</button>
+                                  <button onClick={() => alterarStatusSlot(slot.id, "fechado")} style={s.btnAcaoCinza}>Fechar</button>
                                 )}
                                 {statusSlot === "fechado" && (
-                                  <button onClick={() => alterarStatusSlot(slot.id, "disponivel")} style={s.btnSuccess}>Abrir</button>
+                                  <button onClick={() => alterarStatusSlot(slot.id, "disponivel")} style={s.btnAcaoCinza}>Abrir</button>
                                 )}
-                                <button onClick={() => apagarSlot(slot.id)} style={s.btnDanger}>Apagar</button>
+                                <button onClick={() => apagarSlot(slot.id)} style={s.btnAcaoExcluir}>Excluir</button>
                               </div>
                             </div>
                           );
@@ -785,38 +831,39 @@ export default function AgendaProfissional({ aoSair }) {
                             disabled={paginaAtual === 1}
                             style={paginaAtual === 1 ? s.btnPaginaDisabled : s.btnPagina}
                           >
-                            ← Anterior
+                            Anterior
                           </button>
                           <span style={s.infoPagina}>
-                            Página <strong>{paginaAtual}</strong> de <strong>{totalPaginas}</strong>
+                            {paginaAtual} de {totalPaginas}
                           </span>
                           <button
                             onClick={() => setPaginaAtual((prev) => Math.min(prev + 1, totalPaginas))}
                             disabled={paginaAtual === totalPaginas}
                             style={paginaAtual === totalPaginas ? s.btnPaginaDisabled : s.btnPagina}
                           >
-                            Próxima →
+                            Próxima
                           </button>
                         </div>
                       )}
                     </>
                   )}
                 </div>
+
               </div>
             </div>
           )}
 
-          {/* ABA DE CONSULTAS AGENDADAS COM FILTROS */}
+          {/* ABA DE CONSULTAS AGENDADAS */}
           {abaAtiva === "agendados" && (
             <div style={s.wrapperContent}>
               <div style={{ marginBottom: "20px" }}>
-                <h2 style={s.tituloPrincipal}>Consultas Agendadas pelos Alunos</h2>
-                <p style={s.sub}>Veja abaixo os horários reservados, filtre por status ou data e entre na sala de atendimento.</p>
+                <h2 style={s.tituloPrincipal}>Consultas Agendadas</h2>
+                <p style={s.sub}>Acompanhe os horários reservados pelos alunos e acesse as salas.</p>
               </div>
 
               {/* BARRA DE FILTROS SUPERIOR */}
               <div style={s.filtroBar}>
-                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
                   <button 
                     onClick={() => setFiltroStatus("todos")} 
                     style={filtroStatus === "todos" ? s.filtroBtnAtivo : s.filtroBtn}
@@ -827,24 +874,24 @@ export default function AgendaProfissional({ aoSair }) {
                     onClick={() => setFiltroStatus("agendado")} 
                     style={filtroStatus === "agendado" ? s.filtroBtnAtivo : s.filtroBtn}
                   >
-                    📅 Agendadas / Futuras
+                    Agendadas
                   </button>
                   <button 
                     onClick={() => setFiltroStatus("realizado")} 
                     style={filtroStatus === "realizado" ? s.filtroBtnAtivo : s.filtroBtn}
                   >
-                    ✅ Realizadas
+                    Realizadas
                   </button>
                   <button 
                     onClick={() => setFiltroStatus("cancelado")} 
                     style={filtroStatus === "cancelado" ? s.filtroBtnAtivo : s.filtroBtn}
                   >
-                    ❌ Canceladas
+                    Canceladas
                   </button>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <span style={{ fontSize: "12px", fontWeight: "600", color: "#64748b" }}>Filtrar por data:</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <span style={{ fontSize: "12px", fontWeight: "500", color: "#64748b" }}>Data:</span>
                   <input
                     type="date"
                     value={filtroDataBusca}
@@ -855,7 +902,7 @@ export default function AgendaProfissional({ aoSair }) {
                     <button 
                       onClick={() => setFiltroDataBusca("")} 
                       style={s.btnLimparData}
-                      title="Limpar filtro de data"
+                      title="Limpar data"
                     >
                       ✕
                     </button>
@@ -863,49 +910,63 @@ export default function AgendaProfissional({ aoSair }) {
                 </div>
               </div>
 
-              <div style={s.cardBox}>
+              <div style={s.cardClean}>
                 {carregandoAgenda ? (
-                  <p style={s.textMuted}>A carregar agendamentos...</p>
+                  <p style={s.textMuted}>Carregando agendamentos...</p>
                 ) : agendamentosFiltrados.length === 0 ? (
-                  <p style={s.textMuted}>Nenhuma consulta encontrada com os filtros selecionados.</p>
+                  <p style={s.textMuted}>Nenhuma consulta encontrada.</p>
                 ) : (
-                  <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                     {agendamentosFiltrados.map((ag) => {
                       const dataFormatada = formatarDataHora(ag.agendado_para);
-                      const nomeAluno = ag.aluno?.nome_completo || "Aluno(a)";
-                      const emailAluno = ag.aluno?.email || "—";
+                      const alunoObj = ag.aluno || {};
+                      const nomeAluno = alunoObj.nome_completo || "Aluno(a)";
+                      const emailAluno = alunoObj.email || "—";
+                      const telefoneAluno = alunoObj.telefone || null;
+
                       const statusReal = obterStatusReal(ag);
                       const ativo = statusReal === "agendado" || statusReal === "pendente_confirmacao";
+                      const tipoConsulta = ag.tipo || "social";
+                      const valorConsulta = ag.valor || 0;
 
                       return (
-                        <div key={ag.id} style={s.agendadoItem}>
+                        <div key={ag.id} style={s.agendadoItemClean}>
                           <div style={{ flex: 1 }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "4px" }}>
-                              <span style={{ fontSize: "15px", fontWeight: "700", color: "#1e3a8a" }}>
-                                👤 Aluno: {nomeAluno} ({emailAluno})
+                            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px", flexWrap: "wrap" }}>
+                              <span style={{ fontSize: "14px", fontWeight: "700", color: "#0f172a" }}>
+                                {nomeAluno}
                               </span>
                               <span style={{
-                                ...s.badge,
-                                backgroundColor: ativo ? "#eff6ff" : statusReal === "cancelado" ? "#fef2f2" : "#f0fdf4",
-                                color: ativo ? "#1d4ed8" : statusReal === "cancelado" ? "#dc2626" : "#15803d",
-                                border: `1px solid ${ativo ? "#bfdbfe" : statusReal === "cancelado" ? "#fecaca" : "#bbf7d0"}`
+                                fontSize: "11px",
+                                fontWeight: "600",
+                                color: ativo ? "#1d4ed8" : statusReal === "cancelado" ? "#dc2626" : "#047857"
                               }}>
-                                {ativo ? "Agendado" : statusReal.charAt(0).toUpperCase() + statusReal.slice(1)}
+                                &bull; {ativo ? "Agendado" : statusReal.charAt(0).toUpperCase() + statusReal.slice(1)}
+                              </span>
+                              <span style={{ fontSize: "11px", color: "#64748b", backgroundColor: "#f1f5f9", padding: "1px 6px", borderRadius: "4px" }}>
+                                {tipoConsulta === "pago" ? `Particular (R$ ${Number(valorConsulta).toFixed(2)})` : "Social"}
                               </span>
                             </div>
-                            <p style={{ margin: "2px 0", fontSize: "13px", color: "#334155" }}>
-                              📌 <strong>Assunto:</strong> {ag.assunto}
+
+                            <p style={{ margin: "2px 0", fontSize: "12px", color: "#475569" }}>
+                              ✉️ {emailAluno} {telefoneAluno ? ` | 📞 ${telefoneAluno}` : ""}
                             </p>
-                            <p style={{ margin: "2px 0", fontSize: "13px", color: "#64748b" }}>
-                              📅 <strong>Horário:</strong> {dataFormatada}
+
+                            <p style={{ margin: "4px 0 2px 0", fontSize: "13px", color: "#334155" }}>
+                              <strong>Assunto:</strong> {ag.assunto}
                             </p>
+                            <p style={{ margin: "2px 0", fontSize: "12px", color: "#64748b" }}>
+                              <strong>Horário:</strong> {dataFormatada}
+                            </p>
+
                             {statusReal === "cancelado" && ag.justificativa_cancelamento && (
                               <p style={{ margin: "6px 0 0", fontSize: "12px", color: "#b91c1c", backgroundColor: "#fef2f2", padding: "6px 10px", borderRadius: "6px", border: "1px solid #fecaca" }}>
-                                ⚠️ <strong>Cancelado com justificativa:</strong> {ag.justificativa_cancelamento}
+                                <strong>Motivo do cancelamento:</strong> {ag.justificativa_cancelamento}
                               </p>
                             )}
                           </div>
-                          <div style={{ display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-end" }}>
+
+                          <div style={{ display: "flex", flexDirection: "column", gap: "6px", alignItems: "flex-end" }}>
                             {ativo && (
                               <>
                                 {ag.room_url && (
@@ -913,20 +974,20 @@ export default function AgendaProfissional({ aoSair }) {
                                     onClick={() => window.open(ag.room_url, "_blank")}
                                     style={s.btnEntrarSala}
                                   >
-                                    Entrar na Chamada 🎥
+                                    Entrar na Chamada
                                   </button>
                                 )}
                                 <button
                                   onClick={() => setConsultaParaCancelar(ag)}
                                   style={s.btnCancelarProf}
                                 >
-                                  Cancelar Consulta
+                                  Cancelar
                                 </button>
                               </>
                             )}
                             {!ativo && (
                               <span style={{ fontSize: "12px", color: "#94a3b8", fontStyle: "italic" }}>
-                                {statusReal === "realizado" ? "Atendimento Finalizado" : "Cancelado"}
+                                {statusReal === "realizado" ? "Finalizado" : "Cancelado"}
                               </span>
                             )}
                           </div>
@@ -990,88 +1051,84 @@ const s = {
   sidebarTop: { display: "flex", flexDirection: "column", gap: "20px", flex: 1 },
   brandRow: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 4px", minHeight: "40px" },
   brandArea: { display: "flex", alignItems: "center", gap: "10px" },
-  logoImg: { width: "38px", height: "38px", borderRadius: "50%", objectFit: "cover", border: "2px solid rgba(255,255,255,0.2)" },
-  brandText: { fontSize: "18px", fontWeight: "700", color: "#fff", letterSpacing: "0.5px" },
-  toggleBtn: { background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: "36px", height: "36px", borderRadius: "8px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", transition: "background 0.15s" },
+  logoImg: { width: "36px", height: "36px", borderRadius: "50%", objectFit: "cover", border: "2px solid rgba(255,255,255,0.2)" },
+  brandText: { fontSize: "17px", fontWeight: "700", color: "#fff", letterSpacing: "0.3px" },
+  toggleBtn: { background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: "32px", height: "32px", borderRadius: "6px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
   
-  navMenu: { display: "flex", flexDirection: "column", gap: "6px" },
-  navButton: { background: "transparent", border: "none", color: "#cbd5e1", padding: "12px 14px", textAlign: "left", borderRadius: "8px", cursor: "pointer", fontSize: "13px", fontWeight: "500", display: "flex", alignItems: "center", gap: "12px", width: "100%", whiteSpace: "nowrap", overflow: "hidden" },
-  navButtonActive: { background: "#2563eb", border: "none", color: "#fff", padding: "12px 14px", textAlign: "left", borderRadius: "8px", cursor: "pointer", fontSize: "13px", fontWeight: "600", display: "flex", alignItems: "center", gap: "12px", width: "100%", whiteSpace: "nowrap", overflow: "hidden" },
+  navMenu: { display: "flex", flexDirection: "column", gap: "4px" },
+  navButton: { background: "transparent", border: "none", color: "#cbd5e1", padding: "10px 12px", textAlign: "left", borderRadius: "6px", cursor: "pointer", fontSize: "13px", fontWeight: "500", display: "flex", alignItems: "center", gap: "10px", width: "100%", whiteSpace: "nowrap", overflow: "hidden" },
+  navButtonActive: { background: "#2563eb", border: "none", color: "#fff", padding: "10px 12px", textAlign: "left", borderRadius: "6px", cursor: "pointer", fontSize: "13px", fontWeight: "600", display: "flex", alignItems: "center", gap: "10px", width: "100%", whiteSpace: "nowrap", overflow: "hidden" },
   icon: { display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
   navText: { overflow: "hidden", textOverflow: "ellipsis" },
 
   wrapperMain: { flex: 1, display: "flex", flexDirection: "column", minWidth: 0, height: "100vh", overflowY: "auto" },
-  topbar: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 40px", background: "#ffffff", borderBottom: "1px solid #e2e8f0", position: "sticky", top: 0, zIndex: 99 },
-  sectionTitle: { fontSize: "14px", fontWeight: "700", color: "#0f172a", letterSpacing: "0.5px", margin: 0, textTransform: "uppercase" },
+  topbar: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 32px", background: "#ffffff", borderBottom: "1px solid #e2e8f0", position: "sticky", top: 0, zIndex: 99 },
+  sectionTitle: { fontSize: "13px", fontWeight: "700", color: "#0f172a", letterSpacing: "0.5px", margin: 0 },
 
   userWrapper: { position: "relative" },
-  userProfileArea: { display: "flex", alignItems: "center", gap: "10px", cursor: "pointer", padding: "4px 8px", borderRadius: "8px", transition: "background 0.15s" },
+  userProfileArea: { display: "flex", alignItems: "center", gap: "10px", cursor: "pointer", padding: "4px 8px", borderRadius: "6px" },
   userInfoText: { display: "flex", flexDirection: "column", alignItems: "flex-end" },
   userName: { fontSize: "13px", fontWeight: "700", color: "#0f172a" },
   userRole: { fontSize: "11px", color: "#64748b" },
-  topAvatarContainer: { width: "36px", height: "36px", borderRadius: "50%", overflow: "hidden", backgroundColor: "#e2e8f0", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid #cbd5e1", flexShrink: 0 },
+  topAvatarContainer: { width: "32px", height: "32px", borderRadius: "50%", overflow: "hidden", backgroundColor: "#e2e8f0", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid #cbd5e1", flexShrink: 0 },
   topAvatarImg: { width: "100%", height: "100%", objectFit: "cover" },
   topAvatarFallback: { width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" },
 
-  dropdownMenu: { position: "absolute", right: 0, top: "calc(100% + 12px)", width: "260px", background: "#ffffff", borderRadius: "8px", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)", border: "1px solid #e2e8f0", padding: "12px 0", zIndex: 1000 },
-  dropdownHeader: { padding: "4px 16px 10px 16px" },
-  dropdownName: { fontSize: "12px", fontWeight: "700", color: "#334155", margin: "0 0 2px 0", letterSpacing: "0.3px", wordBreak: "break-all" },
+  dropdownMenu: { position: "absolute", right: 0, top: "calc(100% + 8px)", width: "240px", background: "#ffffff", borderRadius: "8px", boxShadow: "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)", border: "1px solid #e2e8f0", padding: "8px 0", zIndex: 1000 },
+  dropdownHeader: { padding: "4px 14px 8px 14px" },
+  dropdownName: { fontSize: "12px", fontWeight: "700", color: "#334155", margin: "0 0 2px 0", wordBreak: "break-all" },
   dropdownEmail: { fontSize: "11px", color: "#64748b", margin: 0, wordBreak: "break-all" },
-  dropdownDivider: { height: "1px", backgroundColor: "#e2e8f0", margin: "6px 0" },
-  dropdownItem: { width: "100%", display: "flex", alignItems: "center", gap: "12px", padding: "10px 16px", background: "transparent", border: "none", color: "#334155", fontSize: "13px", fontWeight: "500", cursor: "pointer", textAlign: "left" },
+  dropdownDivider: { height: "1px", backgroundColor: "#f1f5f9", margin: "4px 0" },
+  dropdownItem: { width: "100%", display: "flex", alignItems: "center", gap: "10px", padding: "8px 14px", background: "transparent", border: "none", color: "#334155", fontSize: "13px", fontWeight: "500", cursor: "pointer", textAlign: "left" },
 
-  modalOverlay: { position: "fixed", inset: 0, backgroundColor: "rgba(15, 23, 42, 0.5)", backdropFilter: "blur(2px)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100 },
-  modalBox: { backgroundColor: "#fff", padding: "28px", borderRadius: "16px", width: "420px", boxShadow: "0 20px 25px -5px rgba(0,0,0,0.1)", border: "1px solid #e2e8f0" },
-  pulseDot: { width: "12px", height: "12px", backgroundColor: "#ef4444", borderRadius: "50%", margin: "0 auto 12px", animation: "pulse 1.5s infinite" },
-  btnAceitar: { flex: 1, padding: "10px", backgroundColor: "#16a34a", color: "#fff", border: "none", borderRadius: "8px", fontWeight: "700", cursor: "pointer" },
-  btnRecusar: { flex: 1, padding: "10px", backgroundColor: "#ef4444", color: "#fff", border: "none", borderRadius: "8px", fontWeight: "700", cursor: "pointer" },
+  modalOverlay: { position: "fixed", inset: 0, backgroundColor: "rgba(15, 23, 42, 0.4)", backdropFilter: "blur(1px)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100 },
+  modalBox: { backgroundColor: "#fff", padding: "24px", borderRadius: "12px", width: "380px", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.1)", border: "1px solid #e2e8f0" },
+  pulseDot: { width: "10px", height: "10px", backgroundColor: "#2563eb", borderRadius: "50%", margin: "0 auto 10px" },
+  btnAceitar: { flex: 1, padding: "8px", backgroundColor: "#16a34a", color: "#fff", border: "none", borderRadius: "6px", fontWeight: "600", fontSize: "13px", cursor: "pointer" },
+  btnRecusar: { flex: 1, padding: "8px", backgroundColor: "#f1f5f9", color: "#475569", border: "1px solid #cbd5e1", borderRadius: "6px", fontWeight: "600", fontSize: "13px", cursor: "pointer" },
   
-  main: { padding: "36px 48px", boxSizing: "border-box", flex: 1, overflowY: "auto" },
-  wrapperContent: { maxWidth: "1100px", margin: "0 auto" },
-  tituloPrincipal: { fontSize: "22px", fontWeight: "700", color: "#0f172a", margin: "0 0 4px 0" },
+  main: { padding: "28px 40px", boxSizing: "border-box", flex: 1, overflowY: "auto" },
+  wrapperContent: { maxWidth: "1050px", margin: "0 auto" },
+  tituloPrincipal: { fontSize: "20px", fontWeight: "700", color: "#0f172a", margin: "0 0 2px 0", letterSpacing: "-0.3px" },
   sub: { fontSize: "13px", color: "#64748b", margin: 0 },
 
-  // Estilos da barra de filtros de consultas
-  filtroBar: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", flexWrap: "wrap", gap: "12px", background: "#ffffff", padding: "14px 18px", borderRadius: "10px", border: "1px solid #e2e8f0" },
-  filtroBtn: { padding: "7px 14px", backgroundColor: "#f1f5f9", border: "1px solid #cbd5e1", borderRadius: "8px", color: "#475569", fontWeight: "600", fontSize: "12px", cursor: "pointer" },
-  filtroBtnAtivo: { padding: "7px 14px", backgroundColor: "#2563eb", border: "1px solid #2563eb", borderRadius: "8px", color: "#ffffff", fontWeight: "600", fontSize: "12px", cursor: "pointer" },
-  inputDateFilter: { padding: "6px 10px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "12px", outline: "none", backgroundColor: "#fff", cursor: "pointer" },
-  btnLimparData: { background: "#ef4444", color: "#fff", border: "none", borderRadius: "50%", width: "20px", height: "20px", fontSize: "11px", fontWeight: "700", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
+  filtroBar: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", flexWrap: "wrap", gap: "10px", background: "#ffffff", padding: "12px 16px", borderRadius: "10px", border: "1px solid #e2e8f0" },
+  filtroBtn: { padding: "6px 12px", backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "6px", color: "#475569", fontWeight: "600", fontSize: "12px", cursor: "pointer" },
+  filtroBtnAtivo: { padding: "6px 12px", backgroundColor: "#2563eb", border: "1px solid #2563eb", borderRadius: "6px", color: "#ffffff", fontWeight: "600", fontSize: "12px", cursor: "pointer" },
+  inputDateFilter: { padding: "5px 8px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "12px", outline: "none", backgroundColor: "#fff", cursor: "pointer" },
+  btnLimparData: { background: "#ef4444", color: "#fff", border: "none", borderRadius: "50%", width: "18px", height: "18px", fontSize: "10px", fontWeight: "700", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
 
-  plantaoCard: { backgroundColor: "#ffffff", borderRadius: "12px", border: "1px solid #e2e8f0", padding: "20px 24px", marginBottom: "24px", boxShadow: "0 1px 3px rgba(0,0,0,0.02)" },
-  switchLabel: { display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" },
-  inputTime: { padding: "6px 10px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "13px", outline: "none", backgroundColor: "#fff" },
-  btnSalvarPlantao: { padding: "8px 16px", backgroundColor: "#2563eb", color: "#fff", border: "none", borderRadius: "8px", fontSize: "13px", fontWeight: "600", cursor: "pointer" },
+  cardClean: { backgroundColor: "#ffffff", borderRadius: "10px", border: "1px solid #e2e8f0", padding: "20px", boxShadow: "0 1px 2px rgba(0,0,0,0.01)", marginBottom: "20px" },
+  switchLabel: { display: "flex", alignItems: "center", gap: "6px", cursor: "pointer" },
+  inputTime: { padding: "5px 8px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "12px", outline: "none", backgroundColor: "#fff" },
+  btnSalvarPlantao: { padding: "6px 12px", backgroundColor: "#2563eb", color: "#fff", border: "none", borderRadius: "6px", fontSize: "12px", fontWeight: "600", cursor: "pointer" },
   
-  cardBox: { backgroundColor: "#ffffff", borderRadius: "12px", border: "1px solid #e2e8f0", padding: "24px", boxShadow: "0 1px 3px rgba(0,0,0,0.02)" },
-  boxTitle: { fontSize: "15px", fontWeight: "700", color: "#0f172a" },
-  label: { display: "block", fontSize: "13px", fontWeight: "600", marginBottom: "6px", color: "#334155" },
-  input: { width: "100%", padding: "10px 12px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "14px", outline: "none", boxSizing: "border-box", backgroundColor: "#fff" },
-  inputMonth: { padding: "6px 10px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "13px", outline: "none", backgroundColor: "#fff", cursor: "pointer" },
-  btnPrimary: { width: "100%", padding: "10px", backgroundColor: "#2563eb", color: "#fff", border: "none", borderRadius: "8px", cursor: "pointer", fontWeight: "600", fontSize: "14px", marginTop: "4px" },
+  boxTitle: { fontSize: "14px", fontWeight: "700", color: "#0f172a", letterSpacing: "-0.2px" },
+  label: { display: "block", fontSize: "12px", fontWeight: "600", marginBottom: "4px", color: "#475569" },
+  input: { width: "100%", padding: "8px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "13px", outline: "none", backgroundColor: "#fff", boxSizing: "border-box" },
+  inputMonth: { padding: "5px 8px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "12px", outline: "none", backgroundColor: "#fff", cursor: "pointer" },
+  btnPrimary: { width: "100%", padding: "9px", backgroundColor: "#2563eb", color: "#fff", border: "none", borderRadius: "6px", cursor: "pointer", fontWeight: "600", fontSize: "13px" },
+  btnSecundario: { padding: "6px 12px", backgroundColor: "#f1f5f9", color: "#334155", border: "1px solid #cbd5e1", borderRadius: "6px", fontSize: "12px", fontWeight: "600", cursor: "pointer" },
   
-  slotItem: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 16px", border: "1px solid #e2e8f0", borderRadius: "10px", backgroundColor: "#f8fafc", gap: "12px" },
-  slotText: { fontSize: "14px", fontWeight: "600", color: "#0f172a", marginBottom: "4px" },
-  badge: { padding: "3px 10px", borderRadius: "12px", fontSize: "11px", fontWeight: "700", display: "inline-block" },
+  slotItemClean: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", border: "1px solid #f1f5f9", borderRadius: "8px", backgroundColor: "#fafafa", gap: "10px" },
   
-  btnWarning: { padding: "6px 12px", backgroundColor: "#d97706", color: "#fff", border: "none", borderRadius: "8px", cursor: "pointer", fontSize: "12px", fontWeight: "600" },
-  btnSuccess: { padding: "6px 12px", backgroundColor: "#16a34a", color: "#fff", border: "none", borderRadius: "8px", cursor: "pointer", fontSize: "12px", fontWeight: "600" },
-  btnDanger: { padding: "6px 12px", backgroundColor: "#ef4444", color: "#fff", border: "none", borderRadius: "8px", cursor: "pointer", fontSize: "12px", fontWeight: "600" },
+  btnAcaoCinza: { padding: "5px 10px", backgroundColor: "#ffffff", border: "1px solid #cbd5e1", color: "#334155", borderRadius: "6px", cursor: "pointer", fontSize: "11px", fontWeight: "600" },
+  btnAcaoExcluir: { padding: "5px 10px", backgroundColor: "#ffffff", border: "1px solid #fecaca", color: "#dc2626", borderRadius: "6px", cursor: "pointer", fontSize: "11px", fontWeight: "600" },
   
-  agendadoItem: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px", border: "1px solid #e2e8f0", borderRadius: "10px", backgroundColor: "#f8fafc", gap: "16px", flexWrap: "wrap" },
-  btnEntrarSala: { padding: "8px 16px", backgroundColor: "#16a34a", color: "#fff", border: "none", borderRadius: "8px", fontWeight: "600", fontSize: "13px", cursor: "pointer" },
-  btnCancelarProf: { padding: "6px 12px", backgroundColor: "transparent", border: "1px solid #ef4444", color: "#ef4444", borderRadius: "8px", fontWeight: "600", fontSize: "12px", cursor: "pointer" },
+  agendadoItemClean: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px", border: "1px solid #f1f5f9", borderRadius: "8px", backgroundColor: "#fafafa", gap: "12px", flexWrap: "wrap" },
+  btnEntrarSala: { padding: "6px 12px", backgroundColor: "#16a34a", color: "#fff", border: "none", borderRadius: "6px", fontWeight: "600", fontSize: "12px", cursor: "pointer" },
+  btnCancelarProf: { padding: "6px 12px", backgroundColor: "transparent", border: "1px solid #fecaca", color: "#dc2626", borderRadius: "6px", fontWeight: "600", fontSize: "12px", cursor: "pointer" },
   
-  textarea: { width: "100%", padding: "10px 12px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "13px", resize: "vertical", boxSizing: "border-box", outline: "none", fontFamily: "inherit" },
-  btnCancelarModal: { flex: 1, padding: "10px", backgroundColor: "#f1f5f9", color: "#475569", border: "1px solid #cbd5e1", borderRadius: "8px", fontWeight: "600", fontSize: "13px", cursor: "pointer" },
-  btnConfirmarCancelamento: { flex: 1, padding: "10px", backgroundColor: "#ef4444", color: "#fff", border: "none", borderRadius: "8px", fontWeight: "600", fontSize: "13px", cursor: "pointer" },
+  textarea: { width: "100%", padding: "8px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "13px", resize: "vertical", boxSizing: "border-box", outline: "none", fontFamily: "inherit" },
+  btnCancelarModal: { flex: 1, padding: "8px", backgroundColor: "#f1f5f9", color: "#475569", border: "1px solid #cbd5e1", borderRadius: "6px", fontWeight: "600", fontSize: "13px", cursor: "pointer" },
+  btnConfirmarCancelamento: { flex: 1, padding: "8px", backgroundColor: "#dc2626", color: "#fff", border: "none", borderRadius: "6px", fontWeight: "600", fontSize: "13px", cursor: "pointer" },
   
-  paginacaoContainer: { display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "20px", paddingTop: "12px", borderTab: "1px solid #e2e8f0" },
-  btnPagina: { padding: "7px 14px", backgroundColor: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", color: "#334155", fontWeight: "600", fontSize: "12px", cursor: "pointer" },
-  btnPaginaDisabled: { padding: "7px 14px", backgroundColor: "#f1f5f9", border: "1px solid #e2e8f0", borderRadius: "8px", color: "#94a3b8", fontWeight: "600", fontSize: "12px", cursor: "not-allowed" },
+  paginacaoContainer: { display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "16px", paddingTop: "10px", borderTop: "1px solid #f1f5f9" },
+  btnPagina: { padding: "6px 12px", backgroundColor: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#334155", fontWeight: "600", fontSize: "12px", cursor: "pointer" },
+  btnPaginaDisabled: { padding: "6px 12px", backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "6px", color: "#94a3b8", fontWeight: "600", fontSize: "12px", cursor: "not-allowed" },
   infoPagina: { fontSize: "12px", color: "#64748b" },
 
-  textMuted: { textAlign: "center", color: "#64748b", padding: "24px", fontSize: "13px" },
-  erroBox: { color: "#991b1b", backgroundColor: "#fef2f2", border: "1px solid #fecaca", padding: "12px 16px", borderRadius: "8px", marginBottom: "20px", fontSize: "13px" },
-  sucessoBox: { color: "#15803d", backgroundColor: "#dcfce7", border: "1px solid #bbf7d0", padding: "12px 16px", borderRadius: "8px", marginBottom: "20px", fontSize: "13px" }
+  textMuted: { textAlign: "center", color: "#64748b", padding: "20px", fontSize: "13px" },
+  erroBox: { color: "#991b1b", backgroundColor: "#fef2f2", border: "1px solid #fecaca", padding: "10px 14px", borderRadius: "6px", marginBottom: "16px", fontSize: "12px" },
+  sucessoBox: { color: "#15803d", backgroundColor: "#f0fdf4", border: "1px solid #bbf7d0", padding: "10px 14px", borderRadius: "6px", marginBottom: "16px", fontSize: "12px" }
 };
