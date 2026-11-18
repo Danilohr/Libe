@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "../services/supabase";
 import { ordenarPorNome, rotulo } from "../utils/especialidades";
 
-const ASSUNTOS = ["Saúde", "Educação", "Jurídico", "Financeiro", "Atendimento ao Cliente", "Outro"];
+const ASSUNTOS = ["Saúde", "Educação", "Outro"];
 
 export default function Chamada({ user }) {
   const [profissionais, setProfissionais] = useState([]);
