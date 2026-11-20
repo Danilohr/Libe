@@ -119,18 +119,6 @@ export default function Cadastro({ aoVoltarLogin }) {
           <p style={s.institucionalText}>
             Crie a sua conta na <strong>Libe</strong> para aceder a intérpretes em tempo real, conteúdos educativos em Libras e agendar consultas com especialistas qualificados em saúde e bem-estar.
           </p>
-
-          <div style={s.featureList}>
-            <div style={s.featureItem}>
-              <span style={s.featureIcon}>⚡</span> Acesso rápido ao IntérpreteJá
-            </div>
-            <div style={s.featureItem}>
-              <span style={s.featureIcon}>📚</span> Conteúdos e cursos dedicados
-            </div>
-            <div style={s.featureItem}>
-              <span style={s.featureIcon}>📅</span> Gestão simples de consultas
-            </div>
-          </div>
         </div>
 
         <div style={s.footerNote}>
