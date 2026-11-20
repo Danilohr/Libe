@@ -252,18 +252,6 @@ export default function Login({
           <p style={s.institucionalText}>
             A <strong>Libe</strong> é uma plataforma digital desenvolvida para aproximar a comunidade surda de intérpretes de Libras em tempo real (IntérpreteJá), cursos de capacitação acessíveis e agendamentos com profissionais especializados em saúde e desenvolvimento humano.
           </p>
-
-          <div style={s.featureList}>
-            <div style={s.featureItem}>
-              <span style={s.featureIcon}>⚡</span> IntérpreteJá sob demanda
-            </div>
-            <div style={s.featureItem}>
-              <span style={s.featureIcon}>📚</span> Módulos educativos em Libras
-            </div>
-            <div style={s.featureItem}>
-              <span style={s.featureIcon}>📅</span> Consultas com especialistas
-            </div>
-          </div>
         </div>
 
         <div style={s.footerNote}>
@@ -276,7 +264,7 @@ export default function Login({
         <div style={s.formCard}>
           <div style={s.mobileBrandArea}>
             <img src={logo} alt="Libe" style={s.mobileLogo} />
-            <h2 style={s.mobileBrandName}>Libe</h2>
+            <h2 style={s.mobileBrandName}>Libe-Libras e Bem-Estar</h2>
           </div>
 
           <h2 style={s.formTitle}>Bem-vindo de volta!</h2>
