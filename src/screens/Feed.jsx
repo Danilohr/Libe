@@ -426,7 +426,7 @@ export default function Feed() {
                       alt="Imagem da publicação"
                       style={{
                         width: "100%",
-                        maxHeight: "500px",
+                        maxHeight: "320px",
                         objectFit: "cover",
                         borderRadius: "12px",
                         border: "1px solid #e2e8f0",
