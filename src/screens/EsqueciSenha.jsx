@@ -46,7 +46,7 @@ export default function EsqueciSenha({ aoVoltarLogin }) {
           </h1>
           
           <p style={s.institucionalText}>
-            Esqueceu-se da sua palavra-passe? Não se preocupe. Digite o e-mail associado à sua conta na <strong>Libe</strong> e enviaremos um link direto para redefinir as suas credenciais.
+            Esqueceu sua senha? Não se preocupe. Digite o e-mail associado à sua conta na <strong>Libe</strong> e enviaremos um link direto para redefinir as suas credenciais.
           </p>
         </div>
 

@@ -283,7 +283,7 @@ export default function Login({
 
             <div style={s.inputGroup}>
               <div style={s.labelRow}>
-                <label style={s.label}>Palavra-passe</label>
+                <label style={s.label}>Senha</label>
                 <button
                   type="button"
                   onClick={aoIrParaEsqueciSenha}
