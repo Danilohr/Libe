@@ -10,7 +10,7 @@ const FILTROS = [
 
 const ITENS_POR_PAGINA = 5;
 
-export default function MinhasConsultas() {
+export default function MinhasConsultas({ aoReagendar }) {
   const [consultas, setConsultas] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [filtro, setFiltro] = useState("todos");
@@ -282,7 +282,7 @@ export default function MinhasConsultas() {
                       <div style={canceladoPeloProfissional ? s.boxCancelamentoProf : s.boxCancelamentoAluno}>
                         {canceladoPeloProfissional ? (
                           <>
-                            <p style={{ margin: 0, fontWeight: "600" }}>🚫 Cancelado pelo profissional, gentileza reagendar.</p>
+                            <p style={{ margin: 0, fontWeight: "600" }}>🚫 Cancelado pelo profissional. Você pode reagendar um novo horário.</p>
                             {c.justificativa_cancelamento && (
                               <p style={{ margin: "4px 0 0", fontSize: "12px", opacity: 0.9 }}>
                                 <strong>Motivo:</strong> {c.justificativa_cancelamento}
@@ -315,6 +315,12 @@ export default function MinhasConsultas() {
                           <span style={s.avisoPrazo}>Prazo de cancelamento encerrado</span>
                         )}
                       </>
+                    )}
+
+                    {statusReal === "cancelado" && aoReagendar && (
+                      <button onClick={aoReagendar} style={s.btnEntrar}>
+                        Reagendar 📅
+                      </button>
                     )}
 
                     {statusReal === "realizado" && (

@@ -252,8 +252,8 @@ export default function Home({ aoSair, userType = "Aluno" }) {
             </div>
           )}
 
-          {visaoAtiva === "chamada" && <Chamada user={dadosUsuario} />}
-          {visaoAtiva === "consultas" && <MinhasConsultas />}
+          {visaoAtiva === "chamada" && <Chamada user={dadosUsuario} aoAgendarConsulta={() => setVisaoAtiva("profissionais")} />}
+          {visaoAtiva === "consultas" && <MinhasConsultas aoReagendar={() => setVisaoAtiva("profissionais")} />}
           {visaoAtiva === "feed" && <Feed />}
           {visaoAtiva === "profissionais" && <Profissionais user={dadosUsuario} />}
           
