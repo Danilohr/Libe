@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../services/supabase";
+import { loadStripe } from "@stripe/stripe-js";
 import AdminPainel from "./AdminPainel";
 import AgendaProfissional from "./AgendaProfissional";
 import Cadastro from "./Cadastro";
@@ -8,14 +9,16 @@ import Feed from "./Feed";
 import HomeAtualizada from "./Home atualizada";
 import Login from "./Login";
 import NovaSenha from "./NovaSenha";
+import LibrasWidget from "../components/LibrasWidget";
+
+// Inicializa a instância do Stripe fora do componente para melhor performance
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || import.meta.env.EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY);
 
 export default function App() {
-  // Lê a última tela da sessão ou assume "login" por defeito
   const [telaAtual, setTelaAtual] = useState(() => {
     return localStorage.getItem("libe_tela_atual") || "login";
   });
 
-  // Salva no localStorage sempre que mudar de tela
   useEffect(() => {
     if (telaAtual) {
       localStorage.setItem("libe_tela_atual", telaAtual);
@@ -75,7 +78,7 @@ export default function App() {
       if (tipo === "administrador" || tipo === "admin") {
         setTelaAtual("admin");
       } else if (tipo === "profissional") {
-        setTelaAtual("agenda"); // Vai para o painel do profissional (que agora tem Home, Agenda e Feed)
+        setTelaAtual("agenda");
       } else {
         setTelaAtual("home");
       }
@@ -190,7 +193,7 @@ export default function App() {
             <button
               onClick={() => setTelaAtual("login")}
               style={{
-                padding: "6px 12px",
+                style: "padding: 6px 12px",
                 backgroundColor: "#ef4444",
                 color: "#fff",
                 border: "none",
@@ -206,6 +209,9 @@ export default function App() {
           <Feed />
         </div>
       )}
+
+      {/* Widget global de Libras visível em todas as telas */}
+      <LibrasWidget />
     </div>
   );
 }
