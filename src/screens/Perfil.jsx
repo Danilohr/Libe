@@ -471,8 +471,8 @@ export default function Perfil({ user, onLogout, onProfileSaved, onAtualizarFoto
               >
                 <option value="professor_interprete">Professor intérprete</option>
                 <option value="interprete">Intérprete de Libras</option>
-                <option value="psicologo">Psicólogo</option>
-                <option value="fonoaudiologo">Fonoaudiólogo</option>
+                <option value="psicologo">Psicólogo(a)</option>
+                <option value="fonoaudiologo">Fonoaudiólogo(a)</option>
               </select>
             </div>
 

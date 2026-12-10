@@ -175,8 +175,8 @@ export default function Cadastro({ aoVoltarLogin }) {
                     onChange={(e) => setEspecialidade(e.target.value)}
                     style={s.select}
                   >
-                    <option value="psicologo">Psicólogo</option>
-                    <option value="fonoaudiologo">Fonoaudiólogo</option>
+                    <option value="psicologo">Psicólogo(a)</option>
+                    <option value="fonoaudiologo">Fonoaudiólogo(a)</option>
                     <option value="professor_interprete">
                       Professor Intérprete
                     </option>

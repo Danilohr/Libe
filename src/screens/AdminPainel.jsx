@@ -555,8 +555,8 @@ export default function AdminPainel({ aoSair }) {
                   }}
                 >
                   <option value="todas">Todas as Especialidades</option>
-                  <option value="psicologo">Psicólogo</option>
-                  <option value="fonoaudiologo">Fonoaudiólogo</option>
+                  <option value="psicologo">Psicólogo(a)</option>
+                  <option value="fonoaudiologo">Fonoaudiólogo(a)</option>
                   <option value="professor_interprete">
                     Professor Intérprete
                   </option>
