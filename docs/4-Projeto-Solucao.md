@@ -144,37 +144,7 @@ CREATE TABLE Usuario (
     Senha VARCHAR(200)
 );
 ```
-Para atender à persistência de dados da primeira fatia vertical (MVP) do sistema, foi estruturado o script SQL relacional para a gestão de utilizadores e perfis na base de dados PostgreSQL (salvo na pasta src/bd do repositório).
-
-```sql
-CREATE TABLE usuarios (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    nome VARCHAR(100) NOT NULL,
-    email VARCHAR(150) UNIQUE NOT NULL,
-    criado_em TIMESTAMP DEFAULT NOW()
-);
-```
----
-
-### Para Banco NoSQL
-
-Incluir a estrutura dos documentos JSON (Schema).
-
-**Exemplo:**
-
-```json
-{
-  "nome": "João Silva",
-  "email": "joao@email.com",
-  "senha": "hash_da_senha"
-}
-```
-
-### 📁 Obrigatório
-
-O arquivo .sql ou .js deve ser salvo na pasta: src/bd
-
- - É permitido colar um trecho do script no README apenas para visualização rápida.
+O script SQL completo do banco (PostgreSQL / Supabase) está em [`src/db/schema.sql`](../src/db/schema.sql). Notas em [`src/db/README.md`](../src/db/README.md).
  
 ---
 ### 4.4.2 Representação do Modelo Físico de Dados (Entrega na Sprint 3 - Core)
@@ -223,7 +193,8 @@ Este modelo deve exibir:
 ---
 
 ### 📎 Representação do Modelo Físico de Dados
-🚨 O grupo deverá inserir aqui a imagem do diagrama físico de dados.
+
+![Diagrama físico](./images/4-diagrama-físico.png)
 
 ---
 🔧**Ferramentas Sugeridas**

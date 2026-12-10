@@ -48,6 +48,12 @@ O objetivo é organizar claramente as funcionalidades, qualidades e limites da s
 | RF-25 | O sistema deve exibir, na seção Profissionais do aluno, a lista de profissionais aprovados, apresentando em cada card o avatar, o nome, o tipo de profissional e a disponibilidade, com opções de busca por nome, ordenação alfabética e filtro por categoria. | 🔴 ALTA |
 | RF-26 |O sistema deve permitir que o aluno, na tela IntérpreteJá, selecione o profissional e o assunto do atendimento em listas suspensas, validando o preenchimento de ambos antes do envio. | 🔴 ALTA |
 | RF-27 |O sistema deve permitir que o aluno envie uma solicitação de chamada ao profissional selecionado e informá-lo de que deve aguardar o aceite.| 🔴 ALTA |
+| RF-28 | O sistema deve permitir que o aluno autenticado visualize a listagem das suas consultas (agendamentos), exibindo profissional, especialidade, assunto, data/hora e status. | 🔴 ALTA |
+| RF-29 | O sistema deve permitir filtrar a listagem de consultas do aluno por status (todos, pendentes, confirmados e realizados). | 🔴 ALTA |
+| RF-30 | O sistema deve permitir que o aluno entre na chamada de vídeo de uma consulta quando o status estiver confirmado e existir um link de sala (`room_url`). | 🔴 ALTA |
+| RF-31 | O sistema deve permitir que o profissional autenticado visualize os pedidos de agendamento/atendimento a ele dirigidos (visão Meus agendamentos), com aluno, assunto e status. | 🔴 ALTA |
+| RF-32 | O sistema deve permitir que o profissional aceite ou recuse pedidos pendentes de agendamento/atendimento. | 🔴 ALTA |
+| RF-33 | O sistema deve exibir, na tela principal, um dashboard com indicadores numéricos (KPIs) e representação gráfica dos dados de atendimento (detalhamento a definir na Sprint 4). | 🔴 ALTA |
 
 ---
 
@@ -214,6 +220,42 @@ Como aluno, quero enviar uma solicitação de chamada e ser informado de que dev
 
 ---
 
+### História 28 (relacionada ao RF-28)
+
+Como aluno autenticado, quero visualizar a listagem das minhas consultas com profissional, especialidade, assunto, data/hora e status para acompanhar os atendimentos solicitados.
+
+---
+
+### História 29 (relacionada ao RF-29)
+
+Como aluno, quero filtrar minhas consultas por status (pendentes, confirmados ou realizados) para encontrar rapidamente o atendimento desejado.
+
+---
+
+### História 30 (relacionada ao RF-30)
+
+Como aluno, quero entrar na chamada de vídeo de uma consulta confirmada quando houver link de sala disponível para iniciar o atendimento remoto.
+
+---
+
+### História 31 (relacionada ao RF-31)
+
+Como profissional autenticado, quero visualizar os pedidos de agendamento/atendimento a mim dirigidos para gerir minha fila de atendimentos.
+
+---
+
+### História 32 (relacionada ao RF-32)
+
+Como profissional, quero aceitar ou recusar pedidos pendentes para que o aluno saiba se o atendimento foi confirmado.
+
+---
+
+### História 33 (relacionada ao RF-33) — prevista para a Sprint 4
+
+Como utilizador na tela principal, quero ver um dashboard com números e gráfico(s) dos atendimentos para ter uma visão rápida do desempenho (métricas e visualizações serão detalhadas na implementação).
+
+---
+
 # 3.3 Requisitos Não Funcionais
 
 Os **Requisitos Não Funcionais (RNF)** definem características de qualidade do sistema, como:
@@ -302,6 +344,13 @@ Elas podem envolver:
 |RN-12 | Se a tabela `aulas_gravadas` retornar vídeos do YouTube, então o sistema gerará automaticamente a thumbnail a partir do ID do vídeo sem necessidade de upload manual de imagem. |
 |RN-13 | Se o aluno navegar entre seções e recarregar a página, então o sistema restaurará a última seção ativa a partir do valor armazenado no localStorage. |
 |RN-14 | Se não houver consultas agendadas para o dia na agenda do profissional, então o sistema exibirá uma mensagem informativa no lugar da lista de consultas. |
+|RN-15 | Se um utilizador não autenticado tentar aceder a "Minhas consultas", então o sistema não listará agendamentos e exigirá o início de sessão. |
+|RN-16 | Se um aluno autenticado abrir "Minhas consultas", então o sistema listará apenas os agendamentos em que `aluno_id` corresponde ao utilizador autenticado, ordenados do mais recente para o mais antigo. |
+|RN-17 | Se o status de um agendamento for `confirmado` e existir `room_url`, então o sistema habilitará a ação "Entrar na chamada"; caso contrário, a entrada na chamada permanecerá indisponível. |
+|RN-18 | Se um agendamento for criado, então o status inicial será `pendente_confirmacao` e só poderá evoluir para um dos valores permitidos: `pendente_confirmacao`, `confirmado`, `realizado` ou `cancelado`. |
+|RN-19 | Se um profissional autenticado abrir a visão de pedidos (Meus agendamentos), então o sistema listará apenas os pedidos em que ele é o profissional destinatário. |
+|RN-20 | Se o profissional aceitar um pedido pendente, então o sistema atualizará o status para aceite/confirmado; se recusar, atualizará para cancelado/recusado, conforme o fluxo da tela. |
+|RN-21 | Se o dashboard da tela principal for exibido (Sprint 4), então os indicadores e gráficos deverão refletir dados reais persistidos no Supabase (sem valores meramente fictícios de demonstração). |
 
 ---
 > **Links Úteis**:
