@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import DashboardProfissional from "../components/DashboardProfissional";
 import GraficoAtendimentosSemanas from "../components/GraficoAtendimentosSemanas";
+import GraficoOcupacaoAgenda from "../components/GraficoOcupacaoAgenda";
 import {
   KPIS_VAZIOS,
   fetchAtendimentosPorSemana,
   fetchKpisProfissional,
+  fetchOcupacaoAgendaSemana,
   fetchProximasConsultasHoje,
 } from "../services/dashboardProfissional";
 import { supabase } from "../services/supabase";
@@ -24,6 +26,8 @@ export default function HomeProfissional({ user }) {
   const [listaErro, setListaErro] = useState("");
   const [semanas, setSemanas] = useState([]);
   const [graficoErro, setGraficoErro] = useState("");
+  const [ocupacao, setOcupacao] = useState({ dias: [], taxaOcupacao: null });
+  const [ocupacaoErro, setOcupacaoErro] = useState("");
   const [carregando, setCarregando] = useState(true);
 
   useEffect(() => {
@@ -67,6 +71,14 @@ export default function HomeProfissional({ user }) {
             .catch((err) => {
               console.error(err);
               if (ativo) setGraficoErro("Não foi possível carregar o gráfico.");
+            }),
+          fetchOcupacaoAgendaSemana(profId)
+            .then((dados) => ativo && setOcupacao(dados))
+            .catch((err) => {
+              console.error(err);
+              if (ativo) {
+                setOcupacaoErro("Não foi possível carregar a ocupação da agenda.");
+              }
             }),
         ]);
       } finally {
@@ -140,11 +152,19 @@ export default function HomeProfissional({ user }) {
         kpis={kpis}
         erro={kpiErro}
         expandidoConteudo={
-          <GraficoAtendimentosSemanas
-            dados={semanas}
-            carregando={carregando}
-            erro={graficoErro}
-          />
+          <div style={s.graficos}>
+            <GraficoAtendimentosSemanas
+              dados={semanas}
+              carregando={carregando}
+              erro={graficoErro}
+            />
+            <GraficoOcupacaoAgenda
+              dias={ocupacao.dias}
+              taxaOcupacao={ocupacao.taxaOcupacao}
+              carregando={carregando}
+              erro={ocupacaoErro}
+            />
+          </div>
         }
       />
 
@@ -204,6 +224,7 @@ const s = {
   boasSub: { fontSize: 13, margin: "0 0 4px", opacity: 0.85 },
   boasNome: { fontSize: 26, fontWeight: 800, margin: 0 },
   relogio: { fontSize: 32, fontWeight: 300, opacity: 0.9, letterSpacing: 2 },
+  graficos: { display: "flex", flexDirection: "column", gap: 24 },
   erro: {
     fontSize: 13,
     color: "#b91c1c",

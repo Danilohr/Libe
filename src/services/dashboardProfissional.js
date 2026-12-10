@@ -210,4 +210,63 @@ export async function fetchAtendimentosPorSemana(userId) {
   }));
 }
 
+function dataLocalISO(d) {
+  const mes = String(d.getMonth() + 1).padStart(2, "0");
+  const dia = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${mes}-${dia}`;
+}
+
+/**
+ * Horários ocupados x disponíveis por dia nos próximos 7 dias (tabela agendas).
+ * Horários fechados não entram na taxa de ocupação.
+ * Responsabilidade: apenas dados — recebe userId já autenticado.
+ */
+export async function fetchOcupacaoAgendaSemana(userId) {
+  const vazio = { dias: [], taxaOcupacao: null };
+  if (!userId) return vazio;
+
+  const hoje0 = inicioDoDia();
+  const dias = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(hoje0);
+    d.setDate(d.getDate() + i);
+    return {
+      data: dataLocalISO(d),
+      dia: d.toLocaleDateString("pt-BR", {
+        weekday: "short",
+        day: "2-digit",
+      }),
+      ocupados: 0,
+      disponiveis: 0,
+    };
+  });
+
+  const { data, error } = await supabase
+    .from("agendas")
+    .select("data, status")
+    .eq("profissional_id", userId)
+    .gte("data", dias[0].data)
+    .lte("data", dias[dias.length - 1].data);
+
+  if (error) throw error;
+
+  for (const slot of data ?? []) {
+    const dia = dias.find((d) => d.data === slot.data);
+    if (!dia) continue;
+    if (slot.status === "ocupado") dia.ocupados += 1;
+    else if (slot.status === "disponivel") dia.disponiveis += 1;
+  }
+
+  const ocupados = dias.reduce((acc, d) => acc + d.ocupados, 0);
+  const abertos = ocupados + dias.reduce((acc, d) => acc + d.disponiveis, 0);
+
+  return {
+    dias: dias.map(({ dia, ocupados, disponiveis }) => ({
+      dia,
+      ocupados,
+      disponiveis,
+    })),
+    taxaOcupacao: abertos ? Math.round((ocupados / abertos) * 100) : null,
+  };
+}
+
 export { KPIS_VAZIOS };
