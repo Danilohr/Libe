@@ -3,7 +3,10 @@ import { supabase } from "./supabase";
 const KPIS_VAZIOS = {
   consultasHoje: 0,
   consultasMes: 0,
+  pendentes: 0,
+  taxaRealizacaoMes: null,
   avaliacaoMedia: null,
+  totalAvaliacoes: 0,
   clientesAtivos: 0,
 };
 
@@ -20,7 +23,7 @@ function dataRef(agendamento) {
 }
 
 /**
- * Calcula KPIs a partir dos agendamentos/reviews do profissional.
+ * Calcula KPIs a partir dos agendamentos e avaliações do profissional.
  * Responsabilidade: apenas dados do dashboard (recebe userId já autenticado).
  */
 export async function fetchKpisProfissional(userId) {
@@ -42,49 +45,57 @@ export async function fetchKpisProfissional(userId) {
 
   if (error) throw error;
 
-  const ativos = (agendamentos ?? []).filter((a) => a.status !== "cancelado");
-
   let consultasHoje = 0;
   let consultasMes = 0;
+  let pendentes = 0;
+  let realizadasMes = 0;
+  let canceladasMes = 0;
   const alunosRecentes = new Set();
 
-  for (const a of ativos) {
+  for (const a of agendamentos ?? []) {
+    if (a.status === "pendente_confirmacao") pendentes += 1;
+
     const ref = dataRef(a);
     if (!ref) continue;
     const dt = new Date(ref);
+    const noMes = dt >= mes0 && dt < proxMes0;
+
+    if (a.status === "cancelado") {
+      if (noMes) canceladasMes += 1;
+      continue;
+    }
 
     if (dt >= hoje0 && dt < amanha0) consultasHoje += 1;
-    if (dt >= mes0 && dt < proxMes0) consultasMes += 1;
+    if (noMes) consultasMes += 1;
+    if (noMes && a.status === "realizado") realizadasMes += 1;
     if (dt >= limite30 && a.aluno_id) alunosRecentes.add(a.aluno_id);
   }
 
+  const encerradasMes = realizadasMes + canceladasMes;
+  const taxaRealizacaoMes = encerradasMes
+    ? Math.round((realizadasMes / encerradasMes) * 100)
+    : null;
+
+  const { data: avaliacoes, error: avaliacoesError } = await supabase
+    .from("avaliacoes")
+    .select("nota")
+    .eq("profissional_id", userId);
+
+  if (avaliacoesError) throw avaliacoesError;
+
   let avaliacaoMedia = null;
-  const { data: provider, error: providerError } = await supabase
-    .from("providers")
-    .select("id")
-    .eq("profile_id", userId)
-    .maybeSingle();
-
-  if (providerError) throw providerError;
-
-  if (provider?.id) {
-    const { data: reviews, error: reviewsError } = await supabase
-      .from("provider_reviews")
-      .select("rating")
-      .eq("provider_id", provider.id);
-
-    if (reviewsError) throw reviewsError;
-
-    if (reviews?.length) {
-      const soma = reviews.reduce((acc, r) => acc + Number(r.rating || 0), 0);
-      avaliacaoMedia = Math.round((soma / reviews.length) * 10) / 10;
-    }
+  if (avaliacoes?.length) {
+    const soma = avaliacoes.reduce((acc, r) => acc + Number(r.nota || 0), 0);
+    avaliacaoMedia = Math.round((soma / avaliacoes.length) * 10) / 10;
   }
 
   return {
     consultasHoje,
     consultasMes,
+    pendentes,
+    taxaRealizacaoMes,
     avaliacaoMedia,
+    totalAvaliacoes: avaliacoes?.length ?? 0,
     clientesAtivos: alunosRecentes.size,
   };
 }
