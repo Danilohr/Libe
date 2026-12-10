@@ -274,11 +274,11 @@ Eles garantem a qualidade da solução.
 
 | ID | Descrição do Requisito | Prioridade |
 |---|---|---|
-| RNF-01 | O sistema deve apresentar bom desempenho durante sua utilização. | 🟡 MÉDIA |
-| RNF-02 | O sistema deve garantir a segurança dos dados dos usuários. | 🔴 ALTA |
-| RNF-03 | O sistema deve possuir uma interface simples e de fácil utilização. | 🔴 ALTA |
-| RNF-04 | O sistema deve ser compatível com os principais navegadores web. | 🟡 MÉDIA |
-| RNF-05 | O sistema deve permitir futuras atualizações e expansão de funcionalidades. | 🟡 MÉDIA |
+| RNF-01 | O sistema deve carregar as telas principais e responder às consultas ao banco de dados em até 2 segundos em conexões padrão de banda larga. | 🟡 MÉDIA |
+| RNF-02 | O sistema deve garantir a confidencialidade dos dados dos usuários utilizando criptografia em trânsito (HTTPS/TLS) e senhas armazenadas com hash seguro. | 🔴 ALTA |
+| RNF-03 | O sistema deve possuir uma interface intuitiva, permitindo que um novo usuário conclua fluxos principais (como cadastro ou solicitação de atendimento) em até 4 passos e sem necessidade de treinamento prévio. | 🔴 ALTA |
+| RNF-04 | O sistema deve ser compatível com as duas últimas versões estáveis dos navegadores Google Chrome, Mozilla Firefox, Microsoft Edge e Safari. | 🟡 MÉDIA |
+| RNF-05 | O código-fonte do sistema deve ser estruturado em componentes modulares e desacoplados, permitindo a adição de novas funcionalidades sem impactar os módulos existentes. | 🟡 MÉDIA |
 | RNF-06 | O sistema deve manter os dados armazenados de forma segura e íntegra. | 🔴 ALTA |
 | RNF-07 | O sistema deve implementar políticas de segurança a nível de linha (Row Level Security - RLS) na base de dados para controlar estritamente o acesso, leitura e escrita de dados por utilizador. | 🔴 ALTA |
 | RNF-08 | As interações de engajamento no feed (curtidas e comentários) devem utilizar atualização otimizada no estado local para garantir feedback visual instantâneo sem recarregamentos globais da página. | 🟡 MÉDIA |
