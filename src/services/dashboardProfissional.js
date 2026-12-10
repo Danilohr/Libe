@@ -89,4 +89,60 @@ export async function fetchKpisProfissional(userId) {
   };
 }
 
+function formatarHora(iso) {
+  if (!iso) return "—";
+  try {
+    return new Date(iso).toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch {
+    return "—";
+  }
+}
+
+function statusLista(status) {
+  if (status === "confirmado") return "confirmada";
+  if (status === "realizado") return "realizada";
+  return "pendente";
+}
+
+/**
+ * Consultas do profissional para o dia atual (lista da home).
+ * Responsabilidade: apenas dados — recebe userId já autenticado.
+ */
+export async function fetchProximasConsultasHoje(userId) {
+  if (!userId) return [];
+
+  const hoje0 = inicioDoDia();
+  const amanha0 = new Date(hoje0);
+  amanha0.setDate(amanha0.getDate() + 1);
+
+  const { data, error } = await supabase
+    .from("agendamentos")
+    .select(
+      "id, assunto, status, agendado_para, created_at, aluno:profiles!aluno_id(nome_completo, especialidade)",
+    )
+    .eq("profissional_id", userId)
+    .neq("status", "cancelado")
+    .order("agendado_para", { ascending: true });
+
+  if (error) throw error;
+
+  return (data ?? [])
+    .filter((a) => {
+      const ref = dataRef(a);
+      if (!ref) return false;
+      const dt = new Date(ref);
+      return dt >= hoje0 && dt < amanha0;
+    })
+    .map((a) => ({
+      id: a.id,
+      aluno: a.aluno?.nome_completo ?? "Aluno",
+      hora: formatarHora(dataRef(a)),
+      tipo: a.assunto || a.aluno?.especialidade || "Atendimento",
+      status: statusLista(a.status),
+    }));
+}
+
 export { KPIS_VAZIOS };
