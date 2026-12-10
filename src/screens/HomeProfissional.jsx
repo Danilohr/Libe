@@ -2,32 +2,19 @@ import { useEffect, useState } from "react";
 import {
   KPIS_VAZIOS,
   fetchKpisProfissional,
+  fetchProximasConsultasHoje,
 } from "../services/dashboardProfissional";
 import { supabase } from "../services/supabase";
 
-const MOCK_PROXIMAS = [
-  {
-    id: 1,
-    aluno: "João Pedro Silva",
-    hora: "09:00",
-    tipo: "Fonoaudiologia",
-    status: "confirmada",
-  },
-  {
-    id: 2,
-    aluno: "Maria Fernanda Costa",
-    hora: "10:30",
-    tipo: "Libras",
-    status: "confirmada",
-  },
-  {
-    id: 3,
-    aluno: "Carlos Eduardo Matos",
-    hora: "14:00",
-    tipo: "Fonoaudiologia",
-    status: "pendente",
-  },
-];
+async function resolverUserId(userIdProp) {
+  if (userIdProp) return userIdProp;
+  try {
+    const { data } = await supabase.auth.getUser();
+    return data?.user?.id ?? null;
+  } catch {
+    return null;
+  }
+}
 
 export default function HomeProfissional({
   user,
@@ -38,7 +25,11 @@ export default function HomeProfissional({
   const [st, setSt] = useState(stats ?? KPIS_VAZIOS);
   const [kpiCarregando, setKpiCarregando] = useState(!stats);
   const [kpiErro, setKpiErro] = useState("");
-  const consultas = proximasConsultas ?? MOCK_PROXIMAS;
+
+  const [consultas, setConsultas] = useState(proximasConsultas ?? []);
+  const [listaCarregando, setListaCarregando] = useState(!proximasConsultas);
+  const [listaErro, setListaErro] = useState("");
+
   const nome = user?.name ?? "Profissional";
   const [hora, setHora] = useState(
     new Date().toLocaleTimeString("pt-BR", {
@@ -66,49 +57,88 @@ export default function HomeProfissional({
       setSt(stats);
       setKpiCarregando(false);
       setKpiErro("");
-      return;
     }
+    if (proximasConsultas) {
+      setConsultas(proximasConsultas);
+      setListaCarregando(false);
+      setListaErro("");
+    }
+    if (stats && proximasConsultas) return;
 
     let ativo = true;
 
-    async function carregarKpis() {
-      setKpiCarregando(true);
-      setKpiErro("");
-      try {
-        let id = userId;
-        if (!id) {
-          try {
-            const { data } = await supabase.auth.getUser();
-            id = data?.user?.id ?? null;
-          } catch {
-            id = null;
-          }
-        }
+    async function carregar() {
+      if (!stats) {
+        setKpiCarregando(true);
+        setKpiErro("");
+      }
+      if (!proximasConsultas) {
+        setListaCarregando(true);
+        setListaErro("");
+      }
 
-        // Sessão/auth é do App/shell — sem userId, KPIs zerados (sem mensagem de login).
+      try {
+        const id = await resolverUserId(userId);
+
+        // Sessão/auth é do App/shell — sem userId, zeros/lista vazia (sem mensagem de login).
         if (!id) {
-          if (ativo) setSt(KPIS_VAZIOS);
+          if (ativo) {
+            if (!stats) setSt(KPIS_VAZIOS);
+            if (!proximasConsultas) setConsultas([]);
+          }
           return;
         }
 
-        const kpis = await fetchKpisProfissional(id);
-        if (ativo) setSt(kpis);
+        const tarefas = [];
+        if (!stats) {
+          tarefas.push(
+            fetchKpisProfissional(id)
+              .then((kpis) => {
+                if (ativo) setSt(kpis);
+              })
+              .catch((err) => {
+                console.error(err);
+                if (ativo) {
+                  setSt(KPIS_VAZIOS);
+                  setKpiErro("Não foi possível carregar os indicadores.");
+                }
+              }),
+          );
+        }
+        if (!proximasConsultas) {
+          tarefas.push(
+            fetchProximasConsultasHoje(id)
+              .then((lista) => {
+                if (ativo) setConsultas(lista);
+              })
+              .catch((err) => {
+                console.error(err);
+                if (ativo) {
+                  setConsultas([]);
+                  setListaErro(
+                    "Não foi possível carregar as consultas de hoje.",
+                  );
+                }
+              }),
+          );
+        }
+
+        await Promise.all(tarefas);
       } catch (err) {
         console.error(err);
-        if (ativo) {
-          setSt(KPIS_VAZIOS);
-          setKpiErro("Não foi possível carregar os indicadores.");
-        }
       } finally {
-        if (ativo) setKpiCarregando(false);
+        if (ativo) {
+          if (!stats) setKpiCarregando(false);
+          if (!proximasConsultas) setListaCarregando(false);
+        }
       }
     }
 
-    carregarKpis();
+    carregar();
     return () => {
       ativo = false;
     };
-  }, [stats, userId]);
+  }, [stats, proximasConsultas, userId]);
 
   const valorAvaliacao =
     st.avaliacaoMedia == null ? "—" : `${st.avaliacaoMedia} ⭐`;
@@ -140,6 +170,16 @@ export default function HomeProfissional({
     },
   ];
 
+  function badgeStyle(status) {
+    if (status === "confirmada") {
+      return { background: "#dcfce7", color: "#16a34a", label: "Confirmada" };
+    }
+    if (status === "realizada") {
+      return { background: "#e0e7ff", color: "#4338ca", label: "Realizada" };
+    }
+    return { background: "#fef3c7", color: "#d97706", label: "Pendente" };
+  }
+
   return (
     <div style={s.wrapper}>
       <div style={s.boas}>
@@ -164,29 +204,34 @@ export default function HomeProfissional({
 
       <div style={s.secao}>
         <h3 style={s.secaoTitulo}>Próximas consultas de hoje</h3>
-        {consultas.length === 0 ? (
+        {listaErro && <p style={s.erro}>{listaErro}</p>}
+        {listaCarregando ? (
+          <p style={s.vazio}>Carregando consultas...</p>
+        ) : consultas.length === 0 ? (
           <p style={s.vazio}>Nenhuma consulta agendada para hoje.</p>
         ) : (
           <div style={s.listaConsultas}>
-            {consultas.map((c) => (
-              <div key={c.id} style={s.itemConsulta}>
-                <div style={s.consultaHora}>{c.hora}</div>
-                <div style={s.consultaInfo}>
-                  <p style={s.consultaAluno}>{c.aluno}</p>
-                  <p style={s.consultaTipo}>{c.tipo}</p>
+            {consultas.map((c) => {
+              const badge = badgeStyle(c.status);
+              return (
+                <div key={c.id} style={s.itemConsulta}>
+                  <div style={s.consultaHora}>{c.hora}</div>
+                  <div style={s.consultaInfo}>
+                    <p style={s.consultaAluno}>{c.aluno}</p>
+                    <p style={s.consultaTipo}>{c.tipo}</p>
+                  </div>
+                  <span
+                    style={{
+                      ...s.badge,
+                      background: badge.background,
+                      color: badge.color,
+                    }}
+                  >
+                    {badge.label}
+                  </span>
                 </div>
-                <span
-                  style={{
-                    ...s.badge,
-                    background:
-                      c.status === "confirmada" ? "#dcfce7" : "#fef3c7",
-                    color: c.status === "confirmada" ? "#16a34a" : "#d97706",
-                  }}
-                >
-                  {c.status === "confirmada" ? "Confirmada" : "Pendente"}
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
