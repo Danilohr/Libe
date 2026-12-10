@@ -127,7 +127,7 @@ Esta seção apresenta as telas reais da aplicação LIBE em funcionamento, orga
 
 ---
 
-### ⚙️ Painel do Administrador
+### Painel do Administrador
 
 Telas de uso exclusivo do administrador da plataforma, responsável por moderar o cadastro de profissionais e gerenciar as aulas gravadas exibidas aos alunos.
 
@@ -159,4 +159,113 @@ Telas de uso exclusivo do administrador da plataforma, responsável por moderar 
 
 <p align="center">
   <img width="900" alt="Tela de Gestão de Aulas" src="images/Telas-admin/gestaoaulas.png" />
+</p>
+
+
+---
+
+### Painel do Profissional
+
+Telas de uso exclusivo do profissional aprovado, com acompanhamento dos atendimentos, gestão da agenda e do plantão, consultas agendadas, participação no feed da comunidade e edição do perfil profissional.
+
+#### Início (Home)
+
+**Funcionalidade:** Painel Inicial do Profissional.
+
+**Descrição:** Tela inicial do profissional, com saudação personalizada, relógio em tempo real e o resumo do atendimento em quatro indicadores (KPIs): consultas do dia, próximas consultas dos próximos 7 dias, taxa de realização no mês e avaliação média com o total de avaliações recebidas. Abaixo, a lista "Próximas consultas de hoje" mostra horário, nome do aluno, assunto e status de cada atendimento. O botão "Ver detalhes" expande o resumo com os gráficos.
+
+<p align="center">
+  <img width="900" alt="Tela Início do Profissional" src="images/Telas-profissional/homeprofi.png" />
+</p>
+
+#### Dashboard de Atendimentos
+
+**Funcionalidade:** Indicadores e Gráficos de Desempenho.
+
+**Descrição:** Ao expandir o resumo, o profissional visualiza dois gráficos. O primeiro mostra os atendimentos realizados e cancelados nas últimas 4 semanas. O segundo exibe a ocupação da agenda nos próximos 7 dias, com os horários disponíveis e ocupados por dia e o percentual total de ocupação. O botão "Recolher" volta à visão resumida, e o menu lateral também pode ser recolhido para ampliar a área de leitura.
+
+<p align="center">
+  <img width="900" alt="Dashboard do Painel do Profissional" src="images/Telas-profissional/dashboard-painelprofissional.png" />
+</p>
+
+#### Meus Horários & Plantão
+
+**Funcionalidade:** Gestão de Agenda e Plantão IntérpreteJá.
+
+**Descrição:** No topo, o profissional ativa ou desativa o plantão do IntérpreteJá, que o torna disponível para chamadas imediatas de alunos, e define a faixa de horário do plantão. Logo abaixo, o formulário "Novo Horário" permite abrir um horário informando data, início, fim e o tipo de atendimento (Social, gratuito, ou Particular, com valor definido). Os horários cadastrados aparecem em lista, filtrável por mês e com paginação, identificados como Disponível ou Ocupado. Nos horários livres é possível fechar ou reabrir o horário, e todos podem ser excluídos.
+
+<p align="center">
+  <img width="900" alt="Tela Meus Horários e Plantão" src="images/Telas-profissional/horariosplantao.png" />
+</p>
+
+#### Consultas Agendadas
+
+**Funcionalidade:** Acompanhamento das Consultas Reservadas pelos Alunos.
+
+**Descrição:** O profissional acompanha todas as consultas marcadas pelos alunos, com nome, e-mail, telefone (quando informado), assunto, horário e o tipo de atendimento (Social ou Particular, com valor). A listagem pode ser filtrada por status (Todas, Agendadas, Realizadas e Canceladas) e por data. As consultas cujo horário já passou são classificadas automaticamente como realizadas.
+
+##### Todas
+
+Exibe o histórico completo, com os status Agendado, Realizado e Cancelado identificados por cor.
+
+<p align="center">
+  <img width="900" alt="Consultas Agendadas - Todas" src="images/Telas-profissional/consultaTodas.png" />
+</p>
+
+##### Agendadas
+
+Lista as consultas futuras. Cada uma oferece o botão "Entrar na Chamada", que abre a sala de vídeo, e o botão "Cancelar".
+
+<p align="center">
+  <img width="900" alt="Consultas Agendadas - Agendadas" src="images/Telas-profissional/consultasagendadas.png" />
+</p>
+
+##### Realizadas
+
+Reúne os atendimentos já concluídos, marcados como "Finalizado".
+
+<p align="center">
+  <img width="900" alt="Consultas Agendadas - Realizadas" src="images/Telas-profissional/consultasrealizadas.png" />
+</p>
+
+##### Canceladas
+
+Mostra as consultas canceladas. Quando o cancelamento é feito pelo profissional, a justificativa informada fica registrada e é exibida em destaque no card, e o horário correspondente é fechado na agenda.
+
+<p align="center">
+  <img width="900" alt="Consultas Agendadas - Canceladas" src="images/Telas-profissional/consultascanceladas.png" />
+</p>
+
+#### Feed da Comunidade (Profissional)
+
+**Funcionalidade:** Publicações e Interações do Profissional.
+
+**Descrição:** O profissional acompanha o feed da comunidade, com publicações identificadas por nome, especialidade e data, além do número de curtidas e comentários de cada uma. Pelo botão "Nova Publicação" ele cria conteúdos novos e, nas publicações de sua autoria, pode excluí-las pelo ícone de lixeira.
+
+<p align="center">
+  <img width="900" alt="Feed da Comunidade do Profissional" src="images/Telas-profissional/feedcomunidadeProfissional.png" />
+</p>
+
+#### Nova Publicação
+
+**Funcionalidade:** Criação de Publicações no Feed.
+
+**Descrição:** Janela para criar uma nova publicação, com campo de texto para dicas de saúde, artigos ou novidades e área para anexar uma imagem. O botão "Publicar" envia o conteúdo ao feed, e o "X" no canto fecha a janela sem publicar.
+
+<p align="center">
+  <img width="900" alt="Tela Nova Publicação" src="images/Telas-profissional/novapublicacao.png" />
+</p>
+
+#### Meu Perfil (Profissional)
+
+**Funcionalidade:** Gestão do Perfil Profissional.
+
+**Descrição:** O profissional atualiza a foto e os dados pessoais (nome completo, telefone, cidade e data de nascimento), enquanto o e-mail é exibido apenas para consulta. A seção "Dados profissionais" reúne especialidade, tipo de conta, bio, formação, experiência e serviços ofertados, informações que aparecem para os alunos na tela de agendamento. A opção "Disponível para atendimentos" controla a visibilidade do profissional. O botão "Salvar" grava as alterações, e "Sair da conta" encerra a sessão.
+
+<p align="center">
+  <img width="900" alt="Tela Meu Perfil do Profissional - Dados pessoais" src="images/Telas-profissional/perfilprofissional1.png" />
+</p>
+
+<p align="center">
+  <img width="900" alt="Tela Meu Perfil do Profissional - Dados profissionais" src="images/Telas-profissional/perfilprofissional2.png" />
 </p>
