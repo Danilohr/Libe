@@ -1,4 +1,10 @@
 import { useEffect, useState } from "react";
+import DashboardProfissional from "../components/DashboardProfissional";
+import {
+  KPIS_VAZIOS,
+  fetchKpisProfissional,
+  fetchProximasConsultasHoje,
+} from "../services/dashboardProfissional";
 import { supabase } from "../services/supabase";
 
 export default function HomeProfissional({ user }) {
@@ -10,14 +16,10 @@ export default function HomeProfissional({ user }) {
     }),
   );
 
-  const [stats, setStats] = useState({
-    consultasHoje: 0,
-    consultasMes: 0,
-    avaliacaoMedia: "0.0",
-    clientesAtivos: 0,
-  });
-
+  const [stats, setStats] = useState(KPIS_VAZIOS);
+  const [kpiErro, setKpiErro] = useState("");
   const [proximasConsultas, setProximasConsultas] = useState([]);
+  const [listaErro, setListaErro] = useState("");
   const [carregando, setCarregando] = useState(true);
 
   useEffect(() => {
@@ -33,86 +35,80 @@ export default function HomeProfissional({ user }) {
   }, []);
 
   useEffect(() => {
-    async function carregarDadosReais() {
+    let ativo = true;
+
+    async function carregar() {
       try {
         const { data: authData } = await supabase.auth.getUser();
-        if (!authData?.user) return;
-        const profId = authData.user.id;
+        const profId = authData?.user?.id;
+        if (!profId) return;
 
-        const hojeStr = new Date().toISOString().split("T")[0];
-        const mesAtualStr = hojeStr.slice(0, 7);
-
-        // 1. Busca agendamentos
-        const { data: agendamentos, error } = await supabase
-          .from("agendamentos")
-          .select(
-            "id, assunto, status, agendado_para, aluno_id, aluno:profiles!aluno_id(nome_completo, email)",
-          )
-          .eq("profissional_id", profId)
-          .in("status", ["agendado", "pendente_confirmacao", "realizado"]);
-
-        if (error) throw error;
-        const lista = agendamentos || [];
-
-        const hojeConsultas = lista.filter(
-          (c) =>
-            c.agendado_para?.startsWith(hojeStr) && c.status !== "cancelado",
-        );
-        const mesConsultas = lista.filter(
-          (c) =>
-            c.agendado_para?.startsWith(mesAtualStr) &&
-            c.status !== "cancelado",
-        );
-        const alunosUnicos = new Set(
-          lista.map((c) => c.aluno_id || c.aluno?.email),
-        ).size;
-
-        // 2. Busca avaliações reais do profissional
-        const { data: avaliacoesData, error: errAval } = await supabase
-          .from("avaliacoes")
-          .select("nota")
-          .eq("profissional_id", profId);
-
-        let mediaCalculada = "5.0";
-        if (!errAval && avaliacoesData && avaliacoesData.length > 0) {
-          const soma = avaliacoesData.reduce((acc, curr) => acc + curr.nota, 0);
-          mediaCalculada = (soma / avaliacoesData.length).toFixed(1);
-        } else if (avaliacoesData && avaliacoesData.length === 0) {
-          mediaCalculada = "0.0"; // Sem avaliações ainda
-        }
-
-        setStats({
-          consultasHoje: hojeConsultas.length,
-          consultasMes: mesConsultas.length,
-          avaliacaoMedia: mediaCalculada,
-          clientesAtivos: alunosUnicos,
-        });
-
-        const formatadasHoje = hojeConsultas
-          .map((c) => {
-            const horaMinuto = c.agendado_para
-              ? c.agendado_para.split("T")[1]?.slice(0, 5)
-              : "--:--";
-            return {
-              id: c.id,
-              aluno: c.aluno?.nome_completo || "Aluno(a)",
-              hora: horaMinuto,
-              tipo: c.assunto || "Consulta Geral",
-              status: c.status === "agendado" ? "confirmada" : "pendente",
-            };
-          })
-          .sort((a, b) => a.hora.localeCompare(b.hora));
-
-        setProximasConsultas(formatadasHoje);
-      } catch (err) {
-        console.error("Erro ao carregar dados do painel:", err);
+        await Promise.all([
+          fetchKpisProfissional(profId)
+            .then((kpis) => ativo && setStats(kpis))
+            .catch((err) => {
+              console.error(err);
+              if (ativo) setKpiErro("Não foi possível carregar os indicadores.");
+            }),
+          fetchProximasConsultasHoje(profId)
+            .then((lista) => ativo && setProximasConsultas(lista))
+            .catch((err) => {
+              console.error(err);
+              if (ativo) {
+                setListaErro("Não foi possível carregar as consultas de hoje.");
+              }
+            }),
+        ]);
       } finally {
-        setCarregando(false);
+        if (ativo) setCarregando(false);
       }
     }
 
-    carregarDadosReais();
+    carregar();
+    return () => {
+      ativo = false;
+    };
   }, []);
+
+  const valorAvaliacao =
+    stats.avaliacaoMedia == null ? "—" : `${stats.avaliacaoMedia} ⭐`;
+
+  const kpis = [
+    {
+      label: "Consultas hoje",
+      valor: carregando ? "…" : stats.consultasHoje,
+      cor: "#2563EB",
+      icon: "📅",
+    },
+    {
+      label: "Consultas no mês",
+      valor: carregando ? "…" : stats.consultasMes,
+      cor: "#8b5cf6",
+      icon: "📊",
+    },
+    {
+      label: "Avaliação média",
+      valor: carregando ? "…" : valorAvaliacao,
+      cor: "#f59e0b",
+      icon: "⭐",
+    },
+    {
+      label: "Clientes ativos",
+      valor: carregando ? "…" : stats.clientesAtivos,
+      cor: "#22c55e",
+      icon: "👥",
+    },
+  ];
+
+  function badgeStyle(status) {
+    if (status === "confirmada") {
+      return { background: "#dcfce7", color: "#16a34a", label: "Confirmada" };
+    }
+    if (status === "realizada") {
+      return { background: "#e0e7ff", color: "#4338ca", label: "Realizada" };
+    }
+    return { background: "#fef3c7", color: "#d97706", label: "Pendente" };
+  }
 
   return (
     <div style={s.wrapper}>
@@ -124,68 +120,38 @@ export default function HomeProfissional({ user }) {
         <div style={s.relogio}>{hora}</div>
       </div>
 
-      <div style={s.kpiGrid}>
-        {[
-          {
-            label: "Consultas hoje",
-            valor: stats.consultasHoje,
-            cor: "#2563EB",
-            icon: "📅",
-          },
-          {
-            label: "Consultas no mês",
-            valor: stats.consultasMes,
-            cor: "#8b5cf6",
-            icon: "📊",
-          },
-          {
-            label: "Avaliação média",
-            valor: `${stats.avaliacaoMedia} ⭐`,
-            cor: "#f59e0b",
-            icon: "⭐",
-          },
-          {
-            label: "Clientes ativos",
-            valor: stats.clientesAtivos,
-            cor: "#22c55e",
-            icon: "👥",
-          },
-        ].map((k) => (
-          <div key={k.label} style={s.kpiCard}>
-            <span style={s.kpiIcon}>{k.icon}</span>
-            <p style={{ ...s.kpiValor, color: k.cor }}>{k.valor}</p>
-            <p style={s.kpiLabel}>{k.label}</p>
-          </div>
-        ))}
-      </div>
+      <DashboardProfissional kpis={kpis} erro={kpiErro} />
 
       <div style={s.secao}>
         <h3 style={s.secaoTitulo}>Próximas consultas de hoje</h3>
+        {listaErro && <p style={s.erro}>{listaErro}</p>}
         {carregando ? (
           <p style={s.vazio}>A carregar dados...</p>
         ) : proximasConsultas.length === 0 ? (
           <p style={s.vazio}>Nenhuma consulta agendada para hoje.</p>
         ) : (
           <div style={s.listaConsultas}>
-            {proximasConsultas.map((c) => (
-              <div key={c.id} style={s.itemConsulta}>
-                <div style={s.consultaHora}>{c.hora}</div>
-                <div style={s.consultaInfo}>
-                  <p style={s.consultaAluno}>{c.aluno}</p>
-                  <p style={s.consultaTipo}>{c.tipo}</p>
+            {proximasConsultas.map((c) => {
+              const badge = badgeStyle(c.status);
+              return (
+                <div key={c.id} style={s.itemConsulta}>
+                  <div style={s.consultaHora}>{c.hora}</div>
+                  <div style={s.consultaInfo}>
+                    <p style={s.consultaAluno}>{c.aluno}</p>
+                    <p style={s.consultaTipo}>{c.tipo}</p>
+                  </div>
+                  <span
+                    style={{
+                      ...s.badge,
+                      background: badge.background,
+                      color: badge.color,
+                    }}
+                  >
+                    {badge.label}
+                  </span>
                 </div>
-                <span
-                  style={{
-                    ...s.badge,
-                    background:
-                      c.status === "confirmada" ? "#dcfce7" : "#fef3c7",
-                    color: c.status === "confirmada" ? "#16a34a" : "#d97706",
-                  }}
-                >
-                  {c.status === "confirmada" ? "Confirmada" : "Pendente"}
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
@@ -212,21 +178,15 @@ const s = {
   boasSub: { fontSize: 13, margin: "0 0 4px", opacity: 0.85 },
   boasNome: { fontSize: 26, fontWeight: 800, margin: 0 },
   relogio: { fontSize: 32, fontWeight: 300, opacity: 0.9, letterSpacing: 2 },
-  kpiGrid: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 },
-  kpiCard: {
-    background: "#fff",
-    borderRadius: 12,
-    padding: "20px 16px",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: 6,
-    boxShadow: "0 1px 6px rgba(0,0,0,0.06)",
-    border: "1px solid #eee",
+  erro: {
+    fontSize: 13,
+    color: "#b91c1c",
+    background: "#fef2f2",
+    border: "1px solid #fecaca",
+    borderRadius: 8,
+    padding: "10px 14px",
+    margin: "0 0 12px",
   },
-  kpiIcon: { fontSize: 22 },
-  kpiValor: { fontSize: 26, fontWeight: 800, margin: 0 },
-  kpiLabel: { fontSize: 12, color: "#888", margin: 0, textAlign: "center" },
   secao: {
     background: "#fff",
     borderRadius: "12px",
