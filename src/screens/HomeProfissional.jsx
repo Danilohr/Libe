@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import DashboardProfissional from "../components/DashboardProfissional";
+import GraficoAtendimentosSemanas from "../components/GraficoAtendimentosSemanas";
 import {
   KPIS_VAZIOS,
+  fetchAtendimentosPorSemana,
   fetchKpisProfissional,
   fetchProximasConsultasHoje,
 } from "../services/dashboardProfissional";
@@ -20,6 +22,8 @@ export default function HomeProfissional({ user }) {
   const [kpiErro, setKpiErro] = useState("");
   const [proximasConsultas, setProximasConsultas] = useState([]);
   const [listaErro, setListaErro] = useState("");
+  const [semanas, setSemanas] = useState([]);
+  const [graficoErro, setGraficoErro] = useState("");
   const [carregando, setCarregando] = useState(true);
 
   useEffect(() => {
@@ -57,6 +61,12 @@ export default function HomeProfissional({ user }) {
               if (ativo) {
                 setListaErro("Não foi possível carregar as consultas de hoje.");
               }
+            }),
+          fetchAtendimentosPorSemana(profId)
+            .then((dados) => ativo && setSemanas(dados))
+            .catch((err) => {
+              console.error(err);
+              if (ativo) setGraficoErro("Não foi possível carregar o gráfico.");
             }),
         ]);
       } finally {
@@ -126,7 +136,17 @@ export default function HomeProfissional({ user }) {
         <div style={s.relogio}>{hora}</div>
       </div>
 
-      <DashboardProfissional kpis={kpis} erro={kpiErro} />
+      <DashboardProfissional
+        kpis={kpis}
+        erro={kpiErro}
+        expandidoConteudo={
+          <GraficoAtendimentosSemanas
+            dados={semanas}
+            carregando={carregando}
+            erro={graficoErro}
+          />
+        }
+      />
 
       <div style={s.secao}>
         <h3 style={s.secaoTitulo}>Próximas consultas de hoje</h3>

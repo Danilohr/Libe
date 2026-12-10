@@ -156,4 +156,58 @@ export async function fetchProximasConsultasHoje(userId) {
     }));
 }
 
+const SEMANAS_GRAFICO = 4;
+const DIA_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Realizados x cancelados por semana (últimas 4 semanas, a última termina hoje).
+ * Responsabilidade: apenas dados do gráfico — recebe userId já autenticado.
+ */
+export async function fetchAtendimentosPorSemana(userId) {
+  if (!userId) return [];
+
+  const amanha0 = new Date(inicioDoDia());
+  amanha0.setDate(amanha0.getDate() + 1);
+
+  const semanas = Array.from({ length: SEMANAS_GRAFICO }, (_, i) => {
+    const inicio = new Date(
+      amanha0.getTime() - (SEMANAS_GRAFICO - i) * 7 * DIA_MS,
+    );
+    return {
+      inicio,
+      fim: new Date(inicio.getTime() + 7 * DIA_MS),
+      semana: inicio.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+      }),
+      realizados: 0,
+      cancelados: 0,
+    };
+  });
+
+  const { data, error } = await supabase
+    .from("agendamentos")
+    .select("status, agendado_para, created_at")
+    .eq("profissional_id", userId)
+    .in("status", ["realizado", "cancelado"]);
+
+  if (error) throw error;
+
+  for (const a of data ?? []) {
+    const ref = dataRef(a);
+    if (!ref) continue;
+    const dt = new Date(ref);
+    const semana = semanas.find((s) => dt >= s.inicio && dt < s.fim);
+    if (!semana) continue;
+    if (a.status === "realizado") semana.realizados += 1;
+    else semana.cancelados += 1;
+  }
+
+  return semanas.map(({ semana, realizados, cancelados }) => ({
+    semana,
+    realizados,
+    cancelados,
+  }));
+}
+
 export { KPIS_VAZIOS };
