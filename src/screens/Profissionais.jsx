@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import logoLibe from "../assets/LIBELOGO.png";
 import { supabase } from "../services/supabase";
 import { rotulo } from "../utils/especialidades";
 import { loadStripe } from "@stripe/stripe-js";
@@ -165,9 +166,13 @@ export default function AgendarConsulta({ user }) {
     <div style={s.wrapper}>
       {!profissionalSelecionado ? (
         <div>
-          <div style={{ marginBottom: "20px" }}>
-            <h2 style={s.title}>Agendar Consulta</h2>
-            <p style={s.sub}>Escolha um especialista para verificar os horários disponíveis e agendar.</p>
+          {/* Cabeçalho com a LIBELOGO (fundo azul, pois a logo é branca) */}
+          <div style={s.banner}>
+            <img src={logoLibe} alt="Libe" style={s.bannerLogo} />
+            <div>
+              <h2 style={s.bannerTitle}>Agendar Consulta</h2>
+              <p style={s.bannerSub}>Escolha um especialista para verificar os horários disponíveis e agendar.</p>
+            </div>
           </div>
 
           <div style={s.filterBar}>
@@ -303,8 +308,10 @@ export default function AgendarConsulta({ user }) {
 
 const s = {
   wrapper: { maxWidth: "900px", margin: "0 auto" },
-  title: { fontSize: "20px", fontWeight: "700", color: "#0f172a", margin: "0 0 2px 0" },
-  sub: { fontSize: "13px", color: "#64748b", margin: 0 },
+  banner: { display: "flex", alignItems: "center", gap: "18px", backgroundColor: "#1e3a8a", padding: "16px 22px", borderRadius: "10px", marginBottom: "20px" },
+  bannerLogo: { height: "44px", width: "auto", objectFit: "contain", flexShrink: 0 },
+  bannerTitle: { fontSize: "20px", fontWeight: "700", color: "#ffffff", margin: "0 0 2px 0" },
+  bannerSub: { fontSize: "13px", color: "#bfdbfe", margin: 0 },
   filterBar: { display: "flex", gap: "10px", marginBottom: "20px", flexWrap: "wrap" },
   input: { flex: 1, minWidth: "200px", padding: "8px 12px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "13px", outline: "none", backgroundColor: "#fff" },
   inputFull: { width: "100%", padding: "8px 12px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "13px", outline: "none", backgroundColor: "#fff", boxSizing: "border-box", marginTop: "4px" },

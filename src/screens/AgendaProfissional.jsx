@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState, useRef } from "react";
-import logo from "../assets/logolibe.png";
+import { useEffect, useMemo, useRef, useState } from "react";
+import logoLibe from "../assets/LIBELOGO.png";
 import { supabase } from "../services/supabase";
 import Feed from "./Feed";
 import HomeProfissional from "./HomeProfissional";
@@ -529,8 +529,7 @@ export default function AgendaProfissional({ aoSair }) {
           <div style={s.brandRow}>
             {menuExpandido && (
               <div style={s.brandArea}>
-                <img src={logo} alt="Libe Logo" style={s.logoImg} />
-                <span style={s.brandText}>Libe</span>
+                <img src={logoLibe} alt="Libe" style={s.logoImg} />
               </div>
             )}
             <button 
@@ -1050,9 +1049,8 @@ const s = {
   sidebar: { backgroundColor: "#1e3a8a", color: "#fff", display: "flex", flexDirection: "column", padding: "20px 12px", boxSizing: "border-box", flexShrink: 0, transition: "width 0.25s ease", height: "100vh", position: "sticky", top: 0, zIndex: 10 },
   sidebarTop: { display: "flex", flexDirection: "column", gap: "20px", flex: 1 },
   brandRow: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 4px", minHeight: "40px" },
-  brandArea: { display: "flex", alignItems: "center", gap: "10px" },
-  logoImg: { width: "36px", height: "36px", borderRadius: "50%", objectFit: "cover", border: "2px solid rgba(255,255,255,0.2)" },
-  brandText: { fontSize: "17px", fontWeight: "700", color: "#fff", letterSpacing: "0.3px" },
+  brandArea: { display: "flex", alignItems: "center" },
+  logoImg: { height: "40px", width: "auto", objectFit: "contain" },
   toggleBtn: { background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: "32px", height: "32px", borderRadius: "6px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
   
   navMenu: { display: "flex", flexDirection: "column", gap: "4px" },
