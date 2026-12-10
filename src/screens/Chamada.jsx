@@ -4,7 +4,7 @@ import { ordenarPorNome, rotulo } from "../utils/especialidades";
 
 const ASSUNTOS = ["Saúde", "Educação", "Outro"];
 
-export default function Chamada({ user }) {
+export default function Chamada({ user, aoAgendarConsulta }) {
   const [profissionais, setProfissionais] = useState([]);
   const [carregandoLista, setCarregandoLista] = useState(true);
   const [erroLista, setErroLista] = useState(null);
@@ -151,6 +151,11 @@ export default function Chamada({ user }) {
             <div style={s.avisoVazio}>
               <p style={{ margin: 0, fontWeight: "600", color: "#b45309" }}>Nenhum intérprete disponível no momento.</p>
               <p style={{ margin: "6px 0 0", fontSize: "13px", color: "#78350f" }}>Tente agendar uma consulta formal ou volte mais tarde.</p>
+              {aoAgendarConsulta && (
+                <button onClick={aoAgendarConsulta} style={{ ...s.btnPrimary, marginTop: "12px" }}>
+                  Agendar consulta 📅
+                </button>
+              )}
             </div>
           ) : (
             <>
