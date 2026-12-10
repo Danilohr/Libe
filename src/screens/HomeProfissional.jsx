@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import DashboardProfissional from "../components/DashboardProfissional";
 import {
   KPIS_VAZIOS,
   fetchKpisProfissional,
@@ -190,17 +191,7 @@ export default function HomeProfissional({
         <div style={s.relogio}>{hora}</div>
       </div>
 
-      {kpiErro && <p style={s.erro}>{kpiErro}</p>}
-
-      <div style={s.kpiGrid}>
-        {kpis.map((k) => (
-          <div key={k.label} style={s.kpiCard}>
-            <span style={s.kpiIcon}>{k.icon}</span>
-            <p style={{ ...s.kpiValor, color: k.cor }}>{k.valor}</p>
-            <p style={s.kpiLabel}>{k.label}</p>
-          </div>
-        ))}
-      </div>
+      <DashboardProfissional kpis={kpis} erro={kpiErro} />
 
       <div style={s.secao}>
         <h3 style={s.secaoTitulo}>Próximas consultas de hoje</h3>
@@ -271,30 +262,6 @@ const s = {
     borderRadius: 8,
     padding: "10px 14px",
     margin: 0,
-  },
-  kpiGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(4, 1fr)",
-    gap: 14,
-  },
-  kpiCard: {
-    background: "#fff",
-    borderRadius: 12,
-    padding: "20px 16px",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: 6,
-    boxShadow: "0 1px 6px rgba(0,0,0,0.06)",
-    border: "1px solid #eee",
-  },
-  kpiIcon: { fontSize: 22 },
-  kpiValor: { fontSize: 26, fontWeight: 800, margin: 0 },
-  kpiLabel: {
-    fontSize: 12,
-    color: "#888",
-    margin: 0,
-    textAlign: "center",
   },
   secao: {
     background: "#fff",
