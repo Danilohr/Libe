@@ -72,6 +72,8 @@ export default function HomeProfissional({ user }) {
 
   const valorAvaliacao =
     stats.avaliacaoMedia == null ? "—" : `${stats.avaliacaoMedia} ⭐`;
+  const valorTaxa =
+    stats.taxaRealizacaoMes == null ? "—" : `${stats.taxaRealizacaoMes}%`;
 
   const kpis = [
     {
@@ -81,22 +83,26 @@ export default function HomeProfissional({ user }) {
       icon: "📅",
     },
     {
-      label: "Consultas no mês",
-      valor: carregando ? "…" : stats.consultasMes,
-      cor: "#8b5cf6",
-      icon: "📊",
+      label: "Pendentes de confirmação",
+      valor: carregando ? "…" : stats.pendentes,
+      cor: "#d97706",
+      icon: "⏳",
+    },
+    {
+      label: "Taxa de realização no mês",
+      valor: carregando ? "…" : valorTaxa,
+      cor: "#22c55e",
+      icon: "✅",
+      detalhe: carregando ? "" : "realizadas / (realizadas + canceladas)",
     },
     {
       label: "Avaliação média",
       valor: carregando ? "…" : valorAvaliacao,
       cor: "#f59e0b",
       icon: "⭐",
-    },
-    {
-      label: "Clientes ativos",
-      valor: carregando ? "…" : stats.clientesAtivos,
-      cor: "#22c55e",
-      icon: "👥",
+      detalhe: carregando
+        ? ""
+        : `${stats.totalAvaliacoes} ${stats.totalAvaliacoes === 1 ? "avaliação" : "avaliações"}`,
     },
   ];
 
