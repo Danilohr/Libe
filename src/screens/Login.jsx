@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logoMao from "../assets/LIBELOGO.png";
 import logo from "../assets/logolibe.png";
 import { supabase } from "../services/supabase";
 
@@ -237,12 +238,7 @@ export default function Login({
       <div style={s.leftPanel}>
         <div style={s.leftContent}>
           <div style={s.logoContainer}>
-            <img 
-              src={logo} 
-              alt="Libe Logo" 
-              style={s.institucionalLogo} 
-            />
-            <span style={s.institucionalBrand}>Libe</span>
+            <img src={logoMao} alt="Libe" style={s.institucionalLogo} />
           </div>
 
           <h1 style={s.institucionalTitle}>
@@ -330,9 +326,9 @@ const s = {
   // Painel Esquerdo (Institucional)
   leftPanel: { flex: 1, backgroundColor: "#1e3a8a", color: "#ffffff", padding: "50px 60px", display: "flex", flexDirection: "column", justifyContent: "space-between", boxSizing: "border-box", height: "100vh", overflow: "hidden" },
   leftContent: { maxWidth: "520px", margin: "auto 0" },
-  logoContainer: { display: "flex", alignItems: "center", gap: "12px", marginBottom: "28px" },
-  institucionalLogo: { width: "48px", height: "48px", borderRadius: "50%", objectFit: "cover", backgroundColor: "#ffffff" },
-  institucionalBrand: { fontSize: "24px", fontWeight: "800", letterSpacing: "0.5px", color: "#ffffff" },
+  logoContainer: { display: "flex", alignItems: "flex-end", gap: "2px", marginBottom: "28px" },
+  institucionalLogo: { height: "40px", width: "auto", objectFit: "contain" },
+  institucionalBrand: { fontSize: "26px", fontWeight: "700", color: "#fff", letterSpacing: "0.5px", lineHeight: 1, marginBottom: "2px" },
   institucionalTitle: { fontSize: "30px", fontWeight: "800", lineHeight: "1.25", margin: "0 0 14px 0", letterSpacing: "-0.5px" },
   institucionalText: { fontSize: "14px", color: "#cbd5e1", lineHeight: "1.6", margin: "0 0 28px 0" },
   featureList: { display: "flex", flexDirection: "column", gap: "10px" },

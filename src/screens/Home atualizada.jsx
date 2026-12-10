@@ -1,11 +1,11 @@
-import { useEffect, useState, useRef } from "react";
-import logo from "../assets/logolibe.png";
+import { useEffect, useRef, useState } from "react";
+import logoLibe from "../assets/LIBELOGO.png";
 import { supabase } from "../services/supabase";
-import Feed from "./Feed";
-import Profissionais from "./Profissionais";
-import Perfil from "./Perfil";
 import Chamada from "./Chamada";
+import Feed from "./Feed";
 import MinhasConsultas from "./MinhasConsultas";
+import Perfil from "./Perfil";
+import Profissionais from "./Profissionais";
 
 const PLACEHOLDER = [
   { id: "v1", titulo: "Módulo 1 — Introdução ao Curso", youtube_url: null, descricao: "" },
@@ -65,7 +65,6 @@ export default function Home({ aoSair, userType = "Aluno" }) {
     localStorage.setItem("libe_aluno_visao", visaoAtiva);
   }, [visaoAtiva]);
 
-  // Fecha o menu flutuante ao clicar fora dele
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -131,8 +130,7 @@ export default function Home({ aoSair, userType = "Aluno" }) {
           <div style={s.brandRow}>
             {menuExpandido && (
               <div style={s.brandArea}>
-                <img src={logo} alt="Libe Logo" style={s.logoImg} />
-                <span style={s.brandText}>Libe</span>
+                <img src={logoLibe} alt="Libe" style={s.logoImg} />
               </div>
             )}
             <button 
@@ -329,7 +327,7 @@ function AulaCard({ aula }) {
             
             <button 
               onClick={() => setExpandido(!expandido)}
-              style={s.toggleBtn}
+              style={s.verMaisBtn}
             >
               {expandido ? "Ver menos ▲" : "Ver mais ▼"}
             </button>
@@ -351,9 +349,8 @@ const s = {
   sidebar: { backgroundColor: "#1e3a8a", color: "#fff", display: "flex", flexDirection: "column", padding: "20px 12px", boxSizing: "border-box", flexShrink: 0, transition: "width 0.25s ease", height: "100vh", position: "sticky", top: 0, zIndex: 10 },
   sidebarTop: { display: "flex", flexDirection: "column", gap: "20px", flex: 1 },
   brandRow: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 4px", minHeight: "40px" },
-  brandArea: { display: "flex", alignItems: "center", gap: "10px" },
-  logoImg: { width: "38px", height: "38px", borderRadius: "50%", objectFit: "cover", border: "2px solid rgba(255,255,255,0.2)" },
-  brandText: { fontSize: "18px", fontWeight: "700", color: "#fff", letterSpacing: "0.5px" },
+  brandArea: { display: "flex", alignItems: "center" },
+  logoImg: { height: "40px", width: "auto", objectFit: "contain" },
   toggleBtn: { background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: "36px", height: "36px", borderRadius: "8px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", transition: "background 0.15s" },
   
   navMenu: { display: "flex", flexDirection: "column", gap: "6px" },
@@ -376,7 +373,6 @@ const s = {
   topAvatarImg: { width: "100%", height: "100%", objectFit: "cover" },
   topAvatarFallback: { width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" },
 
-  // Estilo do Menu Flutuante (Dropdown) igualzinho ao modelo enviado
   dropdownMenu: { position: "absolute", right: 0, top: "calc(100% + 12px)", width: "260px", background: "#ffffff", borderRadius: "8px", boxShadow: "0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)", border: "1px solid #e2e8f0", padding: "12px 0", zIndex: 1000, animation: "fadeIn 0.15s ease" },
   dropdownHeader: { padding: "4px 16px 10px 16px" },
   dropdownName: { fontSize: "12px", fontWeight: "700", color: "#334155", margin: "0 0 2px 0", letterSpacing: "0.3px", wordBreak: "break-all" },
@@ -394,5 +390,5 @@ const s = {
   info: { padding: "16px 16px 18px", display: "flex", flexDirection: "column", flex: 1 },
   title: { color: "#fff", fontSize: "14px", fontWeight: "600", lineHeight: "1.5", margin: 0 },
   desc: { color: "#aaa", fontSize: "13px", marginTop: "6px", marginBottom: "8px", lineHeight: "1.5" },
-  toggleBtn: { background: "none", border: "none", color: "#38bdf8", fontSize: "12px", fontWeight: "600", cursor: "pointer", padding: 0, alignSelf: "flex-start", marginTop: "auto" }
+  verMaisBtn: { background: "none", border: "none", color: "#38bdf8", fontSize: "12px", fontWeight: "600", cursor: "pointer", padding: 0, alignSelf: "flex-start", marginTop: "auto" }
 };

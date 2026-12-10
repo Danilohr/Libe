@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "../assets/logolibe.png";
+import logoLibe from "../assets/LIBELOGO.png";
 import { supabase } from "../services/supabase";
 
 export default function NovaSenha({ aoConcluir }) {
@@ -93,19 +93,24 @@ export default function NovaSenha({ aoConcluir }) {
         margin: "0 auto",
       }}
     >
-      <img
-        src={logo}
-        alt="Logo Libe"
+      {/* Logo sobre um fundo azul, para a logo branca aparecer no fundo claro */}
+      <div
         style={{
-          width: "100px",
-          height: "100px",
-          borderRadius: "50%",
-          objectFit: "cover",
-          border: "2px solid #e0e0e0",
+          backgroundColor: "#1e3a8a",
+          padding: "16px 24px",
+          borderRadius: "12px",
           marginBottom: "10px",
-          boxShadow: "0px 2px 8px rgba(0,0,0,0.08)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
         }}
-      />
+      >
+        <img
+          src={logoLibe}
+          alt="Libe"
+          style={{ height: "48px", width: "auto", objectFit: "contain" }}
+        />
+      </div>
 
       <p
         style={{
