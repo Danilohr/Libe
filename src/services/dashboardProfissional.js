@@ -3,12 +3,15 @@ import { supabase } from "./supabase";
 const KPIS_VAZIOS = {
   consultasHoje: 0,
   consultasMes: 0,
-  pendentes: 0,
+  proximasSemana: 0,
   taxaRealizacaoMes: null,
   avaliacaoMedia: null,
   totalAvaliacoes: 0,
   clientesAtivos: 0,
 };
+
+const DIA_MS = 24 * 60 * 60 * 1000;
+const DURACAO_CONSULTA_MS = 60 * 60 * 1000;
 
 function inicioDoDia(d = new Date()) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -18,8 +21,27 @@ function inicioDoMes(d = new Date()) {
   return new Date(d.getFullYear(), d.getMonth(), 1);
 }
 
-function dataRef(agendamento) {
-  return agendamento.agendado_para || agendamento.created_at;
+// agendado_para guarda o horário do slot como se fosse UTC (14:00 local -> "14:00+00");
+// as demais telas leem data e hora direto do texto, sem converter fuso.
+function dataDoAgendamento(a) {
+  if (a.agendado_para) {
+    const [dataPart, horaPart = "00:00"] = a.agendado_para.split("T");
+    const [ano, mes, dia] = dataPart.split("-").map(Number);
+    const [hora, minuto] = horaPart.slice(0, 5).split(":").map(Number);
+    return new Date(ano, mes - 1, dia, hora, minuto);
+  }
+  return a.created_at ? new Date(a.created_at) : null;
+}
+
+// Mesma regra de MinhasConsultas/AgendaProfissional: "agendado" vira realizado
+// quando já passou o horário de término (início + 1h).
+function statusReal(a, agora = new Date()) {
+  if (a.status === "cancelado" || a.status === "realizado") return a.status;
+  const dt = a.agendado_para ? dataDoAgendamento(a) : null;
+  if (dt && agora.getTime() > dt.getTime() + DURACAO_CONSULTA_MS) {
+    return "realizado";
+  }
+  return "agendado";
 }
 
 /**
@@ -36,7 +58,8 @@ export async function fetchKpisProfissional(userId) {
   const mes0 = inicioDoMes(agora);
   const proxMes0 = new Date(mes0);
   proxMes0.setMonth(proxMes0.getMonth() + 1);
-  const limite30 = new Date(agora.getTime() - 30 * 24 * 60 * 60 * 1000);
+  const limite30 = new Date(agora.getTime() - 30 * DIA_MS);
+  const fimSemana = new Date(hoje0.getTime() + 7 * DIA_MS);
 
   const { data: agendamentos, error } = await supabase
     .from("agendamentos")
@@ -47,27 +70,28 @@ export async function fetchKpisProfissional(userId) {
 
   let consultasHoje = 0;
   let consultasMes = 0;
-  let pendentes = 0;
+  let proximasSemana = 0;
   let realizadasMes = 0;
   let canceladasMes = 0;
   const alunosRecentes = new Set();
 
   for (const a of agendamentos ?? []) {
-    if (a.status === "pendente_confirmacao") pendentes += 1;
-
-    const ref = dataRef(a);
-    if (!ref) continue;
-    const dt = new Date(ref);
+    const dt = dataDoAgendamento(a);
+    if (!dt) continue;
+    const status = statusReal(a, agora);
     const noMes = dt >= mes0 && dt < proxMes0;
 
-    if (a.status === "cancelado") {
+    if (status === "cancelado") {
       if (noMes) canceladasMes += 1;
       continue;
     }
 
     if (dt >= hoje0 && dt < amanha0) consultasHoje += 1;
     if (noMes) consultasMes += 1;
-    if (noMes && a.status === "realizado") realizadasMes += 1;
+    if (noMes && status === "realizado") realizadasMes += 1;
+    if (status === "agendado" && dt >= agora && dt < fimSemana) {
+      proximasSemana += 1;
+    }
     if (dt >= limite30 && a.aluno_id) alunosRecentes.add(a.aluno_id);
   }
 
@@ -92,7 +116,7 @@ export async function fetchKpisProfissional(userId) {
   return {
     consultasHoje,
     consultasMes,
-    pendentes,
+    proximasSemana,
     taxaRealizacaoMes,
     avaliacaoMedia,
     totalAvaliacoes: avaliacoes?.length ?? 0,
@@ -100,22 +124,11 @@ export async function fetchKpisProfissional(userId) {
   };
 }
 
-function formatarHora(iso) {
-  if (!iso) return "—";
-  try {
-    return new Date(iso).toLocaleTimeString("pt-BR", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return "—";
-  }
-}
-
-function statusLista(status) {
-  if (status === "confirmado") return "confirmada";
-  if (status === "realizado") return "realizada";
-  return "pendente";
+function formatarHora(dt) {
+  if (!dt) return "—";
+  const hora = String(dt.getHours()).padStart(2, "0");
+  const minuto = String(dt.getMinutes()).padStart(2, "0");
+  return `${hora}:${minuto}`;
 }
 
 /**
@@ -140,24 +153,21 @@ export async function fetchProximasConsultasHoje(userId) {
 
   if (error) throw error;
 
+  const agora = new Date();
   return (data ?? [])
-    .filter((a) => {
-      const ref = dataRef(a);
-      if (!ref) return false;
-      const dt = new Date(ref);
-      return dt >= hoje0 && dt < amanha0;
-    })
-    .map((a) => ({
+    .map((a) => ({ a, dt: dataDoAgendamento(a) }))
+    .filter(({ dt }) => dt && dt >= hoje0 && dt < amanha0)
+    .sort((x, y) => x.dt - y.dt)
+    .map(({ a, dt }) => ({
       id: a.id,
       aluno: a.aluno?.nome_completo ?? "Aluno",
-      hora: formatarHora(dataRef(a)),
+      hora: formatarHora(dt),
       tipo: a.assunto || a.aluno?.especialidade || "Atendimento",
-      status: statusLista(a.status),
+      status: statusReal(a, agora) === "realizado" ? "realizada" : "agendada",
     }));
 }
 
 const SEMANAS_GRAFICO = 4;
-const DIA_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Realizados x cancelados por semana (últimas 4 semanas, a última termina hoje).
@@ -188,18 +198,19 @@ export async function fetchAtendimentosPorSemana(userId) {
   const { data, error } = await supabase
     .from("agendamentos")
     .select("status, agendado_para, created_at")
-    .eq("profissional_id", userId)
-    .in("status", ["realizado", "cancelado"]);
+    .eq("profissional_id", userId);
 
   if (error) throw error;
 
+  const agora = new Date();
   for (const a of data ?? []) {
-    const ref = dataRef(a);
-    if (!ref) continue;
-    const dt = new Date(ref);
+    const status = statusReal(a, agora);
+    if (status === "agendado") continue;
+    const dt = dataDoAgendamento(a);
+    if (!dt) continue;
     const semana = semanas.find((s) => dt >= s.inicio && dt < s.fim);
     if (!semana) continue;
-    if (a.status === "realizado") semana.realizados += 1;
+    if (status === "realizado") semana.realizados += 1;
     else semana.cancelados += 1;
   }
 
