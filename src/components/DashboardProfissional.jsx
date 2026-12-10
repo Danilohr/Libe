@@ -35,6 +35,7 @@ export default function DashboardProfissional({
             <span style={s.kpiIcon}>{k.icon}</span>
             <p style={{ ...s.kpiValor, color: k.cor }}>{k.valor}</p>
             <p style={s.kpiLabel}>{k.label}</p>
+            {k.detalhe ? <p style={s.kpiDetalhe}>{k.detalhe}</p> : null}
           </div>
         ))}
       </div>
@@ -115,6 +116,12 @@ const s = {
   kpiLabel: {
     fontSize: 12,
     color: "#888",
+    margin: 0,
+    textAlign: "center",
+  },
+  kpiDetalhe: {
+    fontSize: 11,
+    color: "#94a3b8",
     margin: 0,
     textAlign: "center",
   },
