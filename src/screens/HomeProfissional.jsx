@@ -105,10 +105,10 @@ export default function HomeProfissional({ user }) {
       icon: "📅",
     },
     {
-      label: "Pendentes de confirmação",
-      valor: carregando ? "…" : stats.pendentes,
-      cor: "#d97706",
-      icon: "⏳",
+      label: "Próximas consultas (7 dias)",
+      valor: carregando ? "…" : stats.proximasSemana,
+      cor: "#8b5cf6",
+      icon: "🗓️",
     },
     {
       label: "Taxa de realização no mês",
@@ -129,13 +129,10 @@ export default function HomeProfissional({ user }) {
   ];
 
   function badgeStyle(status) {
-    if (status === "confirmada") {
-      return { background: "#dcfce7", color: "#16a34a", label: "Confirmada" };
-    }
     if (status === "realizada") {
-      return { background: "#e0e7ff", color: "#4338ca", label: "Realizada" };
+      return { background: "#dcfce7", color: "#16a34a", label: "Realizada" };
     }
-    return { background: "#fef3c7", color: "#d97706", label: "Pendente" };
+    return { background: "#dbeafe", color: "#2563eb", label: "Agendada" };
   }
 
   return (
