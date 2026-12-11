@@ -2,6 +2,18 @@
 
 O projeto LIBE – Libras e Bem-Estar consiste no desenvolvimento de um site voltado para a inclusão, acessibilidade e interação da comunidade surda. O sistema busca integrar em uma única plataforma o acesso a conteúdos multimídia traduzidos, redes de apoio e serviços essenciais de saúde e bem-estar, promovendo a autonomia e a equidade digital.
 
+**Aplicação em produção:** https://psg-ads-2026-2-p5-tiai-psg-ads-2026.vercel.app/  
+**Repositório:** https://github.com/ICEI-PUC-Minas-PSG-ADS-TI/psg-ads-2026-2-p5-tiai-psg-ads-2026-2-p5-tiai-Libe.git  
+**Vídeo de demonstração:** https://youtu.be/Qcu-yNWWkoU
+
+## Integrantes
+
+- Maria — 
+- Gabriela — 
+- Gabriel — 
+- Danilo — 
+- João — 
+
 ---
 
 ## 1.1 Problema  
@@ -35,7 +47,7 @@ Garantir que conteúdos informativos e serviços de saúde sejam acessíveis em 
 
 ## 1.4 Público-Alvo  
 
-Perfil: Comunidade surda (indivíduos que utilizam a Libras como principal meio de comunicação), familiares de surdos, estudantes/ouvintes interessados em aprender Libras, além de profissionais de saúde, intérpretes e colaboradores que buscam promover acessibilidade. A faixa etária é ampla (jovens e adultos), com diferentes níveis de familiaridade com tecnologia, exigindo uma interface intuitiva, amigável e adaptada para dispositivos móveis desenvolvidos em React Native.
+Perfil: Comunidade surda (indivíduos que utilizam a Libras como principal meio de comunicação), familiares de surdos, estudantes/ouvintes interessados em aprender Libras, além de profissionais de saúde, intérpretes e colaboradores que buscam promover acessibilidade. A faixa etária é ampla (jovens e adultos), com diferentes níveis de familiaridade com tecnologia, exigindo uma interface intuitiva e utilizável no navegador, inclusive em smartphones.
 
 Contexto: O site será utilizado no dia a dia dos usuários para aprendizagem e em momentos específicos de autocuidado e consultas médicas remotas, onde e quando houver necessidade de suporte especializado em acessibilidade.
 
