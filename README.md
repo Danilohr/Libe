@@ -6,7 +6,7 @@
 
 `SEMESTRE: 2026/2`
 
-O projeto **LIBE – Libras e Bem-Estar** propõe a criação de um aplicativo móvel voltado para a inclusão, acessibilidade e interação da comunidade surda. O sistema busca oferecer uma plataforma onde usuários possam acessar conteúdos em vídeo com legendas e tradução em Libras. 
+O projeto **LIBE – Libras e Bem-Estar** propõe a criação de um aplicativo móvel voltado para a inclusão, acessibilidade e interação da comunidade surda. O sistema busca oferecer uma plataforma onde usuários possam acessar conteúdos em vídeo com legendas e tradução em Libras.
 
 O principal problema identificado é que a maioria dos conteúdos digitais utiliza apenas legendas em português, o que não atende plenamente todas as pessoas surdas, principalmente aquelas que utilizam a **Libras como primeira língua** e podem ter dificuldades com o português escrito. A LIBE pretende contribuir para a redução dessa barreira, oferecendo conteúdos mais acessíveis e promovendo a inclusão digital e social.
 
@@ -14,44 +14,45 @@ O projeto busca, também, atendimentos online de pscicólogos e fonoaudiólogos 
 
 ## ODS Alinhados
 
-* **ODS 3 – Saúde e Bem-Estar:** promover o acesso a serviços e informações relacionadas à saúde, incluindo o acompanhamento de intérpretes em atendimentos remotos.
-* **ODS 4 – Educação de Qualidade:** oferecer conteúdos, cursos e oportunidades de aprendizagem acessíveis à comunidade surda.
-* **ODS 10 – Redução das Desigualdades:** promover inclusão, acessibilidade e maior participação social das pessoas surdas.
+- **ODS 3 – Saúde e Bem-Estar:** promover o acesso a serviços e informações relacionadas à saúde, incluindo o acompanhamento de intérpretes em atendimentos remotos.
+- **ODS 4 – Educação de Qualidade:** oferecer conteúdos, cursos e oportunidades de aprendizagem acessíveis à comunidade surda.
+- **ODS 10 – Redução das Desigualdades:** promover inclusão, acessibilidade e maior participação social das pessoas surdas.
 
 ## Integrantes
 
-* Maria
-* Gabriela
-* Gabriel
-* Danilo
-* João
+- Maria - 
+- Gabriela - 
+- Gabriel - 
+- Danilo - 
+- João - 
 
 ## Orientador
 
-* Juliana Padilha
+- Juliana Padilha
 
 ## Funcionalidades Principais
 
 O aplicativo LIBE poderá possuir as seguintes funcionalidades:
 
-* Cadastro e login de usuários;
-* Feed com vídeos sobre diversos assuntos;
-* Vídeos com legendas e tradução em Libras;
-* Curtidas, reações e comentários;
-* Perfil dos usuários;
-* Compartilhamento de conteúdos;
-* Contato com intérpretes de Libras;
-* Agendamento de atendimentos online;
-* Acompanhamento remoto de intérpretes em consultas e atendimentos;
+- Cadastro e login de usuários;
+- Feed com vídeos sobre diversos assuntos;
+- Vídeos com legendas e tradução em Libras;
+- Curtidas, reações e comentários;
+- Perfil dos usuários;
+- Compartilhamento de conteúdos;
+- Contato com intérpretes de Libras;
+- Agendamento de atendimentos online;
+- Acompanhamento remoto de intérpretes em consultas e atendimentos;
 
 ## Público-Alvo
 
 O aplicativo é destinado principalmente à comunidade surda, pessoas que utilizam Libras, familiares, ouvintes interessados em aprender Libras, intérpretes e profissionais que desejam promover maior acessibilidade e inclusão.
 
 ## Tecnologias Utilizadas
-* React / React Native -> front-end
-* Supabase ou Firebase -> back-end
-* Apis de video (Daily.co:,Agora.io:)
+
+- React / React Native -> front-end
+- Supabase ou Firebase -> back-end
+- Apis de video (Daily.co:,Agora.io:)
 
 ## Instruções de utilização
 
@@ -96,9 +97,8 @@ O client em `src/services/supabase.js` lê essas variáveis via `import.meta.env
 
 ## Histórico de versões
 
-* **0.1.0**
-
-  * Criação da documentação inicial do projeto LIBE – Libras e Bem-Estar.
-  * Definição do problema social e das funcionalidades iniciais.
-  * Definição dos ODS alinhados ao projeto.
-  * Início do planejamento e desenvolvimento da aplicação.
+- **0.1.0**
+  - Criação da documentação inicial do projeto LIBE – Libras e Bem-Estar.
+  - Definição do problema social e das funcionalidades iniciais.
+  - Definição dos ODS alinhados ao projeto.
+  - Início do planejamento e desenvolvimento da aplicação.
