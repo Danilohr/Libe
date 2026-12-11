@@ -91,3 +91,6 @@ appsettings.Local.json
 # Operating Systems
 .DS_Store
 Thumbs.db
+
+# PDF build cache
+docs/.pdf-cache/
