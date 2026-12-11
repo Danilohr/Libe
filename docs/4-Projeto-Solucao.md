@@ -1,31 +1,28 @@
 # 4. Projeto da Solução
 
-> ⚠️ **Aviso aos Squads (Software House)**
->
-> Esta seção **não deve ser preenchida integralmente antes da codificação**.
-> Trata-se de um **Documento Vivo**, que deverá ser atualizado **incrementalmente a cada Sprint**, refletindo fielmente o código real implementado.
+Esta seção descreve a arquitetura, as tecnologias, os protótipos e o modelo de dados da versão final do LIBE.
 
 ---
 
-## 4.1 Arquitetura da Solução (Sprint 1 e 2)
+## 4.1 Arquitetura da Solução
 
-### 📎 Inserir o Diagrama de Arquitetura do Projeto do Grupo
+A arquitetura segue o modelo de fatias verticais: cada funcionalidade percorre interface, serviços em nuvem e persistência.
 
-A arquitetura do sistema foi projetada seguindo o modelo de fatias verticais, garantindo o desacoplamento e a comunicação clara entre as camadas da aplicação web. O fluxo estabelecido conecta diretamente a interface do utilizador aos serviços em nuvem:
+**- Front-end (Web App):** React com Vite e JavaScript. Executa no navegador, com autenticação, painéis do aluno, do profissional e do administrador, feed da comunidade, agendamento e IntérpreteJá.
 
-**- Front-end (Web App):** Desenvolvido em React utilizando o Vite como empacotador e JavaScript. É executado no navegador, com telas de autenticação, painéis do aluno, do profissional e do administrador, feed da comunidade e agendamento.
+**- API / Back-end (Serviços Geridos):** Supabase (API REST, Auth, Storage e Realtime), sem servidor web próprio.
 
-**- API / Back-end (Serviços Geridos):** Utiliza os serviços integrados do Supabase, que fornecem endpoints de API RESTful seguros e autenticação nativa sem necessidade de gerir um servidor web tradicional dedicado.
+**- Banco de Dados:** PostgreSQL gerido pelo Supabase, com políticas de *Row Level Security* (RLS).
 
-**- Banco de Dados:** Banco de dados relacional em nuvem (PostgreSQL, gerido pelo Supabase), onde são persistidas as informações de cadastro e perfis dos usuários.
+**- Videochamada:** salas Jitsi Meet geradas por consulta ou solicitação imediata.
+
+**- Hospedagem:** [Vercel](https://psg-ads-2026-2-p5-tiai-psg-ads-2026.vercel.app/).
 
 <img width="2720" height="1720" alt="arquitetura" src="https://github.com/user-attachments/assets/d8352221-d6ae-4ea5-bf80-b25ca1554666" />
 
 ---
 
-## 4.2 Tecnologias Utilizadas (Sprint 1)
-
-Descreva as tecnologias, linguagens, frameworks, bibliotecas e serviços escolhidos pelo Squad.
+## 4.2 Tecnologias Utilizadas
 
 | Dimensão               | Tecnologia Escolhida |
 | ---------------------- | -------------------- |
@@ -40,123 +37,64 @@ Descreva as tecnologias, linguagens, frameworks, bibliotecas e serviços escolhi
 
 ---
 
-## 4.3 Wireframes ou Mockups (A partir da Sprint 2)
+## 4.3 Wireframes ou Mockups (Sprint 2)
 
-Apresente os protótipos das telas (Wireframes/Mockups) apenas das funcionalidades que estão sendo implementadas na Sprint atual.
+Os protótipos abaixo foram elaborados na Sprint 2 e associam telas a requisitos e histórias de usuário. A interface real, com screenshots do sistema em funcionamento, está na [Seção 5](./5-Interface-Sistema.md).
 
-Cada Wireframe ou Mockups devem estar associados a pelo menos:
+**1. Tela de Cadastro (RF-01 / RF-07)**  
+História associada: Como usuário, quero criar uma conta informando nome, e-mail e senha para poder acessar o sistema.
 
-- Um Requisito Funcional (RF-XX)
-- Uma História de Usuário
-
-## 📌 Exemplo Ilustrativo – Tela de Cadastro (RF-01)
-
-**História associada:** Como usuário, quero criar uma conta para acessar o sistema.
-
-Representação simplificada do Wireframe:
-
-**Descrição:** A interface contempla todos os campos exigidos pelo RF-01 e permite persistência no banco após validação no backend.
-
----
-
-🔧 **Ferramentas sugeridas:**
-
-- Figma
-- MarvelApp
-- Balsamiq
-
----
-
-### 📎 Inserir AQUI Wireframes/ Mockups do Projeto de Software
-
-**1. Tela de Cadastro (RF-01 / RF-07)**
-História associada: Como usuário, quero criar uma conta informando nome, e-mail, senha e endereço para poder acessar o sistema.
-
-Descrição: A interface contempla todos os campos exigidos pelo RF-01 e valida o preenchimento obrigatório no front-end antes de efetuar a persistência segura dos dados na base de dados através do Supabase.
+Descrição: A interface contempla os campos exigidos pelo RF-01 e valida o preenchimento obrigatório no front-end antes da persistência no Supabase.
 
 <img width="772" height="549" alt="teladecadastro" src="https://github.com/user-attachments/assets/560207de-7067-4e3b-89e5-c8416e893748" />
 
-**2. Tela de Login / Autenticação (RF-02)**
-História associada: Como usuário cadastrado, quero me autenticar no sistema utilizando minhas credenciais (e-mail e senha) para acessar o painel.
+**2. Tela de Login / Autenticação (RF-02)**  
+História associada: Como usuário cadastrado, quero me autenticar no sistema utilizando e-mail e senha para acessar o painel.
 
-Descrição: Interface de acesso que valida as credenciais do utilizador diretamente contra a API de autenticação do Supabase, redirecionando-o para o painel em caso de sucesso.
+Descrição: Interface de acesso que valida as credenciais contra a API de autenticação do Supabase e redireciona para o painel correspondente ao tipo de perfil.
 
 <img width="772" height="544" alt="teladelogin" src="https://github.com/user-attachments/assets/2f71c3bf-2b98-4af9-af90-bdf008411b50" />
 
-**3. Tela de Recuperação / Redefinição de Senha**
-História associada: Como usuário, quero poder recuperar ou redefinir a minha senha caso a tenha esquecido, garantindo o acesso contínuo à minha conta.
+**3. Tela de Recuperação / Redefinição de Senha**  
+História associada: Como usuário, quero recuperar ou redefinir a senha caso a tenha esquecido, garantindo o acesso contínuo à conta.
 
-Descrição: Interface que envia instruções de recuperação para o e-mail registado e permite definir uma nova senha no sistema.
+Descrição: Interface que envia instruções de recuperação para o e-mail cadastrado e permite definir uma nova senha.
 
 <img width="765" height="547" alt="telarecuperarsenha" src="https://github.com/user-attachments/assets/c9e0dd98-f48b-4f26-8b30-b7be455aee71" />
 
-**4. Tela – Diretório de Profissionais e Intérpretes (RF-03 e RF-04)**
-História associada: Como usuário, quero visualizar os profissionais e intérpretes cadastrados para que eu possa consultar as opções disponíveis, e filtrar a lista por profissional ou intérprete para encontrar mais facilmente o atendimento desejado.
+**4. Tela – Diretório de Profissionais (RF-03 e RF-04)**  
+História associada: Como usuário, quero visualizar os profissionais aprovados e filtrar por especialidade para encontrar o atendimento desejado.
 
-Descrição: a tela exibe a lista de profissionais e intérpretes cadastrados, mostrando nome, tipo, especialidade e disponibilidade (RF-03). Um filtro no topo permite alternar entre "Todos", "Profissionais" e "Intérpretes" (RF-04).
+Descrição: A tela exibe cards com nome, especialidade e disponibilidade. O filtro por especialidade (Fonoaudiólogo(a), Professor(a) intérprete e Psicólogo(a)) corresponde ao RF-04 da versão final; o mockup da Sprint 2 ainda usava as abas "Profissionais" e "Intérpretes".
 
 <img width="650" height="580" alt="Image" src="https://github.com/user-attachments/assets/aece6097-824d-43ce-b3dd-974417745c11" />
 
-**5. Tela – Filtro "Profissionais" (RF-04)**
-História associada: Como usuário, quero filtrar a lista por profissional ou intérprete para que eu possa encontrar mais facilmente o atendimento desejado.
+**5. Tela – Filtro por especialidade (RF-04)**  
+História associada: Como usuário, quero filtrar a lista por especialidade para encontrar mais facilmente o atendimento desejado.
 
-Descrição: ao selecionar a aba "Profissionais", a tela exibe apenas os cadastros do tipo profissional. São exibidos os cards de Ana Beatriz Souza (Fonoaudióloga, disponível agora), João Pedro Martins (Psicólogo, indisponível no momento) e Rafael Nogueira (Terapeuta Ocupacional, disponível agora).
+Descrição: Protótipo da Sprint 2 com o recorte "Profissionais". Na versão final, o filtro equivalente é por especialidade.
 
 <img width="535" height="234" alt="Image" src="https://github.com/user-attachments/assets/39a6961c-8483-4357-9046-a4f9ff078307" />
 
-**6. Tela – Filtro "Intérpretes" (RF-04)**
-História associada: Como usuário, quero filtrar a lista por profissional ou intérprete para que eu possa encontrar mais facilmente o atendimento desejado.
+**6. Tela – Recorte de intérpretes (RF-04)**  
+História associada: Como usuário, quero localizar intérpretes de Libras para o atendimento desejado.
 
-Descrição: ao selecionar a aba "Intérpretes", a listagem é atualizada para mostrar apenas os intérpretes de Libras cadastrados, exibindo também sua área de atuação. São exibidos os cards de Carlos Eduardo Lima (Intérprete de Libras — Educação, disponível agora), Fernanda Alves (Intérprete de Libras — Saúde, indisponível no momento) e Mariana Costa (Intérprete de Libras — Eventos, disponível agora).
+Descrição: Protótipo da Sprint 2. Na versão final, o Professor(a) intérprete é uma especialidade da listagem unificada de profissionais.
 
 <img width="519" height="224" alt="Image" src="https://github.com/user-attachments/assets/d8f37f4a-302c-4906-b023-a97e5ae47cbd" />
 
 ---
 
-## 4.4 Modelagem de Dados (Sprint 2 e 3)
+## 4.4 Modelagem de Dados
 
-O sistema exige persistência de dados.
+O sistema persiste dados no PostgreSQL do Supabase. A documentação do banco acompanhou a entrega contínua nas Sprints 2 a 4.
 
-A documentação do banco seguirá a abordagem de **entrega contínua**, sendo expandida conforme evolução do projeto.
+### 4.4.1 Script Físico
 
----
+O script do esquema relacional está em [`src/db/schema.sql`](../src/db/schema.sql). A tabela `auth.users` é nativa do Supabase Auth; o aplicativo usa `public.profiles` (e tabelas relacionadas) como extensão do cadastro.
 
-### 4.4.1 Script Físico (Entrega na Sprint 2 - MVP)
+### 4.4.2 Representação do Modelo Físico de Dados
 
-O script para o esquema do banco de dados relacional (PostgreSQL em Supabase) está presente [neste arquivo](../src/db/schema.sql).
-A tabela de Users já vem por padrão no Supabase, foi apenas.
-
-### 4.4.2 Representação do Modelo Físico de Dados (Entrega na Sprint 3 - Core)
-
-> **Fundamentação:** Os modelos de dados físicos fornecem detalhes minuciosos que auxiliam administradores e desenvolvedores na implementação da lógica de negócios em um banco de dados real.
-> Eles incluem elementos não especificados no modelo lógico, como:
->
-> - Tipos de dados específicos da plataforma
-> - Restrições
-> - Índices
-> - Triggers (quando aplicável)
-> - Procedimentos armazenados (quando aplicável)
+O diagrama representa o banco implementado (perfis, agenda, agendamentos, feed, aulas e sessões de chamada).
 
 ![Diagrama físico](./images/4-diagrama-físico.png)
-
-### 📌 Requisitos Obrigatórios
-
-- O diagrama deve representar fielmente o banco já implementado.
-- Deve refletir exatamente o que foi criado nas Sprints 2 e 3.
-- Não incluir tabelas que não existam no código.
-- Deve contemplar o controle de acesso de usuários, quando implementado.
-- Deve respeitar as convenções e restrições da plataforma utilizada.
-
----
-
-### 📎 Representação do Modelo Físico de Dados
-
-![Diagrama físico](./images/4-diagrama-físico.png)
-
----
-
-🔧**Ferramentas Sugeridas**
-
-- MySQL Workbench (engenharia reversa automática)
-- DbDesigner
-- Lucidchart
