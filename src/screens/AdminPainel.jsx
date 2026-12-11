@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "../assets/logo-libe.jpeg";
+import logoLibe from "../assets/LIBELOGO.png";
 import { supabase } from "../services/supabase";
 
 export default function AdminPainel({ aoSair }) {
@@ -160,7 +160,7 @@ export default function AdminPainel({ aoSair }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          service_id: "service_lb03kb3", //[cite: 5]
+          service_id: "service_lb03kb3",
           template_id: "template_5ybh5vf",
           user_id: "Kpy8mDe_bN1q7xsYG",
           template_params: {
@@ -285,36 +285,23 @@ export default function AdminPainel({ aoSair }) {
               padding: "24px 20px",
               borderBottom: "1px solid rgba(255,255,255,0.1)",
               display: "flex",
-              alignItems: "center",
-              gap: "12px",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: "8px",
             }}
           >
             <img
-              src={logo}
-              alt="Logo Libe"
+              src={logoLibe}
+              alt="Libe"
               style={{
-                width: "38px",
-                height: "38px",
-                borderRadius: "50%",
-                objectFit: "cover",
-                border: "2px solid rgba(255,255,255,0.2)",
+                height: "40px",
+                width: "auto",
+                objectFit: "contain",
               }}
             />
-            <div>
-              <h2
-                style={{
-                  margin: 0,
-                  fontSize: "15px",
-                  fontWeight: "700",
-                  color: "#ffffff",
-                }}
-              >
-                Libe Painel
-              </h2>
-              <p style={{ margin: 0, fontSize: "11px", color: "#93c5fd" }}>
-                Administração
-              </p>
-            </div>
+            <p style={{ margin: 0, fontSize: "11px", color: "#93c5fd" }}>
+              Painel de Administração
+            </p>
           </div>
 
           <nav
@@ -555,8 +542,8 @@ export default function AdminPainel({ aoSair }) {
                   }}
                 >
                   <option value="todas">Todas as Especialidades</option>
-                  <option value="psicologo">Psicólogo</option>
-                  <option value="fonoaudiologo">Fonoaudiólogo</option>
+                  <option value="psicologo">Psicólogo(a)</option>
+                  <option value="fonoaudiologo">Fonoaudiólogo(a)</option>
                   <option value="professor_interprete">
                     Professor Intérprete
                   </option>
