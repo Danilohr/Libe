@@ -13,7 +13,7 @@
 
 A arquitetura do sistema foi projetada seguindo o modelo de fatias verticais, garantindo o desacoplamento e a comunicação clara entre as camadas da aplicação web. O fluxo estabelecido conecta diretamente a interface do utilizador aos serviços em nuvem:
 
-**- Front-end (Web App):** Desenvolvido em React utilizando o Vite como empacotador e TypeScript. É executado diretamente no navegador do usuário, contendo as telas de autenticação (Login, Cadastro, Recuperação de Senha) e o painel administrativo.
+**- Front-end (Web App):** Desenvolvido em React utilizando o Vite como empacotador e JavaScript. É executado no navegador, com telas de autenticação, painéis do aluno, do profissional e do administrador, feed da comunidade e agendamento.
 
 **- API / Back-end (Serviços Geridos):** Utiliza os serviços integrados do Supabase, que fornecem endpoints de API RESTful seguros e autenticação nativa sem necessidade de gerir um servidor web tradicional dedicado.
 
@@ -27,18 +27,16 @@ A arquitetura do sistema foi projetada seguindo o modelo de fatias verticais, ga
 
 Descreva as tecnologias, linguagens, frameworks, bibliotecas e serviços escolhidos pelo Squad.
 
-| Dimensão               | Tecnologia Escolhida                                 |
-| ---------------------- | ---------------------------------------------------- |
-| Banco de Dados (SGBD)  | PostgreSQL (via Supabase)                            |
-| Back-end (API)         | Supabase Auth e API REST (Serviços em nuvem geridos) |
-| Front-end / Mobile     | React, Vite, TypeScript, HTML5 e CSS3 (Web App)      |
-| Hospedagem / Deploy    | GitHub Pages / Vercel / Supabase Hosting             |
-| Gestão e Versionamento | GitHub, Git e GitHub Projects (Kanban)               |
-
-⚠️ **Observação:**
-
-- GitHub Pages não executa back-end.
-- Utilize apenas tecnologias realmente implementadas.
+| Dimensão               | Tecnologia Escolhida |
+| ---------------------- | -------------------- |
+| Banco de Dados (SGBD)  | PostgreSQL (via Supabase) |
+| Back-end (API)         | Supabase Auth, API REST, Storage e Realtime |
+| Front-end              | React, Vite, JavaScript, HTML5 e CSS3 (Web App) |
+| Videochamada           | Jitsi Meet (`meet.jit.si`) |
+| Pagamentos             | Stripe (sandbox) |
+| Acessibilidade         | Widget VLibras |
+| Hospedagem / Deploy    | [Vercel](https://psg-ads-2026-2-p5-tiai-psg-ads-2026.vercel.app/) |
+| Gestão e Versionamento | GitHub, Git e GitHub Projects (Kanban) |
 
 ---
 

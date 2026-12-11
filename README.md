@@ -2,15 +2,23 @@
 
 `CURSO: Análise e Desenvolvimento de Sistemas`
 
-`DISCIPLINA: Trabalho Interdiciplinar: Aplicações Inovadoras`
+`DISCIPLINA: Trabalho Interdisciplinar: Aplicações Inovadoras`
 
 `SEMESTRE: 2026/2`
 
-O projeto **LIBE – Libras e Bem-Estar** propõe a criação de um aplicativo móvel voltado para a inclusão, acessibilidade e interação da comunidade surda. O sistema busca oferecer uma plataforma onde usuários possam acessar conteúdos em vídeo com legendas e tradução em Libras.
+O projeto **LIBE – Libras e Bem-Estar** é uma plataforma web de inclusão, acessibilidade e interação da comunidade surda. O sistema reúne conteúdos educativos em Libras, agendamento de atendimentos com profissionais (psicólogos, fonoaudiólogos e professores intérpretes) e um feed da comunidade.
 
-O principal problema identificado é que a maioria dos conteúdos digitais utiliza apenas legendas em português, o que não atende plenamente todas as pessoas surdas, principalmente aquelas que utilizam a **Libras como primeira língua** e podem ter dificuldades com o português escrito. A LIBE pretende contribuir para a redução dessa barreira, oferecendo conteúdos mais acessíveis e promovendo a inclusão digital e social.
+O principal problema identificado é que a maioria dos conteúdos digitais utiliza apenas legendas em português, o que não atende plenamente todas as pessoas surdas, principalmente aquelas que utilizam a **Libras como primeira língua** e podem ter dificuldades com o português escrito. A LIBE contribui para a redução dessa barreira, oferecendo conteúdos mais acessíveis, atendimentos remotos e inclusão digital.
 
-O projeto busca, também, atendimentos online de pscicólogos e fonoaudiólogos para pessoas surdas e não surdas, através de consultas pagas e atendimentos sociais.
+## Deploy, repositório e vídeo
+
+| Item | Link |
+|------|------|
+| **Aplicação (Vercel)** | https://psg-ads-2026-2-p5-tiai-psg-ads-2026.vercel.app/ |
+| **Repositório GitHub** | https://github.com/ICEI-PUC-Minas-PSG-ADS-TI/psg-ads-2026-2-p5-tiai-psg-ads-2026-2-p5-tiai-Libe.git |
+| **Vídeo de demonstração** | https://youtu.be/Qcu-yNWWkoU |
+
+[![Vídeo de demonstração do LIBE](https://img.youtube.com/vi/Qcu-yNWWkoU/hqdefault.jpg)](https://youtu.be/Qcu-yNWWkoU)
 
 ## ODS Alinhados
 
@@ -32,27 +40,28 @@ O projeto busca, também, atendimentos online de pscicólogos e fonoaudiólogos 
 
 ## Funcionalidades Principais
 
-O aplicativo LIBE poderá possuir as seguintes funcionalidades:
-
-- Cadastro e login de usuários;
-- Feed com vídeos sobre diversos assuntos;
-- Vídeos com legendas e tradução em Libras;
-- Curtidas, reações e comentários;
-- Perfil dos usuários;
-- Compartilhamento de conteúdos;
-- Contato com intérpretes de Libras;
-- Agendamento de atendimentos online;
-- Acompanhamento remoto de intérpretes em consultas e atendimentos;
+- Cadastro e login de usuários (aluno, profissional e administrador);
+- Recuperação de senha;
+- Moderação de cadastros de profissionais e gestão de aulas gravadas;
+- Feed da comunidade, com publicações, curtidas e comentários em tempo real;
+- Perfil do aluno e do profissional;
+- Listagem de profissionais, agenda e agendamento de consultas (social ou particular);
+- IntérpreteJá (solicitação de atendimento imediato);
+- Chamada de vídeo por sala Jitsi;
+- Painel do profissional com indicadores e gráficos de atendimento.
 
 ## Público-Alvo
 
-O aplicativo é destinado principalmente à comunidade surda, pessoas que utilizam Libras, familiares, ouvintes interessados em aprender Libras, intérpretes e profissionais que desejam promover maior acessibilidade e inclusão.
+A plataforma é destinada principalmente à comunidade surda, pessoas que utilizam Libras, familiares, ouvintes interessados em aprender Libras, intérpretes e profissionais que desejam promover maior acessibilidade e inclusão.
 
 ## Tecnologias Utilizadas
 
-- React / React Native -> front-end
-- Supabase ou Firebase -> back-end
-- Apis de video (Daily.co:,Agora.io:)
+- **Front-end:** React + Vite (aplicação web)
+- **Back-end / banco:** Supabase (PostgreSQL, Auth, Storage e Realtime)
+- **Videochamada:** Jitsi Meet
+- **Pagamentos (sandbox):** Stripe
+- **Acessibilidade:** widget VLibras
+- **Hospedagem:** Vercel
 
 ## Instruções de utilização
 
@@ -93,10 +102,12 @@ O client em `src/services/supabase.js` lê essas variáveis via `import.meta.env
 
 # Apresentação
 
-<li><a href="presentation/README.md">Apresentação da Solução</a></li>
+<li><a href="docs/apresentacao/README.md">Apresentação da Solução</a></li>
 
 ## Histórico de versões
 
+- **1.0.0**
+  - Entrega final: aplicação web em produção (Vercel), vídeo de demonstração e documentação consolidada.
 - **0.1.0**
   - Criação da documentação inicial do projeto LIBE – Libras e Bem-Estar.
   - Definição do problema social e das funcionalidades iniciais.
