@@ -22,7 +22,7 @@ A barreira linguística e de comunicação no ambiente digital afeta diretamente
 
 Qual situação precisa ser melhorada? A grande maioria dos conteúdos digitais e serviços disponíveis atualmente utiliza apenas o português escrito como padrão. Isso se torna um obstáculo crítico para pessoas surdas que têm a Libras (Língua Brasileira de Sinais) como sua primeira língua (L1), gerando dificuldades de compreensão e exclusão informacional. Além disso, o acesso a profissionais de saúde (como psicólogos e fonoaudiólogos) com suporte adequado de interpretação e acessibilidade é escasso ou descentralizado.
 
-Onde e por quem essa solução será usada? A solução será utilizada em dispositivos móveis (smartphones) por membros da comunidade surda, familiares, profissionais de saúde e intérpretes, em ambientes cotidianos, educacionais ou de atendimento clínico remoto.
+Onde e por quem essa solução será usada? A solução é utilizada no navegador (computador ou smartphone) por membros da comunidade surda, familiares, profissionais de saúde e intérpretes, em ambientes cotidianos, educacionais ou de atendimento clínico remoto.
 
 ---
 
@@ -32,7 +32,7 @@ Objetivo Geral: Criar um site de inclusão, acessibilidade e atendimento especia
 
 Objetivos Específicos:
 
-- Desenvolver um site com aulas de nível básico a avançado de Libras.
+- Desenvolver um site com aulas gravadas de Libras (a trilha formal por níveis ficou como evolução futura).
 
 - Implementar um módulo de agendamento e realização de atendimentos online com profissionais de saúde (psicólogos e fonoaudiólogos), contando com suporte e acompanhamento remoto de intérpretes de Libras.
 
