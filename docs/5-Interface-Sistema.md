@@ -1,9 +1,6 @@
 # 5. Interface do Sistema
 
-> ⚠️ **Aviso aos Squads:**
-> Diferente da Seção 4 (onde vocês colocaram os wireframes/Mockups), esta seção é o **Portfólio Visual** do software real. Aqui devem constar apenas as capturas de tela (screenshots) do **sistema já codificado e funcionando**.
-
-Esta seção apresenta as telas reais da aplicação LIBE em funcionamento, organizadas de acordo com a Sprint em que cada funcionalidade (Fatia Vertical) foi entregue. Todas as telas contam com o widget de tradução para Libras, acessível pelo botão fixo no canto direito da tela.
+Esta seção é o portfólio visual do software real: apenas capturas de tela do sistema em funcionamento, organizadas pela Sprint em que cada fatia vertical foi entregue. Todas as telas contam com o widget VLibras, acessível pelo botão fixo no canto direito.
 
 ---
 
@@ -65,7 +62,7 @@ Esta seção apresenta as telas reais da aplicação LIBE em funcionamento, orga
 
 **Funcionalidade:** Conteúdos Educativos em Libras (Tela Inicial do Aluno).
 
-**Descrição:** Tela inicial do aluno, com a sidebar de navegação e as aulas gravadas de Libras carregadas do Supabase e organizadas por nível. Cada vídeo é exibido em um card com a thumbnail gerada automaticamente a partir do YouTube, o título e a descrição resumida, que pode ser expandida pela opção "Ver mais".
+**Descrição:** Tela inicial do aluno, com a sidebar de navegação e as aulas gravadas de Libras carregadas da tabela `aulas_gravadas` no Supabase. Cada vídeo é exibido em um card com a thumbnail gerada automaticamente a partir do YouTube, o título e a descrição resumida, que pode ser expandida pela opção "Ver mais".
 
 <p align="center">
   <img width="900" alt="Tela Meus Conteúdos" src="images/Telas-perfil/meusconteudos.png" />
@@ -78,14 +75,14 @@ Esta seção apresenta as telas reais da aplicação LIBE em funcionamento, orga
 **Descrição:** Tela inicial do profissional com indicadores (KPIs) de consultas, relógio em tempo real e a lista das próximas consultas do dia.
 
 <p align="center">
-  <img width="900" alt="Tela Inicial do Profissional" src="images/home_prof_v2.png" />
+  <img width="900" alt="Tela Inicial do Profissional" src="images/Telas-profissional/homeprofi.png" />
 </p>
 
 #### Minhas Consultas
 
 **Funcionalidade:** Acompanhamento de Consultas do Aluno.
 
-**Descrição:** O aluno acompanha seus agendamentos e o histórico de atendimentos, podendo filtrar a listagem por status (Todos, Agendados, Realizados e Cancelados). Nas consultas confirmadas que possuem link de sala, fica disponível a opção de entrar na chamada de vídeo. Quando não há consultas para o filtro selecionado, o sistema exibe uma mensagem informativa.
+**Descrição:** O aluno acompanha seus agendamentos e o histórico de atendimentos, podendo filtrar a listagem por status (Todos, Agendados, Realizados e Cancelados). Nas consultas agendadas que possuem link de sala, fica disponível a opção de entrar na chamada de vídeo. Consultas já realizadas podem ser avaliadas. Quando não há consultas para o filtro selecionado, o sistema exibe uma mensagem informativa.
 
 <p align="center">
   <img width="900" alt="Tela Minhas Consultas" src="images/Telas-perfil/minhasconsultas.png" />
@@ -127,9 +124,9 @@ Esta seção apresenta as telas reais da aplicação LIBE em funcionamento, orga
 
 ---
 
-### Painel do Administrador
+### 🟡 Sprint 2 (continuação): Painel do Administrador
 
-Telas de uso exclusivo do administrador da plataforma, responsável por moderar o cadastro de profissionais e gerenciar as aulas gravadas exibidas aos alunos.
+Telas de uso exclusivo do administrador, responsável por moderar o cadastro de profissionais e gerenciar as aulas gravadas exibidas aos alunos.
 
 #### Aprovação de Profissionais (Pendentes)
 
@@ -164,7 +161,7 @@ Telas de uso exclusivo do administrador da plataforma, responsável por moderar 
 
 ---
 
-### Painel do Profissional
+### 🔴 Sprint 4 (continuação): Painel do Profissional
 
 Telas de uso exclusivo do profissional aprovado, com acompanhamento dos atendimentos, gestão da agenda e do plantão, consultas agendadas, participação no feed da comunidade e edição do perfil profissional.
 
