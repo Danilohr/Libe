@@ -15,6 +15,10 @@ Stack prevista: front React/React Native + Supabase (PostgreSQL).
 - Siga o que já existir no repositório (pastas, nomes, estilo). Não invente estrutura paralela sem necessidade.
 - Não coloque senhas, keys ou connection strings com credenciais no código versionado.
 
+## Separação de responsabilidades
+
+Respeite os limites e práticas SOLID, separando responsabilidades, reusabilidade e qualidade de código. (Ex: Erros de auth do cliente Supabase (`Auth session missing`, etc.) **não** devem aparecer como erro da feature; trate na camada de auth ou ignore silenciosamente na tela.)
+
 ## Commits e mudanças
 
 - Alterações **atômicas**: um objetivo claro por commit (ex.: só SQL, só uma tela, só docs).
