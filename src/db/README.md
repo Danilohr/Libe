@@ -1,11 +1,5 @@
-Banco de dados foi criado utilizando o Supabase (Postgresql).
-[Link](https://supabase.com/dashboard/project/seu-projeto)
-String de conexão fornecida para o time:
+# Banco de dados
 
-```
-postgresql://postgres.seu-projeto:[YOUR-PASSWORD]@aws-0-us-east-1.pooler.supabase.com:6543/postgres
-```
+O banco foi criado no Supabase (PostgreSQL), com autenticação em `auth.users` e as tabelas de negócio em `public` (`profiles`, `agendas`, `agendamentos`, `posts`, `aulas_gravadas`, entre outras).
 
-## Arquivo .sql
-
-[Arquivo](./schema.sql)
+O script do esquema está em [`schema.sql`](./schema.sql). Credenciais e connection strings não devem ser versionadas; use o arquivo `.env` na raiz do projeto (veja `.env.example`).
