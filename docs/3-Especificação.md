@@ -23,8 +23,8 @@ O objetivo é organizar claramente as funcionalidades, qualidades e limites da s
 |-------|------------------------|------------|
 | RF-01 | O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha | 🔴 ALTA |
 | RF-02 | O sistema deve permitir a autenticação dos usuários cadastrados. | 🔴 ALTA |
-| RF-03 | O sistema deve listar os profissionais e intérpretes cadastrados, exibindo nome, tipo, especialidade e disponibilidade. | 🔴 ALTA |
-| RF-04 | O sistema deve permitir filtrar a lista por tipo (profissional ou intérprete). | 🔴 ALTA |
+| RF-03 | O sistema deve listar os profissionais aprovados, exibindo nome, especialidade e disponibilidade. | 🔴 ALTA |
+| RF-04 | O sistema deve permitir filtrar a lista de profissionais por especialidade (Fonoaudiólogo(a), Professor(a) intérprete e Psicólogo(a)). | 🔴 ALTA |
 | RF-05 | O sistema deve permitir o acesso à tela de chamada. | 🟡 MÉDIA |
 | RF-06 | O sistema deve armazenar no banco de dados as informações fornecidas no cadastro do usuário. | 🔴 ALTA |
 | RF-07 | O sistema deve validar o preenchimento dos campos obrigatórios antes de concluir o cadastro. | 🔴 ALTA |
@@ -41,19 +41,20 @@ O objetivo é organizar claramente as funcionalidades, qualidades e limites da s
 | RF-18 | O sistema deve gerar automaticamente a thumbnail dos vídeos do YouTube a partir do ID do vídeo. | 🟡 MÉDIA |
 | RF-19 | O sistema deve exibir o avatar e o nome do aluno autenticado na sidebar, carregados da tabela `profiles` do Supabase. | 🔴 ALTA |
 | RF-20 | O sistema deve persistir a seção ativa da navegação do aluno no localStorage para manter o estado entre recarregamentos. | 🟡 MÉDIA |
-| RF-21 | O sistema deve exibir KPIs na tela inicial do profissional com as métricas: consultas hoje, consultas no mês, avaliação média e clientes ativos. | 🔴 ALTA |
-| RF-22 | O sistema deve listar as próximas consultas do dia na tela inicial do profissional, exibindo horário, nome do paciente, tipo de atendimento e status (confirmada/pendente). | 🔴 ALTA |
+| RF-21 | O sistema deve exibir KPIs na tela inicial do profissional com as métricas: consultas do dia, próximas consultas dos 7 dias, taxa de realização no mês e avaliação média. | 🔴 ALTA |
+| RF-22 | O sistema deve listar as próximas consultas do dia na tela inicial do profissional, exibindo horário, nome do aluno, assunto e status (agendada/realizada). | 🔴 ALTA |
 | RF-23 | O sistema deve exibir um relógio em tempo real na tela inicial do profissional, atualizado a cada 30 segundos. | 🟡 MÉDIA |
 | RF-24 | O sistema deve exibir uma mensagem informativa quando não houver consultas agendadas para o dia na tela do profissional. | 🟡 MÉDIA |
-| RF-25 | O sistema deve exibir, na seção Profissionais do aluno, a lista de profissionais aprovados, apresentando em cada card o avatar, o nome, o tipo de profissional e a disponibilidade, com opções de busca por nome, ordenação alfabética e filtro por categoria. | 🔴 ALTA |
+| RF-25 | O sistema deve exibir, na seção Profissionais do aluno, a lista de profissionais aprovados, apresentando em cada card o avatar, o nome, a especialidade e a disponibilidade, com opções de busca por nome, ordenação alfabética e filtro por especialidade. | 🔴 ALTA |
 | RF-26 |O sistema deve permitir que o aluno, na tela IntérpreteJá, selecione o profissional e o assunto do atendimento em listas suspensas, validando o preenchimento de ambos antes do envio. | 🔴 ALTA |
 | RF-27 |O sistema deve permitir que o aluno envie uma solicitação de chamada ao profissional selecionado e informá-lo de que deve aguardar o aceite.| 🔴 ALTA |
 | RF-28 | O sistema deve permitir que o aluno autenticado visualize a listagem das suas consultas (agendamentos), exibindo profissional, especialidade, assunto, data/hora e status. | 🔴 ALTA |
-| RF-29 | O sistema deve permitir filtrar a listagem de consultas do aluno por status (todos, pendentes, confirmados e realizados). | 🔴 ALTA |
-| RF-30 | O sistema deve permitir que o aluno entre na chamada de vídeo de uma consulta quando o status estiver confirmado e existir um link de sala (`room_url`). | 🔴 ALTA |
-| RF-31 | O sistema deve permitir que o profissional autenticado visualize os pedidos de agendamento/atendimento a ele dirigidos (visão Meus agendamentos), com aluno, assunto e status. | 🔴 ALTA |
-| RF-32 | O sistema deve permitir que o profissional aceite ou recuse pedidos pendentes de agendamento/atendimento. | 🔴 ALTA |
-| RF-33 | O sistema deve exibir, na tela principal, um dashboard com indicadores numéricos (KPIs) e representação gráfica dos dados de atendimento (detalhamento a definir na Sprint 4). | 🔴 ALTA |
+| RF-29 | O sistema deve permitir filtrar a listagem de consultas do aluno por status (todos, agendados, realizados e cancelados). | 🔴 ALTA |
+| RF-30 | O sistema deve permitir que o aluno entre na chamada de vídeo de uma consulta quando o status estiver agendado e existir um link de sala (`room_url`). | 🔴 ALTA |
+| RF-31 | O sistema deve permitir que o profissional autenticado visualize os agendamentos a ele dirigidos, com aluno, assunto e status. | 🔴 ALTA |
+| RF-32 | O sistema deve permitir que o profissional aceite ou recuse solicitações pendentes do IntérpreteJá. | 🔴 ALTA |
+| RF-33 | O sistema deve exibir, na tela inicial do profissional, um dashboard com KPIs e gráficos de atendimentos (últimas 4 semanas) e ocupação da agenda (próximos 7 dias), com dados persistidos no Supabase. | 🔴 ALTA |
+| RF-34 | O sistema deve permitir que o aluno avalie uma consulta já realizada, registrando nota que alimenta os indicadores do painel do profissional. | 🟡 MÉDIA |
 
 ---
 
@@ -73,13 +74,13 @@ Como usuário cadastrado, quero realizar minha autenticação para que eu possa 
 
 ### História 3 (relacionada ao RF-03)
 
-Como usuário, quero visualizar os profissionais e intérpretes cadastrados para que eu possa consultar as opções disponíveis.
+Como usuário, quero visualizar os profissionais aprovados cadastrados para que eu possa consultar as opções disponíveis.
 
 ---
 
 ### História 4 (relacionada ao RF-04)
 
-Como usuário, quero filtrar a lista por profissional ou intérprete para que eu possa encontrar mais facilmente o atendimento desejado.
+Como usuário, quero filtrar a lista por especialidade para que eu possa encontrar mais facilmente o atendimento desejado.
 
 ---
 
@@ -103,13 +104,13 @@ Como usuário, quero ser informado quando algum campo obrigatório não estiver 
 
 ### História 8 (relacionada ao RF-08)
 
-Como usuário, quero encerrar uma chamada pela própria tela para que eu possa finalizar a comunicação quando necessário.
+Como profissional, quero registrar, abrir, fechar ou apagar slots de horários de atendimento para que eu possa gerir a minha disponibilidade na agenda.
 
 ---
 
 ### História 9 (relacionada ao RF-09)
 
-Como profissional, quero registar, abrir, fechar ou apagar slots de horários de atendimento para que eu possa gerir a minha disponibilidade na agenda.
+Como usuário, quero encerrar uma chamada pela própria tela para que eu possa finalizar a comunicação quando necessário.
 
 ---
 
@@ -228,31 +229,37 @@ Como aluno autenticado, quero visualizar a listagem das minhas consultas com pro
 
 ### História 29 (relacionada ao RF-29)
 
-Como aluno, quero filtrar minhas consultas por status (pendentes, confirmados ou realizados) para encontrar rapidamente o atendimento desejado.
+Como aluno, quero filtrar minhas consultas por status (agendados, realizados ou cancelados) para encontrar rapidamente o atendimento desejado.
 
 ---
 
 ### História 30 (relacionada ao RF-30)
 
-Como aluno, quero entrar na chamada de vídeo de uma consulta confirmada quando houver link de sala disponível para iniciar o atendimento remoto.
+Como aluno, quero entrar na chamada de vídeo de uma consulta agendada quando houver link de sala disponível para iniciar o atendimento remoto.
 
 ---
 
 ### História 31 (relacionada ao RF-31)
 
-Como profissional autenticado, quero visualizar os pedidos de agendamento/atendimento a mim dirigidos para gerir minha fila de atendimentos.
+Como profissional autenticado, quero visualizar os agendamentos a mim dirigidos para gerir minha fila de atendimentos.
 
 ---
 
 ### História 32 (relacionada ao RF-32)
 
-Como profissional, quero aceitar ou recusar pedidos pendentes para que o aluno saiba se o atendimento foi confirmado.
+Como profissional, quero aceitar ou recusar solicitações pendentes do IntérpreteJá para que o aluno saiba se o atendimento imediato foi confirmado.
 
 ---
 
-### História 33 (relacionada ao RF-33) — prevista para a Sprint 4
+### História 33 (relacionada ao RF-33)
 
-Como utilizador na tela principal, quero ver um dashboard com números e gráfico(s) dos atendimentos para ter uma visão rápida do desempenho (métricas e visualizações serão detalhadas na implementação).
+Como profissional na tela inicial, quero ver um dashboard com números e gráficos dos atendimentos para ter uma visão rápida do desempenho com dados reais.
+
+---
+
+### História 34 (relacionada ao RF-34)
+
+Como aluno, quero avaliar uma consulta já realizada para registrar minha nota sobre o atendimento.
 
 ---
 
@@ -308,7 +315,7 @@ Elas podem envolver:
 | ID  | Restrição |
 |-----|-----------|
 | R-01 | O projeto deverá ser entregue até o final do semestre. |
-| R-02 | O sistema deve funcionar apenas dentro da rede interna da empresa. |
+| R-02 | O sistema deve estar acessível publicamente pela web (deploy na Vercel), sem restrição a rede interna. |
 | R-03 | O software deve ser compatível com Windows e Linux. |
 | R-04 | O sistema deve utilizar obrigatoriamente a plataforma Supabase para serviços de autenticação e gestão de base de dados relacional. |
 | R-05 | A criação de publicações no feed e a moderação de documentos são restritas exclusivamente a utilizadores com o perfil de profissional aprovado ou administrador. |
@@ -346,11 +353,12 @@ Elas podem envolver:
 |RN-14 | Se não houver consultas agendadas para o dia na agenda do profissional, então o sistema exibirá uma mensagem informativa no lugar da lista de consultas. |
 |RN-15 | Se um utilizador não autenticado tentar aceder a "Minhas consultas", então o sistema não listará agendamentos e exigirá o início de sessão. |
 |RN-16 | Se um aluno autenticado abrir "Minhas consultas", então o sistema listará apenas os agendamentos em que `aluno_id` corresponde ao utilizador autenticado, ordenados do mais recente para o mais antigo. |
-|RN-17 | Se o status de um agendamento for `confirmado` e existir `room_url`, então o sistema habilitará a ação "Entrar na chamada"; caso contrário, a entrada na chamada permanecerá indisponível. |
-|RN-18 | Se um agendamento for criado, então o status inicial será `pendente_confirmacao` e só poderá evoluir para um dos valores permitidos: `pendente_confirmacao`, `confirmado`, `realizado` ou `cancelado`. |
-|RN-19 | Se um profissional autenticado abrir a visão de pedidos (Meus agendamentos), então o sistema listará apenas os pedidos em que ele é o profissional destinatário. |
-|RN-20 | Se o profissional aceitar um pedido pendente, então o sistema atualizará o status para aceite/confirmado; se recusar, atualizará para cancelado/recusado, conforme o fluxo da tela. |
-|RN-21 | Se o dashboard da tela principal for exibido (Sprint 4), então os indicadores e gráficos deverão refletir dados reais persistidos no Supabase (sem valores meramente fictícios de demonstração). |
+|RN-17 | Se o status de um agendamento for `agendado` (ainda no horário) e existir `room_url`, então o sistema habilitará a ação "Entrar na chamada"; caso contrário, a entrada na chamada permanecerá indisponível. |
+|RN-18 | Se um agendamento for criado na tela de profissionais, então o status inicial será `agendado` e só poderá evoluir para `realizado` ou `cancelado`. |
+|RN-19 | Se um profissional autenticado abrir a visão de consultas, então o sistema listará apenas os agendamentos em que ele é o profissional destinatário. |
+|RN-20 | Se o profissional aceitar uma solicitação pendente do IntérpreteJá, então o sistema atualizará o status para aceite e disponibilizará o link da sala; se recusar, atualizará para recusado/cancelado. |
+|RN-21 | Se o dashboard da tela inicial do profissional for exibido, então os indicadores e gráficos deverão refletir dados reais persistidos no Supabase (sem valores meramente fictícios de demonstração). |
+|RN-22 | Se uma consulta estiver com status `realizado` e o aluno ainda não tiver avaliado, então o sistema permitirá registrar a nota na tela "Minhas consultas". |
 
 ---
 > **Links Úteis**:
